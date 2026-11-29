@@ -38,10 +38,618 @@
         </div>
     </section>
 
+    <!-- Presentación del capítulo -->
+    <section id="chapter-intro" class="hidden">
+        <div class="chapter-intro-content">
+
+            <span class="chapter-game-name">
+                ERASMUS VALLEY
+            </span>
+
+            <h2>CAPÍTULO 1</h2>
+
+            <h1 id="chapter-title"></h1>
+
+            <div class="chapter-divider"></div>
+
+            <p id="chapter-subtitle"></p>
+
+            <button id="chapter-start" class="game-button">
+                Comenzar
+            </button>
+
+        </div>
+    </section>
+
+    <!-- =====================================
+         TRANSICIÓN DEL VIAJE A SALERNO
+    ===================================== -->
+    <section
+        id="chapter-journey"
+        class="hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="journey-title"
+    >
+        <div class="journey-content">
+
+            <span class="journey-game-name">
+                ERASMUS VALLEY
+            </span>
+
+            <h1 id="journey-title"></h1>
+
+            <p id="journey-subtitle"></p>
+
+            <div class="journey-route">
+
+                <div class="journey-location">
+                    <span class="journey-point"></span>
+                    <span>ASTURIAS</span>
+                </div>
+
+                <div class="journey-flight">
+                    <span class="journey-plane">✈</span>
+                </div>
+
+                <div class="journey-location">
+                    <span class="journey-point"></span>
+                    <span>ITALIA</span>
+                </div>
+
+            </div>
+
+            <div class="journey-divider"></div>
+
+            <p id="journey-text"></p>
+
+            <button
+                id="journey-continue"
+                class="game-button"
+                type="button"
+            >
+                Continuar
+            </button>
+
+        </div>
+    </section>
+
+    <!-- =====================================
+        CAPÍTULO 1 COMPLETADO
+    ===================================== -->
+
+    <section
+        id="chapter-complete"
+        class="hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="chapter-complete-heading"
+    >
+        <div class="chapter-complete-content">
+
+            <span class="chapter-complete-game-name">
+                ERASMUS VALLEY
+            </span>
+
+            <span class="chapter-complete-icon"
+                aria-hidden="true">
+                ★
+            </span>
+
+            <h1 id="chapter-complete-heading"></h1>
+
+            <h2 id="chapter-complete-title"></h2>
+
+            <div class="chapter-complete-divider"></div>
+
+            <p id="chapter-complete-description"></p>
+
+            <!-- Resultado de salud mental -->
+            <div class="chapter-complete-health">
+
+                <span id="chapter-complete-health-label">
+                    Salud mental restante
+                </span>
+
+                <strong id="chapter-complete-health-value">
+                    100 / 100
+                </strong>
+
+                <div class="chapter-complete-health-track">
+                    <div id="chapter-complete-health-fill"></div>
+                </div>
+
+            </div>
+
+            <!-- Acciones del capítulo completado -->
+            <div class="chapter-complete-actions">
+
+                <button
+                    id="chapter-complete-next"
+                    class="game-button"
+                    type="button"
+                >
+                    Ver próximo capítulo
+                </button>
+
+                <button
+                    id="chapter-complete-menu"
+                    class="game-button"
+                    type="button"
+                >
+                    Volver al menú
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================
+        PRESENTACIÓN DEL PRÓXIMO CAPÍTULO
+    ===================================== -->
+
+    <section
+        id="chapter-next-preview"
+        class="hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="chapter-next-heading"
+    >
+        <div class="chapter-next-content">
+
+            <span class="chapter-next-game-name">
+                ERASMUS VALLEY
+            </span>
+
+            <span class="chapter-next-label">
+                PRÓXIMA AVENTURA
+            </span>
+
+            <h1 id="chapter-next-heading">
+                CAPÍTULO 2
+            </h1>
+
+            <h2 id="chapter-next-title"></h2>
+
+            <div class="chapter-next-divider"></div>
+
+            <p id="chapter-next-description"></p>
+
+            <span class="chapter-next-coming">
+                PRÓXIMAMENTE
+            </span>
+
+            <button
+                id="chapter-next-back"
+                class="game-button"
+                type="button"
+            >
+                Volver al capítulo completado
+            </button>
+
+        </div>
+    </section>
+
+    <!-- Pantalla de derrota: Erasmus Over -->
+    <section id="game-over" class="hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="game-over-title">
+
+        <div class="game-over-content">
+
+            <span class="game-over-name">
+                ERASMUS VALLEY
+            </span>
+
+            <h1 id="game-over-title">
+                ERASMUS OVER
+            </h1>
+
+            <div class="game-over-divider"></div>
+
+            <!-- Mensaje principal -->
+            <p class="game-over-description">
+                Amanda ha perdido sus últimos puntos
+                de salud mental.
+            </p>
+
+            <!-- Comentario según la misión -->
+            <p id="game-over-comment">
+                El coordinador Erasmus ha rechazado
+                tu última neurona.
+            </p>
+
+            <!-- Información del punto de control -->
+            <div class="game-over-checkpoint">
+
+                <span class="game-over-checkpoint-label">
+                    ÚLTIMO PUNTO DE CONTROL
+                </span>
+
+                <strong id="game-over-checkpoint-name">
+                    Learning Agreement
+                </strong>
+
+                <span class="game-over-checkpoint-info">
+                    Recuperarás 100 puntos de salud mental
+                </span>
+
+            </div>
+
+            <!-- Acción principal -->
+            <button id="game-over-retry"
+                    class="game-button"
+                    type="button">
+                Reintentar
+            </button>
+
+            <span class="game-over-footer">
+                Volver al último punto de control
+            </span>
+
+        </div>
+
+    </section>
+
+    <!-- Minijuego: Learning Agreement -->
+    <section id="learning-agreement" class="hidden"
+             role="dialog" aria-modal="true"
+             aria-labelledby="la-title">
+
+        <div class="la-window">
+
+            <!-- Cabecera -->
+            <header class="la-header">
+                <div>
+                    <span class="la-university">
+                        UNIVERSITÀ DEGLI STUDI DI SALERNO
+                    </span>
+                    <h2 id="la-title">Learning Agreement</h2>
+                </div>
+
+                <button id="la-close" type="button"
+                        aria-label="Cerrar Learning Agreement">
+                    ×
+                </button>
+            </header>
+
+            <!-- Progreso -->
+            <div class="la-progress">
+                <div class="la-progress-info">
+                    <span id="la-stage">Convalidaciones académicas</span>
+                    <span id="la-counter">1 / 5</span>
+                </div>
+
+                <div class="la-progress-track">
+                    <div id="la-progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Contenido de la pregunta -->
+            <div class="la-body">
+                <div class="la-subject">
+                    <span id="la-subject-origin">
+                        UNIVERSIDAD DE OVIEDO · 12 ECTS
+                    </span>
+                    <h3 id="la-subject-name">Mecánica Cuántica</h3>
+                </div>
+
+                <p id="la-question">
+                    ¿Qué asignatura de Salerno tiene una
+                    correspondencia temática más cercana?
+                </p>
+
+                <!-- Opciones generadas por JavaScript -->
+                <div id="la-options" class="la-options">
+                    <button class="la-option" type="button">
+                        Istituzioni di Fisica Teorica
+                    </button>
+
+                    <button class="la-option" type="button">
+                        Laboratorio di Elettronica Analogica e Digitale
+                    </button>
+
+                    <button class="la-option" type="button">
+                        Fisica Computazionale
+                    </button>
+                </div>
+
+                <!-- Mensajes de acierto, error o decisión -->
+                <p id="la-feedback" aria-live="polite"></p>
+            </div>
+
+            <!-- Acciones -->
+            <footer class="la-footer">
+                <span id="la-hint">Selecciona una asignatura</span>
+
+                <button id="la-confirm"
+                        type="button"
+                        class="game-button"
+                        disabled>
+                    Comprobar
+                </button>
+            </footer>
+
+        </div>
+    </section>
+
+    <!-- Minijuego: Preparar la maleta -->
+    <section id="suitcase-game" class="hidden"
+             role="dialog" aria-modal="true"
+             aria-labelledby="suitcase-title">
+
+        <div class="suitcase-window">
+
+            <!-- Cabecera -->
+            <header class="suitcase-header">
+                <div>
+                    <span class="suitcase-destination">
+                        PRÓXIMO DESTINO · SALERNO, ITALIA
+                    </span>
+
+                    <h2 id="suitcase-title">
+                        Prepara tu maleta
+                    </h2>
+                </div>
+
+                <button id="suitcase-close"
+                        type="button"
+                        aria-label="Cerrar el minijuego">
+                    ×
+                </button>
+            </header>
+
+            <!-- Báscula -->
+            <div class="suitcase-scale">
+                <div class="suitcase-weight-header">
+                    <span>PESO DEL EQUIPAJE</span>
+
+                    <div class="suitcase-weight-value">
+                        <strong id="suitcase-weight">0</strong>
+                        <span>/ 20 kg</span>
+                    </div>
+                </div>
+
+                <div class="suitcase-weight-track">
+                    <div id="suitcase-weight-fill"></div>
+                </div>
+
+                <p id="suitcase-weight-message">
+                    Te quedan 20 kg disponibles.
+                </p>
+            </div>
+
+            <!-- Catálogo de objetos -->
+            <div class="suitcase-body">
+                <div class="suitcase-items-header">
+                    <h3>Objetos disponibles</h3>
+                    <span id="suitcase-item-count">
+                        0 / 8 seleccionados
+                    </span>
+                </div>
+
+                <!-- Objetos generados desde suitcaseItems.js -->
+                <div id="suitcase-items" class="suitcase-items"></div>
+
+                <!-- Información y errores -->
+                <p id="suitcase-feedback" aria-live="polite"></p>
+            </div>
+
+            <!-- Acciones -->
+            <footer class="suitcase-footer">
+                <span id="suitcase-hint">
+                    Selecciona lo que quieres llevar
+                </span>
+
+                <button id="suitcase-confirm"
+                        class="game-button"
+                        type="button">
+                    Cerrar maleta
+                </button>
+            </footer>
+
+        </div>
+    </section>
+
+    <!-- Minijuego: Facturación -->
+    <section
+        id="airport-checkin-game"
+        class="hidden"
+        aria-label="Facturación del aeropuerto"
+    >
+        <div class="checkin-panel">
+
+            <header class="checkin-header">
+                <div>
+                    <p class="checkin-eyebrow">
+                        AEROPUERTO DE ASTURIAS
+                    </p>
+                    <h2>Facturación</h2>
+                </div>
+
+                <button
+                    id="checkin-close"
+                    type="button"
+                    aria-label="Cerrar facturación"
+                >
+                    ×
+                </button>
+            </header>
+
+            <div class="checkin-dialog">
+                <p id="checkin-speaker"></p>
+                <p id="checkin-message"></p>
+            </div>
+
+            <h3 id="checkin-question"></h3>
+
+            <div id="checkin-options"></div>
+
+            <div id="checkin-response" class="hidden"></div>
+
+            <button
+                id="checkin-continue"
+                class="hidden"
+                type="button"
+            >
+                Continuar
+            </button>
+
+        </div>
+    </section>
+
+    <!-- Minijuego: Control de seguridad -->
+    <section
+        id="airport-security-game"
+        class="hidden"
+        aria-label="Control de seguridad"
+    >
+        <div class="security-window">
+
+            <header class="security-header">
+                <div>
+                    <span class="security-airport">
+                        AEROPUERTO DE ASTURIAS
+                    </span>
+
+                    <h2>Control de seguridad</h2>
+                </div>
+
+                <button
+                    id="security-close"
+                    type="button"
+                    aria-label="Cerrar control de seguridad"
+                >
+                    ×
+                </button>
+            </header>
+
+            <div class="security-body">
+
+                <p id="security-instructions"></p>
+
+                <div
+                    id="security-items"
+                    class="security-items"
+                ></div>
+
+                <p
+                    id="security-feedback"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+            <footer class="security-footer">
+
+                <span id="security-progress">
+                    0 / 6 preparados
+                </span>
+
+                <button
+                    id="security-confirm"
+                    class="game-button"
+                    type="button"
+                >
+                    Pasar el control
+                </button>
+
+            </footer>
+
+        </div>
+    </section>
+
+    <!-- Minijuego: Panel de vuelos -->
+    <section
+        id="airport-board-game"
+        class="hidden"
+        aria-label="Panel de vuelos"
+    >
+        <div class="board-window">
+
+            <header class="board-header">
+                <div>
+                    <span class="board-airport">
+                        AEROPUERTO DE ASTURIAS
+                    </span>
+                    <h2>Panel de salidas</h2>
+                </div>
+
+                <button
+                    id="board-close"
+                    type="button"
+                    aria-label="Cerrar panel de vuelos"
+                >
+                    ×
+                </button>
+            </header>
+
+            <div class="board-screen">
+
+                <div class="board-screen-title">
+                    <span class="board-screen-icon">✈</span>
+                    <span>SALIDAS / DEPARTURES</span>
+                </div>
+
+                <div class="board-table">
+                    <div class="board-row board-row-head">
+                        <span>Hora</span>
+                        <span>Destino</span>
+                        <span>Vuelo</span>
+                        <span>Puerta</span>
+                        <span>Estado</span>
+                    </div>
+
+                    <div id="board-flights"></div>
+                </div>
+            </div>
+
+            <footer class="board-footer">
+                <span id="board-hint">
+                    Busca tu vuelo con destino Salerno
+                </span>
+
+                <button
+                    id="board-confirm"
+                    class="game-button"
+                    type="button"
+                >
+                    Cerrar panel
+                </button>
+            </footer>
+
+        </div>
+    </section>
+
     <!-- Botón temporal para volver al menú -->
     <button id="back-menu" class="game-button hidden">
         Volver al menú
     </button>
+
+    <!-- HUD -->
+    <div id="game-hud" class="hidden">
+
+        <!-- Salud mental -->
+        <div class="hud-panel">
+            <div class="hud-health-header">
+                <span>Salud mental</span>
+                <span id="hud-health-value">100/100</span>
+            </div>
+
+            <div class="hud-health-bar">
+                <div id="hud-health-fill"></div>
+            </div>
+        </div>
+
+        <!-- Objetivo actual -->
+        <div class="hud-panel">
+            <span class="hud-title">OBJETIVO ACTUAL</span>
+            <p id="hud-objective"></p>
+        </div>
+
+    </div>
 
     <!-- Controles táctiles -->
     <div id="touch-controls" class="hidden">
@@ -76,6 +684,10 @@
         <p>Erasmus Valley se juega en horizontal.</p>
     </div>
 
+    <!-- =====================================
+         SCRIPTS
+    ===================================== -->
+
     <!-- Motor del videojuego -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.90.0/phaser.min.js"></script>
 
@@ -85,13 +697,33 @@
     <!-- Sistemas -->
     <script src="js/systems/DialogManager.js"></script>
     <script src="js/systems/SaveManager.js"></script>
+    <script src="js/systems/CheckpointManager.js"></script>
+    <script src="js/systems/ObjectiveManager.js"></script>
+    <script src="js/systems/HUDManager.js"></script>
+    <script src="js/systems/MentalHealthManager.js"></script>
     <script src="js/systems/InteractionManager.js"></script>
+    <script src="js/systems/LearningAgreementManager.js"></script>
+    <script src="js/systems/SuitcaseManager.js"></script>
+    <script src="js/systems/AirportCheckInManager.js"></script>
+    <script src="js/systems/AirportSecurityManager.js"></script>
+    <script src="js/systems/AirportBoardManager.js"></script>
+    <script src="js/systems/ChapterJourneyManager.js"></script>
+    <script src="js/systems/ChapterCompleteManager.js"></script>
 
     <!-- Datos -->
     <script src="js/data/roomInteractions.js"></script>
+    <script src="js/data/chapter1Intro.js"></script>
+    <script src="js/data/learningAgreement.js"></script>
+    <script src="js/data/suitcaseItems.js"></script>
+    <script src="js/data/airportInteractions.js"></script>
+    <script src="js/data/airportCheckIn.js"></script>
+    <script src="js/data/airportSecurity.js"></script>
+    <script src="js/data/airportBoarding.js"></script>
+    <script src="js/data/chapter1Ending.js"></script>
 
     <!-- Escenarios -->
     <script src="js/scenes/RoomScene.js"></script>
+    <script src="js/scenes/AirportScene.js"></script>
 
     <!-- Controles táctiles -->
     <script src="js/systems/TouchControls.js"></script>

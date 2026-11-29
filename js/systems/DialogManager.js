@@ -8,6 +8,7 @@ class DialogManager {
         this.closeButton = document.getElementById("dialog-close");
 
         this.onChoice = onChoice;
+        this.onFinished = null;
 
         this.lines = [];
         this.currentLine = 0;
@@ -22,7 +23,9 @@ class DialogManager {
     }
 
     // Iniciar una conversación.
-    open(interaction) {
+    open(interaction, onFinished = null) {
+        this.onFinished = onFinished;
+
         // Aceptar diálogos nuevos y antiguos.
         const lines = interaction.lines || [
             {
@@ -138,7 +141,14 @@ class DialogManager {
         this.currentLine++;
 
         if (this.currentLine >= this.lines.length) {
+            const callback = this.onFinished;
+
             this.close();
+
+            // Ejecutar la acción cuando termina la conversación.
+            if (callback) {
+                callback();
+            }
         } else {
             this.showLine();
         }
@@ -149,6 +159,7 @@ class DialogManager {
         this.opened = false;
         this.lines = [];
         this.currentLine = 0;
+        this.onFinished = null;
 
         this.choicesElement.replaceChildren();
         this.choicesElement.classList.add("hidden");
