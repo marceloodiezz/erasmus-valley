@@ -72,7 +72,7 @@ class ChapterProgressManager {
     static startNextChapter(sceneKey, startPosition) {
         const saveData = SaveManager.load();
 
-        if (!saveData) {
+        if (!saveData || saveData.mentalHealth <= 0) {
             return false;
         }
 
@@ -85,7 +85,9 @@ class ChapterProgressManager {
 
         // No avanzar si el capítulo actual
         // todavía no está completado.
-        if (!this.isCompleted(saveData.chapter)) {
+        const completed = this.getCompleted();
+
+        if (!completed.includes(saveData.chapter)) {
             return false;
         }
 
@@ -120,6 +122,7 @@ class ChapterProgressManager {
             chapter: nextChapter,
             objective: firstObjective,
             scene: sceneKey,
+            completedChapters: completed,
             player: {
                 x: startPosition.x,
                 y: startPosition.y
@@ -131,6 +134,17 @@ class ChapterProgressManager {
         }
 
         // Crear el checkpoint inicial del capítulo.
-        return CheckpointManager.capture();
+        if (CheckpointManager.capture()) {
+            return true;
+        }
+
+        // Si falla el checkpoint, recuperar la partida anterior.
+        if (!SaveManager.save(saveData)) {
+            console.error(
+                "No se pudo recuperar el estado anterior del capítulo."
+            );
+        }
+
+        return false;
     }
 }
