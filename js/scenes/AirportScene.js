@@ -324,6 +324,14 @@ class AirportScene extends Phaser.Scene {
     }
 
     // =====================================
+    // REANUDAR DESDE EL MENÚ
+    // =====================================
+
+    resumeAfterMenu() {
+        this.resumeChapter1Ending();
+    }
+
+    // =====================================
     // CÁMARA
     // =====================================
 

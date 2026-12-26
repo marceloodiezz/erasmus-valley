@@ -58,9 +58,14 @@ const touchControls = new TouchControls((x, y) => {
 });
 
 // Reiniciar el joystick al comenzar una interacción.
-game.events.on("interaction-open", () => {
+const handleInteractionOpen = () => {
     touchControls.reset();
-});
+};
+
+game.events.on(
+    "interaction-open",
+    handleInteractionOpen
+);
 
 // =====================================
 // GESTIÓN DE ERASMUS OVER
@@ -87,7 +92,7 @@ const menuManager = new MenuManager({
 // TRANSICIÓN AL AEROPUERTO
 // =====================================
 
-game.events.on("travel-to-airport", () => {
+const handleTravelToAirport = () => {
     navigation.start("AirportScene");
 
     touchControls.reset();
@@ -97,7 +102,12 @@ game.events.on("travel-to-airport", () => {
 
     HUDManager.show();
     HUDManager.refresh();
-});
+};
+
+game.events.on(
+    "travel-to-airport",
+    handleTravelToAirport
+);
 
 // =====================================
 // CONTROLES DEL NAVEGADOR
@@ -105,7 +115,7 @@ game.events.on("travel-to-airport", () => {
 
 // Evitar que las flechas y el espacio
 // desplacen la página durante el juego.
-window.addEventListener("keydown", (event) => {
+const handleBrowserKeyDown = (event) => {
     const blockedKeys = [
         "ArrowUp",
         "ArrowDown",
@@ -120,4 +130,34 @@ window.addEventListener("keydown", (event) => {
     ) {
         event.preventDefault();
     }
+};
+
+window.addEventListener(
+    "keydown",
+    handleBrowserKeyDown
+);
+
+// =====================================
+// LIMPIEZA GENERAL
+// =====================================
+
+game.events.once("destroy", () => {
+    game.events.off(
+        "interaction-open",
+        handleInteractionOpen
+    );
+
+    game.events.off(
+        "travel-to-airport",
+        handleTravelToAirport
+    );
+
+    window.removeEventListener(
+        "keydown",
+        handleBrowserKeyDown
+    );
+
+    menuManager.destroy();
+    gameOverManager.destroy();
+    touchControls.destroy();
 });

@@ -7,6 +7,13 @@ class TouchControls {
         this.onMove = onMove;
         this.pointerId = null;
 
+        // Gestión del ciclo de vida de los eventos.
+        this.eventController = new AbortController();
+
+        const options = {
+            signal: this.eventController.signal
+        };
+
         this.base.addEventListener("pointerdown", event => {
             if (this.pointerId !== null) return;
 
@@ -15,14 +22,14 @@ class TouchControls {
 
             this.base.setPointerCapture(event.pointerId);
             this.update(event);
-        });
+        }, options);
 
         this.base.addEventListener("pointermove", event => {
             if (event.pointerId !== this.pointerId) return;
 
             event.preventDefault();
             this.update(event);
-        });
+        }, options);
 
         const release = event => {
             if (event.pointerId === this.pointerId) {
@@ -30,18 +37,22 @@ class TouchControls {
             }
         };
 
-        this.base.addEventListener("pointerup", release);
-        this.base.addEventListener("pointercancel", release);
-        this.base.addEventListener("lostpointercapture", release);
+        this.base.addEventListener("pointerup", release, options);
+        this.base.addEventListener("pointercancel", release, options);
+        this.base.addEventListener("lostpointercapture", release, options);
 
-        window.addEventListener("blur", () => this.reset());
+        window.addEventListener("blur", () => {
+            this.reset();
+        }, options);
 
         document.addEventListener("visibilitychange", () => {
             if (document.hidden) this.reset();
-        });
+        }, options);
 
         // Soltar el joystick al cambiar la orientación.
-        window.addEventListener("orientationchange", () => this.reset());
+        window.addEventListener("orientationchange", () => {
+            this.reset();
+        }, options);
     }
 
     update(event) {
@@ -83,12 +94,19 @@ class TouchControls {
         );
     }
 
-    reset() {
+    reset(notify = true) {
         this.pointerId = null;
 
         this.thumb.style.left = "50%";
         this.thumb.style.top = "50%";
 
-        this.onMove(0, 0);
+        if (notify) {
+            this.onMove(0, 0);
+        }
+    }
+
+    destroy() {
+        this.eventController.abort();
+        this.reset(false);
     }
 }

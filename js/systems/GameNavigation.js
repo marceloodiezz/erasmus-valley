@@ -35,6 +35,7 @@ class GameNavigation {
 
         scene.saveProgress();
         scene.player?.resetMovement();
+        scene.dialog?.suspend();
         scene.scene.pause();
 
         return scene;
@@ -60,6 +61,7 @@ class GameNavigation {
             currentScene.scene.isPaused()
         ) {
             currentScene.scene.resume();
+            currentScene.dialog?.resume();
 
             return {
                 sceneKey,

@@ -150,17 +150,11 @@ class MenuManager {
         HUDManager.show();
         HUDManager.refresh();
 
-        // Recuperar el final del capítulo 1 si
-        // la escena estaba pausada.
-        if (
-            resumedPausedScene &&
-            sceneKey === "AirportScene"
-        ) {
-            const airport = this.game.scene.getScene(
-                "AirportScene"
-            );
+        // Recuperar el estado específico de una escena pausada.
+        if (resumedPausedScene) {
+            const scene = this.game.scene.getScene(sceneKey);
 
-            airport.resumeChapter1Ending();
+            scene.resumeAfterMenu?.();
         }
     }
 

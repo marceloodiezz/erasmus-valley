@@ -87,6 +87,7 @@ class GameOverManager {
 
         if (scene) {
             scene.player?.resetMovement();
+            scene.dialog?.suspend();
             scene.scene.pause();
         }
 
