@@ -88,10 +88,11 @@ const chapter1Ending = {
     nextChapter: {
         chapter: 2,
 
-        title: "Primeros días",
+        title: "Supervivencia: Primeros días",
 
         message:
-            "Amanda ya está en Salerno. " +
-            "Su aventura Erasmus acaba de empezar."
+            "Una ciudad nueva, un idioma nuevo y la misma intención de no suspender Física.",
+
+        available: true
     }
 };

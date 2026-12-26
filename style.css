@@ -3072,3 +3072,8 @@ body {
         margin-top: 16px;
     }
 }
+
+#chapter-next-start {
+    min-width: 230px;
+    margin-top: 28px;
+}

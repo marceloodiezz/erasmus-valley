@@ -8,6 +8,10 @@ class SceneRegistry {
         {
             key: "AirportScene",
             sceneClass: AirportScene
+        },
+        {
+            key: "ApartmentScene",
+            sceneClass: ApartmentScene
         }
     ];
 

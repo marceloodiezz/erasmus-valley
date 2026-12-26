@@ -10,7 +10,8 @@ class Chapter1EndingController {
 
         // Pantalla de capítulo completado.
         this.completion = new ChapterCompleteManager({
-            onMenu: () => this.returnToMenu()
+            onMenu: () => this.returnToMenu(),
+            onStartNext: () => this.startChapter2()
         });
     }
 
@@ -182,6 +183,37 @@ class Chapter1EndingController {
         // Compatibilidad con guardados antiguos
         // que ya registraron el embarque.
         this.start();
+        return true;
+    }
+
+    // =====================================
+    // COMENZAR CAPÍTULO 2
+    // =====================================
+
+    startChapter2() {
+        if (SaveManager.load()?.chapter !== 1) {
+            return false;
+        }
+
+        const started = ChapterProgressManager.startNextChapter(
+            "ApartmentScene",
+            {
+                x: 190,
+                y: 270
+            }
+        );
+
+        if (!started) {
+            alert("No se pudo iniciar el capítulo 2.");
+            return false;
+        }
+
+        this.scene.game.events.emit(
+            "start-next-chapter",
+            "ApartmentScene",
+            SaveManager.load()
+        );
+
         return true;
     }
 

@@ -314,10 +314,13 @@ class InteractionManager {
         this.dialog.open(interaction);
     }
 
-    reset() {
+    reset(closeDialog = true) {
         this.nearbyInteraction = null;
         this.hideIndicator();
-        this.dialog.close();
+
+        if (closeDialog) {
+            this.dialog.close();
+        }
     }
 
     destroy() {

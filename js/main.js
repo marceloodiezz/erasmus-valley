@@ -110,6 +110,27 @@ game.events.on(
 );
 
 // =====================================
+// TRANSICIONES ENTRE CAPÍTULOS
+// =====================================
+
+const handleStartNextChapter = (sceneKey, saveData) => {
+    navigation.start(sceneKey, { saveData });
+
+    touchControls.reset();
+
+    touchControlsElement.classList.remove("hidden");
+    backMenuButton.classList.remove("hidden");
+
+    HUDManager.show();
+    HUDManager.refresh();
+};
+
+game.events.on(
+    "start-next-chapter",
+    handleStartNextChapter
+);
+
+// =====================================
 // CONTROLES DEL NAVEGADOR
 // =====================================
 
@@ -150,6 +171,11 @@ game.events.once("destroy", () => {
     game.events.off(
         "travel-to-airport",
         handleTravelToAirport
+    );
+
+    game.events.off(
+        "start-next-chapter",
+        handleStartNextChapter
     );
 
     window.removeEventListener(

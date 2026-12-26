@@ -30,6 +30,41 @@ class ObjectiveManager {
                 id: "chapterCompleted",
                 text: "Explora Salerno"
             }
+        ],
+
+        2: [
+            {
+                id: "prepareForClass",
+                text: "Prepárate para tu primer día de universidad"
+            },
+            {
+                id: "findUniversity",
+                text: "Averigua cómo llegar a la universidad"
+            },
+            {
+                id: "takeUniversityBus",
+                text: "Encuentra el autobús hacia la universidad"
+            },
+            {
+                id: "findPhysicsClass",
+                text: "Encuentra el aula de Física"
+            },
+            {
+                id: "attendPhysicsClass",
+                text: "Asiste a tu primera clase"
+            },
+            {
+                id: "meetFriends",
+                text: "Conoce a Pablo y Lucía"
+            },
+            {
+                id: "firstPlan",
+                text: "Reúnete con tus amigos para tomar algo"
+            },
+            {
+                id: "chapter2Completed",
+                text: "Disfruta de tu Erasmus"
+            }
         ]
     };
 
