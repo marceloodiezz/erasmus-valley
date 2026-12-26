@@ -48,16 +48,8 @@ class CheckpointManager {
 
             const data = JSON.parse(stored);
 
-            if (
-                !data ||
-                data.version !== SaveManager.VERSION ||
-                !data.player ||
-                !data.objective ||
-                !Array.isArray(data.inventory) ||
-                !data.decisions ||
-                typeof data.decisions !== "object" ||
-                Array.isArray(data.decisions)
-            ) {
+            // El checkpoint utiliza el mismo formato que una partida.
+            if (!SaveManager.isValid(data) || data.mentalHealth <= 0) {
                 return null;
             }
 
