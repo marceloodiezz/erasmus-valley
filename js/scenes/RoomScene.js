@@ -15,7 +15,7 @@ class RoomScene extends Phaser.Scene {
         // Cargar el mapa de la habitación.
         this.load.image(
             "amy-room",
-            "assets/maps/room_amanda.png"
+            "assets/maps/chapter1/room_amanda.png"
         );
     }
 

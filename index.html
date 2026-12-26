@@ -685,63 +685,66 @@
     </div>
 
     <!-- =====================================
-         SCRIPTS
+        SCRIPTS
     ===================================== -->
 
     <!-- Motor del videojuego -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.90.0/phaser.min.js"></script>
 
-    <!-- Personajes -->
-    <script src="js/entities/Player.js"></script>
+    <!-- Sistemas generales -->
     <script src="js/systems/SceneUtils.js"></script>
-
-    <!-- Sistemas -->
-    <script src="js/systems/DialogManager.js"></script>
     <script src="js/systems/SaveManager.js"></script>
     <script src="js/systems/CheckpointManager.js"></script>
     <script src="js/systems/ObjectiveManager.js"></script>
     <script src="js/systems/ChapterProgressManager.js"></script>
     <script src="js/systems/HUDManager.js"></script>
     <script src="js/systems/MentalHealthManager.js"></script>
+    <script src="js/systems/DialogManager.js"></script>
     <script src="js/systems/InteractionManager.js"></script>
-    <script src="js/systems/LearningAgreementManager.js"></script>
-    <script src="js/systems/RoomLearningAgreementController.js"></script>
-    <script src="js/systems/SuitcaseManager.js"></script>
-    <script src="js/systems/RoomSuitcaseController.js"></script>
-    <script src="js/systems/AirportCheckInManager.js"></script>
-    <script src="js/systems/AirportCheckInController.js"></script>
-    <script src="js/systems/AirportSecurityManager.js"></script>
-    <script src="js/systems/AirportSecurityController.js"></script>
-    <script src="js/systems/AirportBoardManager.js"></script>
-    <script src="js/systems/AirportBoardingController.js"></script>
     <script src="js/systems/ChapterJourneyManager.js"></script>
     <script src="js/systems/ChapterCompleteManager.js"></script>
-    <script src="js/systems/Chapter1EndingController.js"></script>
+    <script src="js/systems/TouchControls.js"></script>
 
-    <!-- Datos -->
-    <script src="js/data/roomInteractions.js"></script>
-    <script src="js/data/chapter1Intro.js"></script>
-    <script src="js/data/learningAgreement.js"></script>
-    <script src="js/data/suitcaseItems.js"></script>
-    <script src="js/data/airportInteractions.js"></script>
-    <script src="js/data/airportCheckIn.js"></script>
-    <script src="js/data/airportSecurity.js"></script>
-    <script src="js/data/airportBoarding.js"></script>
-    <script src="js/data/chapter1Ending.js"></script>
+    <!-- Datos del capítulo 1 -->
+    <script src="js/chapters/chapter1/data/roomInteractions.js"></script>
+    <script src="js/chapters/chapter1/data/chapter1Intro.js"></script>
+    <script src="js/chapters/chapter1/data/learningAgreement.js"></script>
+    <script src="js/chapters/chapter1/data/suitcaseItems.js"></script>
+    <script src="js/chapters/chapter1/data/airportInteractions.js"></script>
+    <script src="js/chapters/chapter1/data/airportCheckIn.js"></script>
+    <script src="js/chapters/chapter1/data/airportSecurity.js"></script>
+    <script src="js/chapters/chapter1/data/airportBoarding.js"></script>
+    <script src="js/chapters/chapter1/data/chapter1Ending.js"></script>
+
+    <!-- Entidades -->
+    <script src="js/entities/Player.js"></script>
+
+    <!-- Minijuegos del capítulo 1 -->
+    <script src="js/chapters/chapter1/minigames/LearningAgreementManager.js"></script>
+    <script src="js/chapters/chapter1/minigames/SuitcaseManager.js"></script>
+    <script src="js/chapters/chapter1/minigames/AirportCheckInManager.js"></script>
+    <script src="js/chapters/chapter1/minigames/AirportSecurityManager.js"></script>
+    <script src="js/chapters/chapter1/minigames/AirportBoardManager.js"></script>
+
+    <!-- Controladores del capítulo 1 -->
+    <script src="js/chapters/chapter1/controllers/RoomLearningAgreementController.js"></script>
+    <script src="js/chapters/chapter1/controllers/RoomSuitcaseController.js"></script>
+    <script src="js/chapters/chapter1/controllers/AirportCheckInController.js"></script>
+    <script src="js/chapters/chapter1/controllers/AirportSecurityController.js"></script>
+    <script src="js/chapters/chapter1/controllers/AirportBoardingController.js"></script>
+    <script src="js/chapters/chapter1/controllers/Chapter1EndingController.js"></script>
 
     <!-- Escenarios -->
     <script src="js/scenes/RoomScene.js"></script>
     <script src="js/scenes/AirportScene.js"></script>
 
+    <!-- Navegación y gestores globales -->
     <script src="js/systems/SceneRegistry.js"></script>
     <script src="js/systems/GameNavigation.js"></script>
-    <script src="js/systems/MenuManager.js"></script>
     <script src="js/systems/GameOverManager.js"></script>
+    <script src="js/systems/MenuManager.js"></script>
 
-    <!-- Controles táctiles -->
-    <script src="js/systems/TouchControls.js"></script>
-
-    <!-- Configuración principal -->
+    <!-- Configuración e inicialización -->
     <script src="js/main.js"></script>
 
 </body>

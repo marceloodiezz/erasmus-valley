@@ -17,7 +17,7 @@ class AirportScene extends Phaser.Scene {
 
         this.load.image(
             "airport-map",
-            "assets/maps/airport.png"
+            "assets/maps/chapter1/airport.png"
         );
     }
 
