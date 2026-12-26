@@ -55,15 +55,9 @@ class RoomScene extends Phaser.Scene {
 
         this.scale.on("resize", this.resizeCamera, this);
 
-        // Decisiones tomadas durante la partida.
-        this.decisions = {
-            ...(this.startData.saveData?.decisions ?? {})
-        };
-
         // Sistema de diálogos.
         this.dialog = new DialogManager((id, value) => {
-            this.decisions[id] = value;
-            this.saveProgress();
+            this.saveProgress({ [id]: value });
         });
 
         // =====================================
@@ -312,14 +306,14 @@ class RoomScene extends Phaser.Scene {
     // GUARDADO DE PARTIDA
     // =====================================
 
-    saveProgress() {
+    saveProgress(decisions = {}) {
         return SaveManager.save({
             scene: "RoomScene",
             player: {
                 x: this.player.sprite.x,
                 y: this.player.sprite.y
             },
-            decisions: this.decisions
+            decisions
         });
     }
 

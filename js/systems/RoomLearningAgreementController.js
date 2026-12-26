@@ -26,8 +26,7 @@ class RoomLearningAgreementController {
 
     saveDecision(key, value) {
         // Registrar las asignaturas Erasmus elegidas.
-        this.scene.decisions[key] = value;
-        this.scene.saveProgress();
+        this.scene.saveProgress({ [key]: value });
     }
 
     // =====================================
@@ -48,7 +47,7 @@ class RoomLearningAgreementController {
         // Amanda ya decidió organizar las asignaturas.
         // Puede volver directamente al minijuego.
         if (
-            this.scene.decisions.learning_agreement ===
+            SaveManager.load()?.decisions.learning_agreement ===
             "responsable"
         ) {
             this.learningAgreement.open();
@@ -62,7 +61,7 @@ class RoomLearningAgreementController {
             // Abrir el minijuego únicamente si eligió
             // organizar las asignaturas.
             if (
-                this.scene.decisions.learning_agreement ===
+                SaveManager.load()?.decisions.learning_agreement ===
                 "responsable"
             ) {
                 this.learningAgreement.open();
@@ -78,7 +77,7 @@ class RoomLearningAgreementController {
         // Completar el objetivo.
         ObjectiveManager.complete("learningAgreement");
 
-        // Guardar posición y decisiones.
+        // Guardar la posición actual.
         this.scene.saveProgress();
 
         // Crear el checkpoint para la maleta.

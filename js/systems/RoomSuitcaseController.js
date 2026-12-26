@@ -42,7 +42,7 @@ class RoomSuitcaseController {
         }
 
         // Primera interacción con la maleta.
-        if (!this.scene.decisions.suitcase_started) {
+        if (!SaveManager.load()?.decisions.suitcase_started) {
 
             this.scene.dialog.open({
                 lines: [
@@ -62,8 +62,9 @@ class RoomSuitcaseController {
             }, () => {
 
                 // Recordar que ya se mostró la introducción.
-                this.scene.decisions.suitcase_started = true;
-                this.scene.saveProgress();
+                this.scene.saveProgress({
+                    suitcase_started: true
+                });
 
                 // Abrir el minijuego.
                 this.suitcase.open();
@@ -89,7 +90,7 @@ class RoomSuitcaseController {
         // Avanzar al objetivo del aeropuerto.
         ObjectiveManager.complete("packingSuitcase");
 
-        // Conservar la posición y las decisiones.
+        // Guardar la posición actual.
         this.scene.saveProgress();
 
         // Crear el checkpoint tras preparar la maleta.
