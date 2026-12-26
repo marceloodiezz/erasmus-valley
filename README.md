@@ -12,7 +12,7 @@
 
 El juego está disponible directamente desde el navegador, sin necesidad de instalación.
 
-> **🚧 Versión en desarrollo:** actualmente puedes explorar la habitación de Amanda, interactuar con objetos, mantener conversaciones y tomar decisiones. Los cinco capítulos todavía están en desarrollo.
+> **🚧 Versión en desarrollo:** el capítulo 1, Rumbo a Salerno, está completo en la rama de desarrollo. Los capítulos 2 a 5 están pendientes de implementación.
 
 ---
 
@@ -74,7 +74,7 @@ Por suerte, podrás reintentarlo desde un punto de control. Bastante castigo es 
 | Seleccionar respuestas | Teclas numéricas o clic |
 | Volver al menú | Botón «Volver al menú» |
 
-Se prevé incorporar controles táctiles para móvil y tablet en horizontal. **Actualmente se recomienda jugar desde un ordenador con teclado.**
+El juego dispone de controles mediante teclado y controles táctiles mediante joystick. En dispositivos móviles y tablets está diseñado para jugarse en horizontal. **Actualmente se recomienda jugar desde un ordenador con teclado.**
 
 El proyecto está en desarrollo, así que la compatibilidad y algunos controles pueden cambiar durante las pruebas.
 
@@ -93,8 +93,14 @@ Para consultar la historia, las mecánicas y el plan de implementación, ver **[
 - [x] Historia y estructura de los cinco capítulos.
 - [x] Diseño de las decisiones y las rutas alternativas.
 - [x] Prototipo jugable.
-- [ ] Cinco capítulos implementados.
-- [ ] Pruebas, personalización y publicación.
+- [x] Capítulo 1: Rumbo a Salerno.
+- [x] Sistemas de guardado, progreso y checkpoints.
+- [x] Organización del proyecto por capítulos.
+- [ ] Capítulo 2: Supervivencia — Primeros días.
+- [ ] Capítulo 3: Vida Erasmus.
+- [ ] Capítulo 4: Eurotrip.
+- [ ] Capítulo 5: Operación Navidad.
+- [ ] Pruebas finales y publicación.
 
 ---
 

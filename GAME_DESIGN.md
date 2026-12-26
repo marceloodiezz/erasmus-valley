@@ -443,26 +443,33 @@ Música y sonidos opcionales, que puedan silenciarse. Es suficiente con algunos 
 
 Vite y otros sistemas de construcción son **opcionales**: se incorporarán solo si facilitan el desarrollo o el despliegue. Se evitarán dependencias sin una función clara.
 
-### 11.2. Estructura mínima orientativa
+### 11.2. Estructura del proyecto
 
 ```text
-Erasmus-Valley/
+erasmus-valley/
+├── assets/
+│   ├── maps/
+│   │   └── chapter1/
+│   └── sprites/
+├── js/
+│   ├── chapters/
+│   │   └── chapter1/
+│   │       ├── controllers/
+│   │       ├── data/
+│   │       └── minigames/
+│   ├── entities/
+│   ├── scenes/
+│   ├── systems/
+│   └── main.js
 ├── index.html
 ├── style.css
-├── js/
-│   ├── main.js          # Inicio, configuración y escenas
-│   ├── game.js          # Movimiento, interacción, salud y guardado
-│   ├── story.js         # Capítulos, NPC, diálogos y decisiones
-│   └── minigames.js     # Puzles reutilizables (si hacen falta)
-├── assets/
-│   ├── sprites/
-│   ├── maps/
-│   └── audio/
 ├── README.md
 └── GAME_DESIGN.md
 ```
 
-Es un **punto de partida, no una obligación**. Si `game.js` termina siendo demasiado grande, se dividirá. Si `minigames.js` no es necesario, no se creará. Los capítulos no necesitan un archivo propio hasta que exista una razón práctica.
+Los sistemas generales se mantienen separados de los controladores, minijuegos y datos específicos de cada capítulo.
+
+Los siguientes capítulos seguirán esta misma organización, reutilizando los sistemas y recursos existentes siempre que sea posible.
 
 ### 11.3. Principios de implementación
 
@@ -482,22 +489,22 @@ La colaboración consistirá en diseñar una pieza pequeña, escribir o adaptar 
 
 ### Etapa 1. Prototipo jugable
 
-- [ ] Crear la página y arrancar el escenario.
-- [ ] Mostrar a Amy y moverla en cuatro direcciones.
-- [ ] Añadir un escenario de habitación con obstáculos.
-- [ ] Interactuar con un objeto y un NPC.
-- [ ] Mostrar un diálogo con dos respuestas y consecuencias visibles.
+- [x] Crear la página y arrancar el escenario.
+- [x] Mostrar a Amy y moverla en cuatro direcciones.
+- [x] Añadir un escenario de habitación con obstáculos.
+- [x] Interactuar con un objeto y un NPC.
+- [x] Mostrar un diálogo con dos respuestas y consecuencias visibles.
 
 **Resultado:** una habitación pequeña que ya parece un videojuego.
 
 ### Etapa 2. Capítulo 1 completo
 
-- [ ] Objetivos y progreso.
-- [ ] Learning Agreement.
-- [ ] Maleta con límite de peso.
-- [ ] Aeropuerto y seguridad.
-- [ ] Embarque y llegada a Salerno.
-- [ ] Salud mental y guardado local.
+- [x] Objetivos y progreso.
+- [x] Learning Agreement.
+- [x] Maleta con límite de peso.
+- [x] Aeropuerto y seguridad.
+- [x] Embarque y llegada a Salerno.
+- [x] Salud mental y guardado local.
 
 **Resultado:** primera aventura de principio a fin.
 
@@ -557,11 +564,13 @@ Cuando se incorporen assets externos se documentará su origen y atribución en 
 ## 15. Estado actual
 
 - [x] Concepto y narrativa de los cinco capítulos.
-- [x] Mecánicas centrales y sistema simple de consecuencias.
-- [x] Tres rutas alternativas de Eurotrip.
-- [x] Propuesta de tecnología y plan incremental.
-- [ ] Prototipo funcional.
-- [ ] Capítulos implementados.
-- [ ] Pruebas y publicación.
+- [x] Mecánicas centrales y sistema de consecuencias.
+- [x] Diseño de las tres rutas alternativas de Eurotrip.
+- [x] Prototipo funcional.
+- [x] Capítulo 1 implementado.
+- [x] Sistemas generales de guardado, navegación y progreso.
+- [x] Reorganización del proyecto por capítulos.
+- [ ] Capítulos 2, 3, 4 y 5.
+- [ ] Pruebas finales y publicación.
 
 **Regla final:** si una idea añade mucha programación y apenas mejora el juego, simplificarla. Si una decisión mejora el humor, la historia o el recuerdo que se llevará Amy, intentar conservarla.
