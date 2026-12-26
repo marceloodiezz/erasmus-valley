@@ -9,32 +9,10 @@ class RoomScene extends Phaser.Scene {
     }
 
     preload() {
-        const path = "assets/sprites/";
+        // Cargar los sprites de Amanda.
+        Player.preload(this);
 
-        this.load.spritesheet(
-            "amy-down",
-            path + "Amanda_walk_Forward_64x64.png",
-            { frameWidth: 64, frameHeight: 64 }
-        );
-
-        this.load.spritesheet(
-            "amy-up",
-            path + "Amanda_walk_Up_64x64.png",
-            { frameWidth: 64, frameHeight: 64 }
-        );
-
-        this.load.spritesheet(
-            "amy-left",
-            path + "Amanda_walk_Left_64x64.png",
-            { frameWidth: 64, frameHeight: 64 }
-        );
-
-        this.load.spritesheet(
-            "amy-right",
-            path + "Amanda_walk_Right_64x64.png",
-            { frameWidth: 64, frameHeight: 64 }
-        );
-
+        // Cargar el mapa de la habitación.
         this.load.image(
             "amy-room",
             "assets/maps/room_amanda.png"
@@ -42,8 +20,8 @@ class RoomScene extends Phaser.Scene {
     }
 
     create() {
-        this.roomWidth = 960;
-        this.roomHeight = 576;
+        this.roomWidth = SceneUtils.MAP_WIDTH;
+        this.roomHeight = SceneUtils.MAP_HEIGHT;
 
         this.physics.world.setBounds(
             0, 0,
@@ -88,107 +66,57 @@ class RoomScene extends Phaser.Scene {
             this.saveProgress();
         });
 
-        // Minijuego del Learning Agreement.
-        this.learningAgreement = new LearningAgreementManager({
+        // =====================================
+        // LEARNING AGREEMENT
+        // =====================================
 
-            onDecision: (key, value) => {
-                // Registrar las asignaturas Erasmus elegidas.
-                this.decisions[key] = value;
-                this.saveProgress();
+        // Controlador de la misión.
+        this.learningAgreementController = new RoomLearningAgreementController(this);
+
+        // Mantener el acceso al minijuego para las comprobaciones y el cierre de interfaces.
+        this.learningAgreement = this.learningAgreementController.learningAgreement;
+
+        // =====================================
+        // MALETA
+        // =====================================
+
+        // Controlador de la misión.
+        this.suitcaseController = new RoomSuitcaseController(this);
+
+        // Mantener el acceso al minijuego para las comprobaciones y el cierre de interfaces.
+        this.suitcase = this.suitcaseController.suitcase;
+
+        // =====================================
+        // INTERFACES BLOQUEANTES
+        // =====================================
+
+        this.modalManagers = [
+            this.learningAgreement,
+            this.suitcase
+        ];
+
+        // Acciones especiales de la habitación.
+        const interactionHandlers = {
+            desk: (interaction) => {
+                this.learningAgreementController.interact(interaction);
             },
 
-            onComplete: () => {
-                // Completar el Learning Agreement.
-                ObjectiveManager.complete("learningAgreement");
-
-                // Guardar la posición y las decisiones actuales.
-                this.saveProgress();
-
-                // Crear el checkpoint para la maleta.
-                if (ObjectiveManager.isCurrent("packingSuitcase")) {
-                    CheckpointManager.capture();
-                }
-
-                HUDManager.refresh();
+            suitcase: () => {
+                this.suitcaseController.interact();
             },
 
-            onClose: (completed) => {
-                // Si abandona antes de terminar, vuelve a explorar.
-                if (!completed) {
-                    return;
-                }
-
-                // Conversación tras aprobar el documento.
-                this.dialog.open({
-                    lines: [
-                        {
-                            speaker: "Marcelo",
-                            text: learningAgreementData.completion.narrator
-                        },
-                        {
-                            speaker: "Amanda",
-                            text: learningAgreementData.completion.amanda
-                        }
-                    ]
-                });
+            door: () => {
+                this.interactWithDoor();
             }
-        });
-
-        // Minijuego de preparar la maleta.
-        this.suitcase = new SuitcaseManager({
-
-            onComplete: (result) => {
-                // Guardar el equipaje definitivo.
-                SaveManager.save({
-                    inventory: [...result.items]
-                });
-
-                // Avanzar al objetivo del aeropuerto.
-                ObjectiveManager.complete("packingSuitcase");
-
-                // Conservar la posición y las decisiones.
-                this.saveProgress();
-
-                // Crear el checkpoint tras preparar la maleta.
-                if (ObjectiveManager.isCurrent("airportCheckIn")) {
-                    CheckpointManager.capture();
-                }
-
-                HUDManager.refresh();
-            },
-
-            onClose: (completed) => {
-                // Si abandona la maleta, vuelve a explorar.
-                if (!completed) {
-                    return;
-                }
-
-                // Conversación al terminar la misión.
-                this.dialog.open({
-                    lines: [
-                        {
-                            speaker: "Marcelo",
-                            text: suitcaseData.completion.narrator
-                        },
-                        {
-                            speaker: "Amanda",
-                            text: suitcaseData.completion.amanda
-                        },
-                        {
-                            speaker: "Amanda",
-                            text: "¡Ya está todo! Ahora tengo que salir por la puerta para ir al aeropuerto."
-                        }
-                    ]
-                });
-            }
-        });
+        };
 
         // Sistema de interacciones.
         this.interactionManager = new InteractionManager(
             this,
             this.player,
             roomInteractions,
-            this.dialog
+            this.dialog,
+            interactionHandlers
         );
 
         // Gestionar pausa.
@@ -221,8 +149,8 @@ class RoomScene extends Phaser.Scene {
                 this.handlePageHide
             );
 
-            this.learningAgreement.destroy();
-            this.suitcase.destroy();
+            this.learningAgreementController.destroy();
+            this.suitcaseController.destroy();
 
             this.interactionManager.destroy();
             this.dialog.destroy();
@@ -241,102 +169,6 @@ class RoomScene extends Phaser.Scene {
                 lines: chapter1Intro.lines
             });
         }
-    }
-
-    // =====================================
-    // INTERACCIÓN CON EL PORTÁTIL
-    // =====================================
-
-    interactWithDesk(interaction) {
-
-        // El Learning Agreement ya está completado.
-        if (!ObjectiveManager.isCurrent("learningAgreement")) {
-            this.dialog.open({
-                speaker: "Amanda",
-                text: "El Learning Agreement ya está aprobado. Un problema menos antes de irme."
-            });
-
-            return;
-        }
-
-        // Amanda ya decidió organizar las asignaturas.
-        // Puede volver directamente al minijuego.
-        if (this.decisions.learning_agreement === "responsable") {
-            this.learningAgreement.open();
-            return;
-        }
-
-        // Si eligió mirar los vuelos, podrá volver
-        // a tomar la decisión cuando quiera.
-        this.dialog.open(interaction, () => {
-
-            // Solo abrir el minijuego si eligió
-            // organizar las asignaturas.
-            if (this.decisions.learning_agreement === "responsable") {
-                this.learningAgreement.open();
-            }
-        });
-    }
-
-    // =====================================
-    // INTERACCIÓN CON LA MALETA
-    // =====================================
-
-    interactWithSuitcase() {
-
-        // Todavía falta completar el papeleo.
-        if (ObjectiveManager.isCurrent("learningAgreement")) {
-            this.dialog.open({
-                speaker: "Amanda",
-                text: "Antes de preparar la maleta debería terminar el Learning Agreement. Una cosa cada vez..."
-            });
-
-            return;
-        }
-
-        // La maleta ya está preparada.
-        if (!ObjectiveManager.isCurrent("packingSuitcase")) {
-            this.dialog.open({
-                speaker: "Amanda",
-                text: "La maleta ya está preparada. Espero no haberme olvidado nada."
-            });
-
-            return;
-        }
-
-        // Primera interacción con la maleta.
-        if (!this.decisions.suitcase_started) {
-
-            this.dialog.open({
-                lines: [
-                    {
-                        speaker: "Amanda",
-                        text: "Vale, el Learning Agreement ya está. Ahora toca preparar la maleta."
-                    },
-                    {
-                        speaker: "Marcelo",
-                        text: "Tienes un límite de 20 kilos. Lo difícil va a ser convencerte de que no necesitas llevarte toda Asturias."
-                    },
-                    {
-                        speaker: "Amanda",
-                        text: "A ver qué consigo meter..."
-                    }
-                ]
-            }, () => {
-
-                // Recordar que ya se mostró la introducción.
-                this.decisions.suitcase_started = true;
-                this.saveProgress();
-
-                // Abrir el minijuego.
-                this.suitcase.open();
-            });
-
-            return;
-        }
-
-        // En siguientes interacciones, abrir directamente.
-        this.suitcase.open();
     }
 
     // =====================================
@@ -360,6 +192,16 @@ class RoomScene extends Phaser.Scene {
             this.dialog.open({
                 speaker: "Amanda",
                 text: "Antes de irme debería preparar la maleta. No pienso comprarme toda la ropa otra vez en Italia."
+            });
+
+            return;
+        }
+
+        // Solo permitir salir cuando toca ir al aeropuerto.
+        if (!ObjectiveManager.isCurrent("airportCheckIn")) {
+            this.dialog.open({
+                speaker: "Amanda",
+                text: "Ahora mismo no tengo que ir al aeropuerto."
             });
 
             return;
@@ -447,12 +289,13 @@ class RoomScene extends Phaser.Scene {
     }
 
     addObstacle(x, y, width, height) {
-        const zone = this.add.zone(x, y, width, height);
-
-        this.physics.add.existing(zone, true);
-        this.obstacles.add(zone);
-
-        return zone;
+        return SceneUtils.addObstacle(
+            this,
+            x,
+            y,
+            width,
+            height
+        );
     }
 
     handlePause() {
@@ -485,27 +328,10 @@ class RoomScene extends Phaser.Scene {
     // =====================================
 
     resizeCamera() {
-        const width = this.scale.width;
-        const height = this.scale.height;
-
-        if (width <= 0 || height <= 0) {
-            return;
-        }
-
-        const camera = this.cameras.main;
-
-        camera.setViewport(0, 0, width, height);
-
-        camera.setZoom(
-            Math.min(
-                width / this.roomWidth,
-                height / this.roomHeight
-            )
-        );
-
-        camera.centerOn(
-            this.roomWidth / 2,
-            this.roomHeight / 2
+        SceneUtils.resizeCamera(
+            this,
+            this.roomWidth,
+            this.roomHeight
         );
     }
 
@@ -514,11 +340,7 @@ class RoomScene extends Phaser.Scene {
     // =====================================
 
     update() {
-        if (
-            this.dialog.isOpen() ||
-            this.learningAgreement.isOpen() ||
-            this.suitcase.isOpen()
-        ) {
+        if (SceneUtils.isGameplayBlocked(this)) {
             this.player.resetMovement();
             return;
         }

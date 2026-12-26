@@ -1,10 +1,11 @@
 class InteractionManager {
 
-    constructor(scene, player, interactions, dialog) {
+    constructor(scene, player, interactions, dialog, handlers = {}) {
         this.scene = scene;
         this.player = player;
         this.interactions = interactions;
         this.dialog = dialog;
+        this.handlers = handlers;
 
         this.radius = 90;
         this.nearbyInteraction = null;
@@ -164,12 +165,7 @@ class InteractionManager {
         if (
             !menu.classList.contains("hidden") ||
             !this.scene.scene.isActive() ||
-            this.dialog.isOpen() ||
-            this.scene.learningAgreement?.isOpen() ||
-            this.scene.suitcase?.isOpen() ||
-            this.scene.checkIn?.isOpen() ||
-            this.scene.security?.isOpen() ||
-            this.scene.board?.isOpen()
+            SceneUtils.isGameplayBlocked(this.scene)
         ) {
             this.nearbyInteraction = null;
             this.hideIndicator();
@@ -203,13 +199,15 @@ class InteractionManager {
         this.handleKeyDown = (event) => {
             if (!this.scene.scene.isActive()) return;
 
-            // No interactuar con el escenario durante el minijuego.
+            // Las interfaces especiales gestionan su propia entrada.
+            if (SceneUtils.isModalOpen(this.scene)) {
+                return;
+            }
+
+            // Durante el final solo se permite avanzar diálogos.
             if (
-                this.scene.learningAgreement?.isOpen() ||
-                this.scene.suitcase?.isOpen() ||
-                this.scene.checkIn?.isOpen() ||
-                this.scene.security?.isOpen() ||
-                this.scene.board?.isOpen()
+                this.scene.endingActive &&
+                !this.dialog.isOpen()
             ) {
                 return;
             }
@@ -248,7 +246,9 @@ class InteractionManager {
             if (event.repeat) return;
 
             if (this.dialog.isOpen()) {
-                this.dialog.next();
+                if (!this.dialog.hasChoices()) {
+                    this.dialog.next();
+                }
             } else if (this.nearbyInteraction) {
                 this.tryInteract(this.nearbyInteraction);
             }
@@ -269,23 +269,13 @@ class InteractionManager {
         // No interactuar si la escena está pausada.
         if (!this.scene.scene.isActive()) return;
 
-        if (
-            this.scene.learningAgreement?.isOpen() ||
-            this.scene.suitcase?.isOpen() ||
-            this.scene.checkIn?.isOpen() ||
-            this.scene.security?.isOpen() ||
-            this.scene.board?.isOpen()
-        ) {
-            return;
-        }
+        // No interactuar durante diálogos, minijuegos o finales.
+        if (SceneUtils.isGameplayBlocked(this.scene)) return;
 
         // No interactuar desde el menú.
         const menu = document.getElementById("main-menu");
 
         if (!menu.classList.contains("hidden")) return;
-
-        // No abrir otro diálogo si ya hay uno activo.
-        if (this.dialog.isOpen()) return;
 
         // Calcular la distancia entre Amanda y el objeto.
         const position = this.player.sprite.body.center;
@@ -311,61 +301,16 @@ class InteractionManager {
         // Avisar a los controles táctiles.
         this.scene.game.events.emit("interaction-open");
 
-        // Portatil
-        if (interaction.id === "desk" && typeof this.scene.interactWithDesk === "function") {
-            this.scene.interactWithDesk(interaction);
+        // Buscar una acción específica para esta interacción.
+        const handler = this.handlers[interaction.id];
+
+        if (typeof handler === "function") {
+            handler(interaction);
             return;
         }
 
-        // Maleta
-        if (interaction.id === "suitcase" && typeof this.scene.interactWithSuitcase === "function") {
-            this.scene.interactWithSuitcase();
-            return;
-        }
-
-        // Puerta de la habitación
-        if (interaction.id === "door" && typeof this.scene.interactWithDoor === "function") {
-            this.scene.interactWithDoor();
-            return;
-        }
-
-        // Mostrador de facturación del aeropuerto
-        if (interaction.id === "checkIn" && typeof this.scene.interactWithCheckIn === "function") {
-            this.scene.interactWithCheckIn();
-            return;
-        }
-
-        // Control de seguridad del aeropuerto
-        if (interaction.id === "security" && typeof this.scene.interactWithSecurity === "function") {
-            this.scene.interactWithSecurity();
-            return;
-        }
-
-        // Panel de vuelos del aeropuerto
-        if (
-            interaction.id === "flightBoard" &&
-            typeof this.scene.interactWithFlightBoard === "function"
-        ) {
-            this.scene.interactWithFlightBoard();
-            return;
-        }
-
-        // Puertas de embarque
-        const boardingGates = {
-            gateA1: "A1",
-            gateA2: "A2",
-            gateA3: "A3"
-        };
-
-        if (boardingGates[interaction.id] && typeof this.scene.interactWithBoardingGate === "function") {
-            this.scene.interactWithBoardingGate(
-                boardingGates[interaction.id]
-            );
-
-            return;
-        }
-
-        // Interacciones normales
+        // Si no tiene una acción específica,
+        // mostrar su diálogo habitual.
         this.dialog.open(interaction);
     }
 

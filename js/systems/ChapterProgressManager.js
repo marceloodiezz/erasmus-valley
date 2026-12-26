@@ -1,0 +1,136 @@
+class ChapterProgressManager {
+
+    // =====================================
+    // CONSULTAR CAPÍTULOS COMPLETADOS
+    // =====================================
+
+    static getCompleted() {
+        const saveData = SaveManager.load();
+
+        if (!saveData) {
+            return [];
+        }
+
+        const completed = [...saveData.completedChapters];
+
+        // Compatibilidad con partidas anteriores.
+        if (
+            saveData.decisions.chapter1_completed &&
+            !completed.includes(1)
+        ) {
+            completed.push(1);
+        }
+
+        return completed.sort((a, b) => a - b);
+    }
+
+    // =====================================
+    // COMPROBAR SI UN CAPÍTULO ESTÁ COMPLETADO
+    // =====================================
+
+    static isCompleted(chapter) {
+        return this.getCompleted().includes(chapter);
+    }
+
+    // =====================================
+    // REGISTRAR UN CAPÍTULO COMPLETADO
+    // =====================================
+
+    static complete(chapter) {
+        const saveData = SaveManager.load();
+
+        if (!saveData) {
+            return false;
+        }
+
+        // Solo se puede completar el capítulo actual.
+        if (saveData.chapter !== chapter) {
+            return false;
+        }
+
+        // Evitar registros duplicados.
+        const completed = this.getCompleted();
+
+        if (completed.includes(chapter)) {
+            // Sincronizar también partidas antiguas.
+            if (saveData.completedChapters.includes(chapter)) {
+                return true;
+            }
+        } else {
+            completed.push(chapter);
+        }
+
+        return SaveManager.save({
+            completedChapters: completed.sort((a, b) => a - b)
+        });
+    }
+
+    // =====================================
+    // COMENZAR EL SIGUIENTE CAPÍTULO
+    // =====================================
+
+    static startNextChapter(sceneKey, startPosition) {
+        const saveData = SaveManager.load();
+
+        if (!saveData) {
+            return false;
+        }
+
+        const nextChapter = saveData.chapter + 1;
+
+        // El juego tiene cinco capítulos.
+        if (nextChapter > 5) {
+            return false;
+        }
+
+        // No avanzar si el capítulo actual
+        // todavía no está completado.
+        if (!this.isCompleted(saveData.chapter)) {
+            return false;
+        }
+
+        // El siguiente capítulo debe tener
+        // al menos un objetivo definido.
+        const firstObjective = ObjectiveManager.getFirst(
+            nextChapter
+        );
+
+        if (!firstObjective) {
+            return false;
+        }
+
+        // Comprobar que la escena está registrada.
+        if (!SceneRegistry.getSceneKeys().includes(sceneKey)) {
+            return false;
+        }
+
+        // Validar la posición inicial.
+        if (
+            !startPosition ||
+            !Number.isFinite(startPosition.x) ||
+            !Number.isFinite(startPosition.y) ||
+            startPosition.x < 0 ||
+            startPosition.y < 0
+        ) {
+            return false;
+        }
+
+        // Guardar el estado inicial del nuevo capítulo.
+        const saved = SaveManager.save({
+            chapter: nextChapter,
+            objective: firstObjective,
+            scene: sceneKey,
+            player: {
+                x: startPosition.x,
+                y: startPosition.y
+            }
+        });
+
+        if (!saved) {
+            return false;
+        }
+
+        // Crear el checkpoint inicial del capítulo.
+        return CheckpointManager.capture();
+    }
+}

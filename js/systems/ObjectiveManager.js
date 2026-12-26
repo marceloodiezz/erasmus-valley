@@ -1,57 +1,76 @@
 class ObjectiveManager {
 
     // =====================================
-    // OBJETIVOS DEL CAPÍTULO 1
+    // OBJETIVOS POR CAPÍTULO
     // =====================================
 
-    static OBJECTIVES = [
-        {
-            id: "learningAgreement",
-            text: "Completa el Learning Agreement"
-        },
-        {
-            id: "packingSuitcase",
-            text: "Prepara la maleta"
-        },
-        {
-            id: "airportCheckIn",
-            text: "Factura tu equipaje en los mostradores del aeropuerto."
-        },
-        {
-            id: "airportSecurity",
-            text: "Supera el control de seguridad"
-        },
-        {
-            id: "boardingGate",
-            text: "Encuentra la puerta de embarque"
-        },
-        {
-            id: "chapterCompleted",
-            text: "Explora Salerno"
-        }
-    ];
+    static CHAPTER_OBJECTIVES = {
+        1: [
+            {
+                id: "learningAgreement",
+                text: "Completa el Learning Agreement"
+            },
+            {
+                id: "packingSuitcase",
+                text: "Prepara la maleta"
+            },
+            {
+                id: "airportCheckIn",
+                text: "Factura tu equipaje en los mostradores del aeropuerto."
+            },
+            {
+                id: "airportSecurity",
+                text: "Supera el control de seguridad"
+            },
+            {
+                id: "boardingGate",
+                text: "Encuentra la puerta de embarque"
+            },
+            {
+                id: "chapterCompleted",
+                text: "Explora Salerno"
+            }
+        ]
+    };
 
     // =====================================
-    // CONSULTAR EL OBJETIVO ACTUAL
+    // CONSULTAR OBJETIVOS
+    // =====================================
+
+    static getObjectives(chapter) {
+        return this.CHAPTER_OBJECTIVES[chapter] ?? [];
+    }
+
+    static getFirst(chapter) {
+        return this.getObjectives(chapter)[0]?.id ?? null;
+    }
+
+    // =====================================
+    // OBJETIVO ACTUAL
     // =====================================
 
     static getCurrent() {
         const saveData = SaveManager.load();
 
-        if (!saveData) return null;
-
-        return saveData.objective;
+        return saveData?.objective ?? null;
     }
 
     static getCurrentText() {
-        const objective = this.OBJECTIVES.find(
-            item => item.id === this.getCurrent()
+        const saveData = SaveManager.load();
+
+        if (!saveData) {
+            return "";
+        }
+
+        const objectives = this.getObjectives(saveData.chapter);
+
+        const objective = objectives.find(
+            item => item.id === saveData.objective
         );
 
         return objective?.text ?? "";
     }
 
-    // Comprobar si una misión está activa.
     static isCurrent(id) {
         return this.getCurrent() === id;
     }
@@ -63,30 +82,32 @@ class ObjectiveManager {
     static complete(id) {
         const saveData = SaveManager.load();
 
-        if (!saveData || saveData.chapter !== 1) {
+        if (!saveData) {
             return false;
         }
 
-        // Solo se puede completar la misión activa.
+        // Solo completar el objetivo activo.
         if (saveData.objective !== id) {
             return false;
         }
 
-        const index = this.OBJECTIVES.findIndex(
+        const objectives = this.getObjectives(saveData.chapter);
+
+        const index = objectives.findIndex(
             objective => objective.id === id
         );
 
-        // No avanzar si no existe un objetivo siguiente.
+        // No avanzar si el objetivo no existe
+        // o si es el último del capítulo.
         if (
             index === -1 ||
-            index === this.OBJECTIVES.length - 1
+            index === objectives.length - 1
         ) {
             return false;
         }
 
-        const nextObjective = this.OBJECTIVES[index + 1];
+        const nextObjective = objectives[index + 1];
 
-        // Guardar el nuevo objetivo.
         return SaveManager.save({
             objective: nextObjective.id
         });
