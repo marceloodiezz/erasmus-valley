@@ -119,11 +119,19 @@ class ApartmentController {
         this.leaveApartment();
     }
 
+    // =====================================
+    // SALIR DEL PISO
+    // =====================================
+
     leaveApartment() {
-        this.scene.dialog.open({
-            speaker: "Amanda",
-            text: "¡Todo listo! Ahora toca averiguar cómo llegar a la universidad."
-        });
+        this.scene.game.events.emit(
+            "travel-to-scene",
+            "StreetScene",
+            {
+                x: 126,
+                y: 225
+            }
+        );
     }
 
     // =====================================

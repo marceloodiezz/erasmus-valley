@@ -131,6 +131,47 @@ game.events.on(
 );
 
 // =====================================
+// TRANSICIONES ENTRE ESCENARIOS
+// =====================================
+
+const handleTravelToScene = (sceneKey, position) => {
+
+    // Guardar el escenario y la posición de destino.
+    const saved = SaveManager.save({
+        scene: sceneKey,
+
+        player: {
+            x: position.x,
+            y: position.y
+        }
+    });
+
+    if (!saved) {
+        alert("No se pudo guardar el cambio de escenario.");
+        return;
+    }
+
+    // Iniciar el nuevo escenario.
+    navigation.start(sceneKey, {
+        saveData: SaveManager.load()
+    });
+
+    // Recuperar los controles.
+    touchControls.reset();
+
+    touchControlsElement.classList.remove("hidden");
+    backMenuButton.classList.remove("hidden");
+
+    HUDManager.show();
+    HUDManager.refresh();
+};
+
+game.events.on(
+    "travel-to-scene",
+    handleTravelToScene
+);
+
+// =====================================
 // CONTROLES DEL NAVEGADOR
 // =====================================
 
@@ -176,6 +217,11 @@ game.events.once("destroy", () => {
     game.events.off(
         "start-next-chapter",
         handleStartNextChapter
+    );
+
+    game.events.off(
+        "travel-to-scene",
+        handleTravelToScene
     );
 
     window.removeEventListener(

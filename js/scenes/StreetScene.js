@@ -1,0 +1,288 @@
+class StreetScene extends Phaser.Scene {
+
+    constructor() {
+        super("StreetScene");
+    }
+
+    init(data = {}) {
+        this.startData = data;
+    }
+
+    // =====================================
+    // CARGA DE RECURSOS
+    // =====================================
+
+    preload() {
+        Player.preload(this);
+
+        this.load.image(
+            "street-map",
+            "assets/maps/chapter2/salerno_street.png"
+        );
+
+        NPC.preload(this, "Vecino");
+    }
+
+    // =====================================
+    // CREACIÓN DEL ESCENARIO
+    // =====================================
+
+    create() {
+        this.roomWidth = SceneUtils.MAP_WIDTH;
+        this.roomHeight = SceneUtils.MAP_HEIGHT;
+
+        // Límites del escenario.
+        this.physics.world.setBounds(
+            0, 0,
+            this.roomWidth,
+            this.roomHeight
+        );
+
+        // Mostrar el mapa.
+        this.add.image(
+            0, 0, "street-map"
+        ).setOrigin(0);
+
+        // Colisiones.
+        this.obstacles = this.physics.add.staticGroup();
+        this.createCollisions();
+
+        // =====================================
+        // PROTAGONISTA
+        // =====================================
+
+        const savedPlayer = this.startData.saveData?.player;
+
+        this.player = new Player(
+            this,
+            savedPlayer?.x ?? 126,
+            savedPlayer?.y ?? 225
+        );
+
+        this.player.resetMovement();
+
+        this.physics.add.collider(
+            this.player.sprite,
+            this.obstacles
+        );
+
+        // =====================================
+        // PERSONAJES NO JUGABLES
+        // =====================================
+
+        this.neighbor = new NPC(
+            this,
+            "Vecino",
+            540,
+            218,
+            "down"
+        );
+
+        // Evitar que Amanda atraviese al vecino.
+        this.physics.add.collider(
+            this.player.sprite,
+            this.neighbor.sprite
+        );
+
+        // =====================================
+        // CÁMARA
+        // =====================================
+
+        this.cameras.main.setBackgroundColor("#172c30");
+
+        this.resizeCamera();
+
+        this.scale.on("resize", this.resizeCamera, this);
+
+        // =====================================
+        // DIÁLOGOS
+        // =====================================
+
+        this.dialog = new DialogManager((id, value) => {
+            this.saveProgress({ [id]: value });
+        });
+
+        this.modalManagers = [];
+
+        // =====================================
+        // CONTROLADORES DE MISIONES
+        // =====================================
+
+        this.streetController = new StreetController(this);
+
+        // Recuperar el progreso de la misión.
+        this.streetController.checkDirections();
+
+        // =====================================
+        // INTERACCIONES
+        // =====================================
+
+        this.interactionManager = new InteractionManager(
+            this,
+            this.player,
+            streetInteractions,
+            this.dialog,
+            this.streetController.getHandlers()
+        );
+
+        // =====================================
+        // EVENTOS Y GUARDADO
+        // =====================================
+
+        this.events.on("pause", this.handlePause, this);
+
+        // Guardar al entrar en la calle.
+        this.saveProgress();
+
+        // Guardar al cerrar o recargar la página.
+        this.handlePageHide = () => {
+            const menu = document.getElementById("main-menu");
+
+            if (
+                this.scene.isActive() &&
+                menu?.classList.contains("hidden")
+            ) {
+                this.saveProgress();
+            }
+        };
+
+        window.addEventListener(
+            "pagehide",
+            this.handlePageHide
+        );
+
+        // =====================================
+        // LIMPIEZA
+        // =====================================
+
+        this.events.once("shutdown", () => {
+            this.scale.off(
+                "resize",
+                this.resizeCamera,
+                this
+            );
+
+            this.events.off(
+                "pause",
+                this.handlePause,
+                this
+            );
+
+            window.removeEventListener(
+                "pagehide",
+                this.handlePageHide
+            );
+
+            this.interactionManager.destroy();
+            this.dialog.destroy();
+        });
+    }
+
+    // =====================================
+    // COLISIONES
+    // =====================================
+
+    createCollisions() {
+        // Edificio de Amanda.
+        this.addObstacle(12, 0, 230, 196);
+
+        // Pizzería.
+        this.addObstacle(264, 0, 208, 196);
+
+        // Tercer edificio.
+        this.addObstacle(496, 0, 212, 196);
+
+        // Edificio superior derecho.
+        this.addObstacle(852, 0, 104, 196);
+
+        // Edificios inferiores.
+        this.addObstacle(12, 436, 188, 140);
+        this.addObstacle(852, 436, 104, 140);
+
+        // Mesas exteriores de la pizzería.
+        this.addObstacle(278, 210, 56, 26);
+        this.addObstacle(342, 210, 56, 26);
+
+        // Parada de autobús.
+        this.addObstacle(552, 366, 128, 58);
+
+        // Fuente de la plaza.
+        this.addObstacle(412, 455, 104, 82);
+
+        // Bancos de la plaza.
+        this.addObstacle(324, 488, 64, 22);
+        this.addObstacle(540, 488, 64, 22);
+
+        // Árboles.
+        this.addObstacle(248, 438, 52, 54);
+        this.addObstacle(628, 438, 52, 54);
+        this.addObstacle(248, 506, 52, 54);
+        this.addObstacle(628, 506, 52, 54);
+    }
+
+    // =====================================
+    // CREACIÓN DE OBSTÁCULOS
+    // =====================================
+
+    addObstacle(x, y, width, height) {
+        return SceneUtils.addObstacleFromTopLeft(
+            this,
+            x,
+            y,
+            width,
+            height
+        );
+    }
+
+    // =====================================
+    // GUARDADO
+    // =====================================
+
+    saveProgress(decisions = {}) {
+        return SaveManager.save({
+            scene: "StreetScene",
+
+            player: {
+                x: this.player.sprite.x,
+                y: this.player.sprite.y
+            },
+
+            decisions
+        });
+    }
+
+    // =====================================
+    // PAUSA
+    // =====================================
+
+    handlePause() {
+        this.player.resetMovement();
+        this.interactionManager.reset(false);
+    }
+
+    // =====================================
+    // CÁMARA
+    // =====================================
+
+    resizeCamera() {
+        SceneUtils.resizeCamera(
+            this,
+            this.roomWidth,
+            this.roomHeight
+        );
+    }
+
+    // =====================================
+    // ACTUALIZACIÓN
+    // =====================================
+
+    update() {
+        if (SceneUtils.isGameplayBlocked(this)) {
+            this.player.resetMovement();
+            return;
+        }
+
+        this.player.update();
+        this.interactionManager.update();
+    }
+}

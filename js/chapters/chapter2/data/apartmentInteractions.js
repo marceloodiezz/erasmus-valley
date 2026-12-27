@@ -12,7 +12,7 @@ const apartmentInteractions = [
         },
         action: "Examinar",
         speaker: "Amanda",
-        text: "Mi nueva cama. Creo que vamos a pasar mucho tiempo juntas."
+        text: "Mi nueva cama. Creo que vamos a pasar mucho tiempo juntas, con o sin compañía."
     },
     {
         id: "desk",
@@ -103,7 +103,7 @@ const apartmentInteractions = [
         },
         action: "Examinar",
         speaker: "Amanda",
-        text: "Igual viendo la televisión italiana consigo aprender algo del idioma."
+        text: "A ver si conseguimos ver alguna peli y actualizar el Letterboxd."
     },
     {
         id: "lara",
@@ -140,7 +140,7 @@ const apartmentInteractions = [
             },
             {
                 speaker: "Lara",
-                text: "¿Qué tal llevas lo de empezar las clases en italiano?",
+                text: "¿Qué tal llevas lo de volver a tener clases de Física?",
 
                 decisionId: "chapter2_class_attitude",
 

@@ -12,6 +12,14 @@ class SceneRegistry {
         {
             key: "ApartmentScene",
             sceneClass: ApartmentScene
+        },
+        {
+            key: "StreetScene",
+            sceneClass: StreetScene
+        },
+        {
+            key: "UniversityScene",
+            sceneClass: UniversityScene
         }
     ];
 
