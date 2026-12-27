@@ -55,7 +55,7 @@ class ObjectiveManager {
             },
             {
                 id: "meetFriends",
-                text: "Conoce a Pablo y Lucía"
+                text: "Reúnete con Deva y conoce a Pablo"
             },
             {
                 id: "firstPlan",

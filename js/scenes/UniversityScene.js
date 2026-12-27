@@ -19,6 +19,10 @@ class UniversityScene extends Phaser.Scene {
             "university-map",
             "assets/maps/chapter2/university.png"
         );
+
+        NPC.preload(this, "Profesor");
+        NPC.preload(this, "Deva");
+        NPC.preload(this, "Pablo");
     }
 
     // =====================================
@@ -64,6 +68,52 @@ class UniversityScene extends Phaser.Scene {
         );
 
         // =====================================
+        // PERSONAJES NO JUGABLES
+        // =====================================
+
+        // Profesor.
+        this.professor = new NPC(
+            this,
+            "Profesor",
+            390,
+            145,
+            "down"
+        );
+
+        // Deva.
+        this.deva = new NPC(
+            this,
+            "Deva",
+            705,
+            282,
+            "down"
+        );
+
+        // Pablo.
+        this.pablo = new NPC(
+            this,
+            "Pablo",
+            785,
+            282,
+            "down"
+        );
+
+        this.physics.add.collider(
+            this.player.sprite,
+            this.professor.sprite
+        );
+
+        this.physics.add.collider(
+            this.player.sprite,
+            this.deva.sprite
+        );
+
+        this.physics.add.collider(
+            this.player.sprite,
+            this.pablo.sprite
+        );
+
+        // =====================================
         // CÁMARA
         // =====================================
 
@@ -84,14 +134,26 @@ class UniversityScene extends Phaser.Scene {
         this.modalManagers = [];
 
         // =====================================
+        // CONTROLADORES DE MISIONES
+        // =====================================
+
+        this.universityController = new UniversityController(this);
+
+        // Recuperar el progreso de las misiones.
+        this.universityController.checkClassroom();
+        this.universityController.checkPhysicsClass();
+        this.universityController.checkFriends();
+
+        // =====================================
         // INTERACCIONES
         // =====================================
 
         this.interactionManager = new InteractionManager(
             this,
             this.player,
-            [],
-            this.dialog
+            universityInteractions,
+            this.dialog,
+            this.universityController.getHandlers()
         );
 
         // =====================================

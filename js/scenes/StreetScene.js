@@ -212,12 +212,6 @@ class StreetScene extends Phaser.Scene {
         // Bancos de la plaza.
         this.addObstacle(324, 488, 64, 22);
         this.addObstacle(540, 488, 64, 22);
-
-        // Árboles.
-        this.addObstacle(248, 438, 52, 54);
-        this.addObstacle(628, 438, 52, 54);
-        this.addObstacle(248, 506, 52, 54);
-        this.addObstacle(628, 506, 52, 54);
     }
 
     // =====================================

@@ -20,7 +20,7 @@ class MentalHealthManager {
     }
 
     // Modificar la salud y guardar el resultado.
-    static change(amount) {
+    static change(amount, decisions = {}) {
         const save = SaveManager.load();
 
         if (!save) {
@@ -35,7 +35,9 @@ class MentalHealthManager {
 
         // Guardar la nueva salud mental.
         const saved = SaveManager.save({
-            mentalHealth: newHealth
+            mentalHealth: newHealth,
+
+            decisions
         });
 
         if (!saved) {
