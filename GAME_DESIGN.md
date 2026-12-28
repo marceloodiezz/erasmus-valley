@@ -1,407 +1,666 @@
-# Erasmus Valley: Salerno Edition
+# Erasmus Valley: Salerno Edition — Game Design Document
 
 ## 1. La idea
 
 **Erasmus Valley: Salerno Edition** es una aventura narrativa 2D de humor, exploración y decisiones creada como regalo de amigo invisible para Amanda («Amy»), una estudiante de Física de 22 años que está de Erasmus en Salerno, Italia.
 
-Amy tendrá que sobrevivir a trámites universitarios, maletas imposibles, clases, amistades, fiestas, romances, viajes y un regreso a Asturias por Navidad. Entre situaciones absurdas y bromas personales, el juego terminará con una felicitación especial.
+Amanda tendrá que sobrevivir a trámites universitarios, maletas imposibles, clases, amistades, viajes y un regreso a Asturias por Navidad.
 
-Se inspira en la cercanía y la exploración de juegos como *Stardew Valley*, **sin intentar reproducir sus sistemas complejos**. No habrá combates, cultivos, economía, niveles de personaje ni mundo abierto.
+La aventura combina referencias personales, situaciones Erasmus, pequeñas pruebas y decisiones con consecuencias persistentes.
+
+El juego se inspira en la estética pixel art y la exploración de juegos como Stardew Valley, pero desarrolla sus propias mecánicas, personajes e historia.
 
 ### 1.1. Objetivo del proyecto
 
-Crear **un juego pequeño, completo, divertido y fácil de jugar**, desarrollado por su creador paso a paso con ayuda de ChatGPT. Cada mejora se programará, probará y ajustará antes de continuar. El documento es una guía flexible, no un contrato de funcionalidades irrelevantes.
+Crear un videojuego completo, divertido, personalizado y fácil de jugar, priorizando las mecánicas que aporten valor a la historia.
 
-### 1.2. Requisitos que sí se mantienen
+El desarrollo es incremental: cada funcionalidad se implementa, prueba y ajusta antes de continuar con la siguiente.
 
-- **Cinco capítulos** con historia propia, conectados por una trama principal.
-- Amy como única protagonista jugable; personajes secundarios (NPC) con los que hablar e interactuar.
-- Exploración libre en escenarios pequeños, vista cenital y movimiento en cuatro direcciones.
-- Diálogos breves, humorísticos y con elecciones.
-- **Todas las elecciones ofrecidas al jugador tendrán alguna consecuencia reconocible**: una reacción, una pista, un objeto, un cambio en la salud mental, una escena, un objetivo resuelto de otra manera o un recuerdo en capítulos posteriores.
-- Consecuencias acumuladas entre capítulos para que algunas elecciones importen más adelante.
-- **Rutas realmente diferentes en el capítulo 4**, para que una segunda partida pueda ofrecer una aventura nueva.
-- Minipruebas sencillas, barra de salud mental, objetivos y guardado local.
-- Un final navideño personalizado, cálido y con un toque de humor.
+### 1.2. Características principales
 
-### 1.3. Alcance realista
+- Cuatro capítulos conectados por una historia principal.
+- Una única protagonista jugable.
+- Exploración de escenarios pixel art en vista cenital.
+- Personajes secundarios con diálogos e interacciones.
+- Decisiones con consecuencias inmediatas y persistentes.
+- Minijuegos y retos contrarreloj.
+- Sistema de salud mental.
+- Sistema de objetivos.
+- Inventario contextual.
+- Guardado automático y puntos de control.
+- Viajes ampliables mediante destinos independientes.
+- Final navideño personalizado.
 
-- Duración **orientativa**: 20–35 minutos en una primera partida; se ajustará después de probarlo.
-- Dificultad baja o moderada; sin bloqueos permanentes por decisiones equivocadas.
-- Escenarios compactos, con interacciones interesantes y desplazamientos cortos.
-- Prioridad inicial: **ordenador y navegador**. El diseño dejará espacio para controles táctiles y orientación horizontal en móvil, que se implementarán y probarán después de tener un capítulo completo.
-- Distribución final: página web estática, preferiblemente GitHub Pages.
+### 1.3. Alcance
+
+La prioridad es terminar una historia completa de principio a fin.
+
+La primera versión incluirá un viaje completamente jugable a la Costa Amalfitana. El resto de destinos podrán incorporarse posteriormente sin modificar la estructura principal del capítulo 3.
+
+No se pretende implementar un mundo abierto, un sistema de combate, una simulación económica global ni un sistema complejo de relaciones.
 
 ---
 
 ## 2. Historia y estructura
 
-La narración principal mantiene un orden lineal: terminar un capítulo desbloquea el siguiente. Las decisiones modifican el modo de llegar a cada objetivo, escenas, relaciones y comentarios posteriores, pero no impiden terminar la historia.
-
-| Capítulo | Título | Historia principal | Diferencia jugable |
+| Capítulo | Título | Historia principal | Mecánicas |
 | --- | --- | --- | --- |
-| 1 | **Rumbo a Salerno** | Prepararse en Asturias y llegar a Italia | Puzle universitario, equipaje y aeropuerto |
-| 2 | **Supervivencia: Primeros días** | Adaptarse, encontrar la universidad y hacer amigos | Exploración, preguntas y conversaciones |
-| 3 | **Vida Erasmus** | Salir de fiesta y sobrevivir a la noche | Reunir al grupo, prueba de ritmo, romance y decisiones |
-| 4 | **Eurotrip** | Organizar un viaje e improvisar ante los imprevistos | **Tres rutas alternativas: Roma, París o Ámsterdam** |
-| 5 | **Operación Navidad** | Resolver asuntos pendientes y regresar a Asturias | Recuerdos, despedidas y cierre personalizado |
+| 1 | Rumbo a Salerno | Preparativos en Asturias y llegada a Italia | Learning Agreement, equipaje, facturación, seguridad y embarque |
+| 2 | Supervivencia: Primeros días | Adaptación a Salerno y a la universidad | Exploración, orientación, preguntas de Física y amistades |
+| 3 | Eurotrip | Viajes con los amigos y desarrollo de la relación con Miguel | Elección de destinos, presupuesto, decisiones y contrarreloj |
+| 4 | Operación Navidad | Últimos asuntos pendientes y regreso a Asturias | Pendiente de diseño definitivo e implementación |
+
+La historia mantiene una estructura lineal entre capítulos, aunque las decisiones pueden modificar el desarrollo de las misiones.
+
+El capítulo 3 introduce un sistema flexible de viajes que permite elegir destinos y, cuando existan varios disponibles, realizar más de una escapada.
 
 ### 2.1. Tono
 
-Los diálogos serán naturales y rápidos. El narrador comentará con ironía los desastres de Amy, sin interrumpir continuamente. El humor se apoyará en la burocracia, la Física, la vida universitaria, los viajes y referencias personales que se incorporarán después. La última escena será más emotiva, sin perder el tono del juego.
+Los diálogos son breves, naturales y humorísticos.
+
+Marcelo acompaña la aventura como narrador, introduciendo bromas sobre Física, la burocracia universitaria, los viajes y situaciones personales.
+
+El final tendrá un tono más emotivo, sin perder el humor presente durante todo el juego.
 
 ### 2.2. Personajes
 
-- **Amy**: protagonista, estudiante de Física, tranquila, a veces estresada, con sentido del humor y afición al cine. Pelo castaño de longitud media, principalmente liso, algo ondulado.
-- **Narrador**: voz irónica que acompaña la aventura.
-- **Luca**: estudiante italiano sociable y bromista; da pistas y propone planes.
-- **Sofia**: estudiante Erasmus organizada y viajera; aporta información y ayuda a preparar viajes.
-- **Alex**: estudiante Erasmus impulsivo, amante de improvisar; suele provocar situaciones disparatadas.
-- **NPC de cada capítulo**: profesores, estudiantes, trabajadores del aeropuerto, turistas y otros personajes de una o dos conversaciones.
+- **Amanda (Amy):** protagonista. Estudiante de Física, aficionada al cine y a viajar. Habla italiano desde pequeña.
+- **Marcelo:** narrador de la aventura y responsable de los comentarios irónicos.
+- **Lara:** compañera de piso de Amanda en Salerno.
+- **Deva:** compañera de piso y amiga a la que Amanda ya conocía antes del Erasmus.
+- **Pablo:** amigo que Amanda conoce durante su primer día de universidad.
+- **Miguel:** estudiante Erasmus sevillano perteneciente al grupo de amigos españoles. Mantiene una amistad especial con Amanda, con complicidad y atracción entre ambos.
+- **Vecino:** personaje que proporciona indicaciones para llegar a la universidad.
+- **Profesor:** responsable de la primera clase de Física.
+- **Personal del aeropuerto:** personajes asociados a las pruebas de facturación, seguridad y embarque.
 
-Los personajes recurrentes aparecerán en varios capítulos. No necesitan inteligencia artificial ni movimientos complejos: podrán estar quietos o recorrer trayectos muy cortos. Lo importante será qué cuentan y cómo reaccionan.
+La relación entre Amanda y Miguel se desarrolla mediante diálogos y decisiones, sin imponer que sean pareja ni utilizar un sistema numérico de romance.
 
 ---
 
-## 3. Cómo se juega
+## 3. Mecánicas generales
 
 ### 3.1. Exploración
 
-- Vista desde arriba, escenarios pixel art y cuatro direcciones.
-- Movimiento con WASD o flechas; una tecla para interactuar (E o espacio).
-- Colisiones simples con paredes, muebles y obstáculos sólidos.
-- Interacción al acercarse a un NPC u objeto; indicador visible («E · Hablar», «E · Examinar»).
-- Puertas o puntos de salida para cambiar de escenario.
-- La cámara puede permanecer fija en mapas pequeños; solo seguirá a Amy cuando el mapa lo necesite.
+El juego utiliza escenarios de tamaño reducido y vista cenital.
 
-**Simplificación:** no habrá simulación de rutinas de NPC, físicas avanzadas ni mapas gigantes.
+- Movimiento en cuatro direcciones mediante WASD, flechas o joystick táctil.
+- Colisiones con paredes, mobiliario, obstáculos y personajes.
+- Interacciones mediante proximidad.
+- Indicadores que muestran las acciones disponibles.
+- Transiciones entre escenarios.
+- Cámara adaptada al tamaño de la pantalla.
 
-### 3.2. Diálogos e interacciones
+Los escenarios utilizan mapas pixel art con dimensiones de referencia de 960 × 576 píxeles.
 
-Un cuadro mostrará el nombre del personaje, su texto y, cuando proceda, dos o tres respuestas. Mientras esté abierto, Amy no caminará. Los NPC podrán dar pistas, desbloquear un objetivo, comentar decisiones previas o regalar un objeto.
+### 3.2. Diálogos
 
-Un mismo sistema servirá para conversaciones, examinación de objetos y mensajes del narrador. Las frases y sus respuestas se definirán como datos, sin crear código específico para cada conversación.
+El sistema de diálogos permite:
 
-### 3.3. Regla de las decisiones: ninguna respuesta de adorno
+- Conversaciones entre varios personajes.
+- Intervenciones del narrador.
+- Respuestas seleccionables.
+- Guardado de decisiones.
+- Reacciones diferentes según la respuesta elegida.
+- Diálogos condicionales basados en decisiones anteriores.
+- Ejecución de acciones al finalizar una conversación.
 
-**Cada vez que el juego pida elegir, cada opción producirá un efecto visible o recordado.** No significa que haya que crear una historia completa para cada frase. Usaremos tres escalas:
+Mientras un diálogo está abierto, se bloquea el movimiento del jugador.
 
-1. **Inmediata:** otra respuesta del NPC, una pista, pérdida o recuperación de salud mental, un objeto o una pequeña escena.
-2. **De capítulo:** cambia la solución de una misión, un encuentro posterior o un diálogo del mismo capítulo.
-3. **Persistente:** se guarda una elección y otro personaje la recuerda en capítulos posteriores, especialmente en la despedida y la escena final.
+Los diálogos se definen principalmente mediante estructuras de datos independientes de los controladores.
 
-Las decisiones importantes tendrán nombre en el estado del juego. Ejemplos:
+### 3.3. Decisiones persistentes
 
-| Decisión | Consecuencia inmediata | Eco posterior |
-| --- | --- | --- |
-| Llevar provisiones asturianas en la maleta | Ocupan peso y activan una broma | Se pueden compartir con un amigo en el capítulo 2 o mencionar en Navidad |
-| Responder en italiano o admitir que no se entiende | El NPC reacciona y da una pista distinta | Luca recuerda el primer encuentro |
-| Elegir pizza, paseo o bebida en el primer plan | Escena y recuperación de salud diferentes | Un amigo alude al plan durante la fiesta |
-| Elegir tono de la conversación romántica | Romance, amistad o despedida cómica | Comentario en la despedida del capítulo 5 |
-| Seguir de fiesta, volver a casa o parar a comer | Escena, humor y cambio de salud | Broma recurrente en el capítulo 5 |
-| Escoger Roma, París o Ámsterdam | **Se juega una misión diferente** | Recuerdo de ese destino en el final |
+Las elecciones pueden tener consecuencias en tres niveles:
 
-**Regla de escritura:** no añadir una pregunta con opciones hasta haber definido qué cambia cada respuesta. Si una opción no tiene efecto, se sustituirá por diálogo lineal o se le dará una reacción propia.
+1. **Inmediato:** respuesta diferente, recompensa o penalización.
+2. **Dentro del capítulo:** modificación de opciones, objetivos o situaciones posteriores.
+3. **Entre capítulos:** recuerdos, ventajas o cambios derivados de decisiones anteriores.
+
+No se pretende crear un árbol narrativo completamente independiente para cada elección. Las variaciones se gestionan mediante datos persistentes y condiciones concretas.
 
 ### 3.4. Objetivos y progreso
 
-El juego mostrará un objetivo actual, por ejemplo: «Recoge la documentación y prepara la maleta». Al completarlo, se activará el siguiente. No hará falta un diario de misiones complejo; bastan un indicador de objetivo y, si se considera útil, una lista corta en pausa.
+Cada capítulo contiene una secuencia de objetivos gestionada por ObjectiveManager.
 
-Los eventos se activarán según el progreso. Un NPC podrá hablar aunque su misión todavía no esté activa, con una respuesta apropiada. Los objetos necesarios nunca quedarán irrecuperables.
+Solo puede completarse el objetivo activo.
 
-### 3.5. Inventario sencillo
+El HUD muestra el objetivo correspondiente al progreso de la partida.
 
-El inventario será **contextual**: guardará principalmente los objetos que necesita la historia (documentos, móvil, un recuerdo, etc.). No necesita límite de ocho ranuras, sistema de arrastrar y soltar, tienda, equipamiento ni fabricación. Un panel sencillo mostrará nombre, icono y descripción. Los objetos se recogerán o utilizarán mediante interacción.
+Determinadas misiones disponen de fases internas que modifican dinámicamente el texto del objetivo sin alterar la secuencia general del capítulo.
 
-Las maletas de los capítulos 1 y 5 usarán **un minijuego independiente de elección de objetos y peso**, reutilizando el mismo código. No hace falta representar físicamente cada objeto dentro del inventario general.
+### 3.5. Inventario
+
+El inventario almacena identificadores de objetos relevantes para la historia.
+
+Los objetos seleccionados al preparar la maleta permanecen disponibles para consultar sus consecuencias en capítulos posteriores.
+
+No existe un sistema complejo de equipamiento, fabricación o comercio.
 
 ### 3.6. Salud mental Erasmus
 
-- Empieza en **100**; nunca supera 100 ni baja de 0.
-- Errores leves: aproximadamente −5; problemas importantes: −10 o −15.
-- Descansar, terminar un reto o vivir algo agradable: +10 o +15, ajustable.
-- Caminar y explorar no consumen salud.
-- Si llega a 0: **ERASMUS OVER** y opción de reintentar desde el último punto de control.
-- Al reintentar, se recupera una cantidad suficiente de salud para no quedar atrapado en una cadena de derrotas.
+Amanda comienza con 100 puntos de salud mental.
 
-La salud refuerza el humor y las decisiones; no debe convertir un juego corto en algo frustrante.
+- La salud mental permanece entre 0 y 100.
+- Los errores y contratiempos pueden reducirla.
+- Superar pruebas y disfrutar de experiencias puede aumentarla.
+- Si llega a cero, aparece Erasmus Over.
+- El jugador puede reintentar desde el último checkpoint.
+- Al recuperar un checkpoint se restaura su estado y la salud mental vuelve a 100.
 
-### 3.7. Guardado y repetición
+La salud mental representa una mecánica humorística del videojuego, no una simulación clínica.
 
-- Guardar en `localStorage` el capítulo, objetivo actual, salud, inventario, elecciones significativas y rutas completadas.
-- Guardado automático al terminar objetivos importantes, cambiar de capítulo y antes de una prueba que pueda fallarse.
-- «Continuar» desde el menú, si hay una partida válida.
-- Reiniciar la historia con confirmación.
-- Los capítulos desbloqueados podrán repetirse sin borrar el progreso principal. Si esto complica demasiado la primera versión, se añadirá después de completar los cinco capítulos.
-- Guardar una versión de los datos para poder detectar partidas incompatibles y ofrecer un comienzo nuevo sin bloquear el juego.
+### 3.7. Guardado de partida
+
+El progreso se almacena mediante LocalStorage.
+
+Se guardan:
+
+- Versión de los datos.
+- Capítulo actual.
+- Objetivo activo.
+- Escenario.
+- Posición de Amanda.
+- Salud mental.
+- Inventario.
+- Decisiones.
+- Capítulos completados.
+- Información específica de las misiones y viajes.
+
+La partida activa y los checkpoints se almacenan de forma independiente.
+
+### 3.8. Movimiento de NPC
+
+Los personajes pueden permanecer estáticos o recorrer trayectos definidos.
+
+NPCMovementManager permite:
+
+- Registrar recorridos cíclicos.
+- Configurar velocidades y tiempos de espera.
+- Detener los personajes al acercarse Amanda.
+- Pausar el movimiento durante diálogos y minijuegos.
+- Actualizar las zonas de interacción según su posición.
+- Enviar personajes a destinos concretos.
+- Comprobar si han alcanzado su destino.
+
+Esta funcionalidad se utiliza especialmente durante el viaje a la Costa Amalfitana.
 
 ---
 
 ## 4. Capítulo 1 — Rumbo a Salerno
 
-**Lugar:** Asturias → aeropuerto → plaza de Salerno.  
-**Objetivo:** completar los preparativos y llegar a Italia.
+**Estado: completado.**
 
-### Escena inicial
+**Escenarios principales:** habitación de Amanda en Asturias y aeropuerto.
 
-El narrador presenta a Amy, estudiante de Física y futura víctima de la burocracia Erasmus:
+**Objetivo:** completar los preparativos para el Erasmus y llegar a Salerno.
 
-> «Después de años estudiando las leyes del universo, está a punto de descubrir que hay algo que ni la Física puede explicar: la burocracia universitaria».
+### Misión 1. Learning Agreement
 
-Título: **CAPÍTULO 1 · RUMBO A SALERNO**.
+Amanda debe encontrar las correspondencias académicas adecuadas entre las asignaturas de su universidad y las de Salerno.
 
-### Misión 1. El Learning Agreement
+Asignaturas principales:
 
-Amy aparece en su habitación. Puede examinar la cama, el escritorio, la estantería y el móvil. Al utilizar el portátil comienza un puzle corto: relacionar Mecánica Cuántica con *Quantum Mechanics*, Termodinámica con *Thermodynamics* y Electromagnetismo con *Electromagnetism*.
+- Mecánica Cuántica.
+- Electrónica.
+- Métodos Numéricos y sus Aplicaciones a la Física.
 
-Los errores restan un poco de salud mental. Después se muestra una secuencia humorística de firmas y aprobaciones. Se desbloquea el logro opcional **Doctora en burocracia** y se guarda el progreso.
+También puede aceptar o rechazar dos asignaturas Erasmus ficticias:
 
-### Misión 2. La maleta de 20 kg
+- Termodinámica del Aperol Spritz.
+- Mecánica de llegar a clase después de salir.
 
-La maleta se prepara con una interfaz de selección. Hay que llevar documentación (0,2 kg), ropa (8 kg) y portátil (2 kg). Son opcionales zapatos extra (3 kg), libros de Física (7 kg), peluches (4 kg), secador (2 kg) y provisiones asturianas (5 kg).
+Las decisiones quedan almacenadas para su utilización posterior.
 
-Se puede elegir cualquier combinación que incluya los imprescindibles y no supere 20 kg. Si se supera el máximo, hay una reacción del narrador, una pequeña penalización y una nueva oportunidad. **Las elecciones opcionales se guardan**: un peluche, unas provisiones o unos libros podrán aparecer en bromas y conversaciones más adelante.
+### Misión 2. Preparar la maleta
 
-### Misión 3. Seguridad del aeropuerto
+Amanda debe seleccionar los objetos que llevará a Italia respetando un límite de 20 kg.
 
-Amy habla con un trabajador y selecciona qué objetos colocar en la bandeja. Se trata de un puzle breve con respuestas humorísticas y sin depender de conocimientos especializados. Si falla, recibe una pista o pierde algo de salud, pero puede repetirlo.
+| Objeto | Peso | Obligatorio |
+| --- | --- | --- |
+| Documentación | 0,2 kg | Sí |
+| Ropa | 8 kg | Sí |
+| Portátil | 2 kg | Sí |
+| Zapatos adicionales | 3 kg | No |
+| Libros de Física | 7 kg | No |
+| Peluches | 4 kg | No |
+| Secador | 2 kg | No |
+| Comida asturiana | 5 kg | No |
 
-### Misión 4. ¿Dónde está mi puerta?
+Los objetos seleccionados se incorporan al inventario.
 
-Una pantalla informa de la puerta de embarque. Amy debe alcanzarla recorriendo un mapa compacto con indicaciones, personas y obstáculos. **Reto contrarreloj opcional de 60 segundos**, si al probarlo resulta divertido y justo; si no, se reemplazará por orientación sin límite de tiempo. Fallar reinicia solo este reto.
+### Misión 3. Facturación
 
-### Llegada a Salerno
+Amanda debe presentar la documentación adecuada y realizar los trámites necesarios para facturar su equipaje.
 
-Transición breve y plaza inspirada en Salerno. Amy explora unos segundos y recibe una bienvenida:
+### Misión 4. Control de seguridad
 
-> **Narrador:** «Has sobrevivido a la burocracia, al equipaje y al aeropuerto. Ahora solo tienes que aprender italiano, aprobar Física y sobrevivir hasta Navidad. Fácil, ¿no?»  
-> **Amy:** «Fácil».  
-> **Narrador:** «Eso dijiste del Learning Agreement».
+Minijuego de clasificación de pertenencias.
 
-**Fin:** capítulo 2 desbloqueado. Se conservan las decisiones sobre el equipaje.
+Amanda debe decidir qué objetos colocar en la bandeja, conservar consigo o desechar.
+
+Los errores permiten volver a intentar la prueba, con las consecuencias correspondientes sobre la salud mental.
+
+### Misión 5. Embarque
+
+Amanda consulta el panel de vuelos, localiza su vuelo y busca la puerta de embarque correcta.
+
+### Final
+
+Se muestra la transición narrativa del viaje a Italia, la llegada a Salerno y la pantalla de capítulo completado.
+
+Se desbloquea el capítulo 2, conservando el inventario, las decisiones y la salud mental.
 
 ---
 
 ## 5. Capítulo 2 — Supervivencia: Primeros días
 
-**Lugar:** alojamiento → calles de Salerno → universidad → plaza.  
-**Objetivo:** orientarse, sobrevivir a las clases y encontrar un grupo de amigos.
+**Estado: completado.**
 
-### Inicio
+**Escenarios principales:** piso de Amanda, calles de Salerno y universidad.
 
-Amy despierta en su nuevo alojamiento. El narrador anuncia:
+**Objetivo:** sobrevivir al primer día de universidad y consolidar el grupo de amigos.
 
-> «Ciudad nueva, idioma nuevo, universidad nueva. ¿Qué podría salir mal? Correcto: todo».
+### Misión 1. Prepararse para la universidad
 
-### Misión 1. Encontrar la universidad
+Amanda debe consultar su horario en el portátil y hablar con Lara.
 
-Explorar un pequeño barrio con señales, un comercio y algunos NPC. Preguntar a distintas personas dará pistas diferentes. Un NPC se dirigirá a Amy en italiano:
+Ambas interacciones son necesarias para completar la preparación.
 
-> «Scusa, cerchi qualcosa?»
+### Misión 2. Encontrar la universidad
 
-Opciones: «Sí, la universidad», «No entiendo nada», «Una pizza, si puede ser».
+Amanda sale del piso y pregunta a un vecino cómo llegar a la universidad.
 
-Las tres respuestas **tendrán una reacción diferenciada**: indicación directa, explicación más simple o broma con una pista alternativa. Se recordará el estilo de respuesta para un comentario de Luca.
+El vecino le indica que debe coger un autobús.
 
-### Misión 2. Primer día de Física
+Las respuestas pueden modificar la conversación, pero Amanda ya sabe hablar italiano.
 
-Amy consulta un horario para encontrar su aula y responde **tres preguntas cortas**. Algunas opciones son absurdas, por ejemplo «Pizza por segundo» como unidad de fuerza. Debe acertar dos; si falla, podrá reintentarlo con preguntas similares. Cada fallo implica diálogo y una pequeña pérdida de salud.
+### Misión 3. Seleccionar el autobús
 
-### Misión 3. Hacer amigos
+Amanda consulta los destinos disponibles en la parada y debe identificar el autobús hacia la universidad.
 
-Amy conoce a **Luca, Sofia y Alex**. Tiene que hablar con los tres. Cada uno revela algo de su personalidad, da información útil y plantea una pequeña elección con reacción propia. Si Amy lleva provisiones asturianas, puede ofrecérselas a alguien y desbloquear un comentario especial.
+Puede volver a intentarlo si selecciona un destino incorrecto.
 
-### Misión 4. El primer plan
+### Misión 4. Encontrar el aula de Física
 
-El grupo se reúne en la plaza y propone **pizza, paseo o tomar algo**. La elección cambia una escena corta, el diálogo y la recuperación de salud; se guarda como `primerPlan` para que vuelva a mencionarse en el capítulo 3.
+Amanda explora la universidad y obtiene información para localizar su aula.
 
-**Fin:** el narrador felicita a Amy por sobrevivir al primer día. Se desbloquea el capítulo 3.
+### Misión 5. Primera clase de Física
 
----
+El profesor plantea tres preguntas.
 
-## 6. Capítulo 3 — Vida Erasmus
+El resultado modifica la salud mental:
 
-**Lugar:** alojamiento → calles nocturnas → local → alojamiento.  
-**Objetivo:** reunir a los amigos, sobrevivir a una fiesta y volver a casa.
+| Aciertos | Cambio de salud mental |
+| --- | --- |
+| 3 | +5 |
+| 2 | −5 |
+| 1 | −10 |
+| 0 | −15 |
 
-### Inicio
+La puntuación obtenida queda registrada en la partida.
 
-Amy está viendo una película y Alex escribe:
+### Misión 6. Reunirse con Deva y conocer a Pablo
 
-> «Salimos un rato. Algo tranquilo».
+Tras finalizar la clase, Amanda se reúne con Deva y conoce a Pablo.
 
-El narrador responde:
+Los personajes organizan un plan para cuando regresen a Salerno.
 
-> «La frase más peligrosa de cualquier Erasmus».
+### Misión 7. Primer plan con los amigos
 
-### Misión 1. Reunir al grupo
+Amanda regresa a Salerno y se reúne con Lara, Deva y Pablo.
 
-Amy encuentra a los amigos en un mapa nocturno. Luca está en el lugar equivocado, Sofia intenta organizar al grupo y Alex quiere cambiar de plan. Cada conversación permite conocerles mejor y puede variar según `primerPlan` y otras decisiones del capítulo 2.
+Los personajes aparecen en diferentes escenarios según el progreso de las misiones, evitando que estén simultáneamente en distintos lugares.
 
-### Misión 2. Una fiesta «tranquila»
+### Final
 
-Minijuego de reflejos muy simple: pulsar cuando un indicador llega a una zona marcada. **Ocho señales, cinco aciertos** para superar el reto. Los errores reducen algo la salud. No necesita una canción conocida ni una sincronización musical compleja; bastan señales visuales y efectos propios o con licencia compatible.
+Una conversación narrativa cierra el primer día de universidad.
 
-### Misión 3. Romance inesperado
-
-Amy conoce a alguien que pregunta qué estudia. Las respuestas permiten llevar la conversación hacia **romance, amistad o desenlace cómico**. Las tres tienen una escena final diferente y un valor persistente `resultadoRomance`, que reaparecerá en algún diálogo posterior.
-
-### Misión 4. Regreso nocturno
-
-De vuelta a casa, alguien propone prolongar la noche. Se puede elegir **seguir de fiesta, volver directamente o parar a comer**. Cada ruta requiere como máximo una breve conversación o interacción distinta, no un mapa completo nuevo. Cambian la salud y el recuerdo `finalFiesta`.
-
-> **Amy:** «Mañana no salgo».  
-> **Narrador:** «Una promesa que durará aproximadamente 24 horas».
-
-**Fin:** capítulo 4 desbloqueado.
+Se muestra el resultado del capítulo y se desbloquea Eurotrip.
 
 ---
 
-## 7. Capítulo 4 — Eurotrip
+## 6. Capítulo 3 — Eurotrip
 
-**Lugar:** alojamiento → estación/aeropuerto → destino elegido.  
-**Objetivo:** organizar un viaje y afrontar un desastre diferente según la ciudad.
+**Estado: completado.**
 
-Este es el capítulo con **tres historias alternativas de verdad**. En una partida se juega una ruta. Para conocer las demás, habrá que repetir el capítulo o empezar otra partida.
+**Escenarios principales:** piso de Amanda, calles de Salerno y Costa Amalfitana.
 
-### Preparativos comunes
+**Objetivo:** disfrutar del Erasmus, viajar con los amigos y desarrollar la relación con Miguel.
 
-Sofia propone viajar un fin de semana. Amy debe seleccionar **documentación, móvil y un tercer objeto** (cargador, ropa, cámara, libro de Física, almohada o comida). Ese tercer objeto genera una pequeña ventaja, comentario o escena en la ruta elegida. El juego guarda la elección.
+### 6.1. Reunión del grupo
 
-Después se elige el destino:
+El capítulo comienza después de los primeros días de Erasmus.
 
-| Ruta | Problema | Desarrollo |
+Amanda se reúne con Lara, Deva y Pablo y conoce a Miguel, un estudiante sevillano perteneciente al mismo grupo de españoles.
+
+Se introduce la complicidad entre Amanda y Miguel mediante conversaciones.
+
+### 6.2. Elección del destino
+
+El grupo propone organizar un viaje.
+
+El jugador puede seleccionar entre los destinos que estén disponibles y que todavía no haya completado.
+
+| Destino | Identificador | Estado |
 | --- | --- | --- |
-| **Roma** | El grupo se separa y Alex envía una ubicación equivocada | Buscar tres pistas y encontrar a los amigos |
-| **París** | Se pierde la reserva del alojamiento | Reunir indicios, hablar con un NPC y localizar el acceso correcto |
-| **Ámsterdam** | El recorrido en bicicleta acaba en un desvío | Seguir señales, esquivar obstáculos simples y recuperar el rumbo |
+| Costa Amalfitana | amalfi | Implementado |
+| Dolomitas | dolomites | Pendiente |
+| Albania | albania | Pendiente |
+| Budapest | budapest | Pendiente |
+| Bratislava | bratislava | Pendiente |
 
-### Ruta A. Roma: «¿Dónde está todo el mundo?»
+TripManager centraliza la selección, inicio, registro y finalización de los viajes.
 
-Mapa pequeño inspirado en Roma. Amy pregunta a turistas, examina señales y encuentra tres pistas que contradicen la ubicación de Alex. Debe descubrir el punto de encuentro correcto. Un objeto de la mochila puede ofrecer una pista o comentario especial. Final:
+Cada destino puede disponer de su propio escenario, controlador, datos narrativos y minijuegos.
 
-> «Has viajado hasta Roma para perder a tus amigos. Experiencia cultural completada».
+### 6.3. Viaje a la Costa Amalfitana
 
-### Ruta B. París: «La reserva fantasma»
+El mapa contiene:
 
-En una calle parisina, Amy encuentra fragmentos de la dirección, consulta a un NPC y busca una entrada. Un puzle de información revela que faltaba parte de la dirección. Las respuestas del NPC y el objeto extra de la mochila pueden facilitar la resolución. Final:
+- Parada de autobús.
+- Paseo marítimo.
+- Playa.
+- Pizzería.
+- Mirador.
+- Lara, Deva, Pablo y Miguel.
 
-> «París, ciudad del amor, la cultura y las reservas que nadie sabe dónde están».
+Al llegar se crea un checkpoint específico del viaje.
 
-### Ruta C. Ámsterdam: «El carril bici del destino»
+Los amigos se desplazan por el mapa mediante recorridos cortos.
 
-Amy debe llegar a varios puntos marcados en un mapa compacto siguiendo carriles y señales, evitando obstáculos que producen pequeñas penalizaciones. Al descubrir que iban en dirección equivocada, elige cómo corregir el rumbo. **No hace falta programar vehículos ni físicas de bicicletas**: Amy puede desplazarse con los controles habituales y el reto se representa como recorrido guiado. Final:
+### 6.4. Misión: organizar el día
 
-> «Todavía no sabemos si era el camino correcto, pero al menos has llegado».
+Amanda habla con sus amigos para decidir cómo aprovechar el viaje.
 
-### Consecuencias y repetición
+Al finalizar la conversación se abre automáticamente el minijuego de planificación.
 
-La ruta seleccionada se guarda como `destinoEurotrip`. El capítulo 5 recordará el viaje. Si se implementa la selección de capítulos, se podrán jugar los otros destinos sin borrar el progreso principal y se registrarán como rutas descubiertas. Basta con completar **una** para desbloquear Navidad.
+Si el jugador lo cierra sin confirmarlo, puede recuperarlo mediante una nueva interacción con sus amigos o con la pizzería.
 
-**Simplificación crucial:** las tres rutas comparten movimiento, diálogos, objetivos, interacciones y guardado. Solo cambian el mapa compacto, la secuencia de objetivos y algunos diálogos.
+### 6.5. Minijuego: presupuesto
+
+Amanda dispone de 30 euros y debe reservar 8 euros para el autobús de vuelta.
+
+Debe seleccionar una actividad, una comida y un gasto adicional.
+
+| Categoría | Opción | Coste | Salud mental |
+| --- | --- | --- | --- |
+| Actividad | Playa libre | 0 € | +2 |
+| Actividad | Paseo y helado | 5 € | +4 |
+| Actividad | Alquilar una sombrilla | 10 € | +6 |
+| Comida | Pizza para llevar | 7 € | +3 |
+| Comida | Restaurante | 13 € | +5 |
+| Comida | Picnic con comida asturiana | 3 € | +3 |
+| Extra | Foto de grupo | 0 € | +1 |
+| Extra | Granita | 4 € | +2 |
+| Extra | Comprar un recuerdo | 6 € | +3 |
+
+El picnic solo está disponible si Amanda seleccionó comida asturiana al preparar la maleta en el capítulo 1.
+
+El presupuesto no puede quedar en negativo.
+
+Se registran las opciones elegidas, el gasto realizado, la cantidad restante y la recompensa obtenida.
+
+El dinero restante podrá ser necesario durante la misión de regreso.
+
+### 6.6. Encuentro con Miguel
+
+Amanda se reúne con Miguel en el mirador.
+
+La conversación permite elegir diferentes tonos:
+
+- Coqueteo.
+- Bromas.
+- Amistad.
+
+También permite decidir un posible plan futuro:
+
+- Una cena juntos.
+- Otro viaje.
+- Una película.
+
+Existen líneas condicionales basadas en:
+
+- El resultado de la clase de Física.
+- La aceptación de Termodinámica del Aperol Spritz.
+- Las actividades y gastos del viaje.
+
+Completar el encuentro proporciona 5 puntos de salud mental y desbloquea la misión del último autobús.
+
+### 6.7. Minijuego: el último autobús
+
+Amanda consulta el horario del autobús y descubre que queda poco tiempo para regresar.
+
+Debe avisar a Lara, Deva, Pablo y Miguel.
+
+#### Configuración
+
+- Duración base: 25 segundos.
+- Tiempo adicional: 5 segundos si aceptó Mecánica de llegar a clase después de salir.
+- Velocidad de desplazamiento de los NPC hacia la parada: 150 píxeles por segundo.
+- El temporizador se pausa durante los diálogos.
+- Cada amigo solo puede contabilizarse una vez.
+
+Al avisar a un personaje, este abandona su recorrido habitual y se desplaza hacia la parada.
+
+#### Finalización automática
+
+La prueba se supera cuando:
+
+1. Todos los amigos han sido avisados.
+2. Todos los NPC han llegado a la parada.
+3. Amanda está dentro de la zona de encuentro.
+4. Todavía queda tiempo disponible.
+
+No es necesario interactuar de nuevo con la parada para detener el temporizador.
+
+#### Resultados
+
+| Resultado | Consecuencia |
+| --- | --- |
+| Autobús cogido a tiempo | +5 de salud mental |
+| Transporte alternativo con dinero suficiente | 10 € adicionales y −5 de salud mental |
+| Transporte alternativo sin dinero suficiente | Préstamo de los amigos y −15 de salud mental |
+
+Perder el autobús no impide continuar la historia, salvo que la salud mental llegue a cero.
+
+El resultado y sus consecuencias quedan guardados.
+
+Al finalizar la conversación correspondiente, Amanda y sus amigos regresan automáticamente a Salerno.
+
+### 6.8. Regreso a Salerno
+
+El viaje se registra como completado.
+
+Los amigos recuerdan lo sucedido durante la escapada, incluyendo los posibles problemas económicos del regreso.
+
+Si quedan destinos disponibles, Amanda puede decidir entre:
+
+- Organizar otro viaje.
+- Quedarse tranquilamente en Salerno.
+
+Actualmente, al existir únicamente un destino implementado, la historia continúa con la segunda opción.
+
+### 6.9. Último encuentro con Miguel
+
+Amanda vuelve a reunirse con Miguel en Salerno.
+
+La conversación recupera las decisiones tomadas en el mirador y el plan futuro que eligieron.
+
+### 6.10. Final del capítulo
+
+Se registra la finalización de Eurotrip y se muestra la salud mental restante.
+
+El capítulo 4 queda anunciado como siguiente capítulo, pero permanece deshabilitado hasta que se implemente.
 
 ---
 
-## 8. Capítulo 5 — Operación Navidad
+## 7. Capítulo 4 — Operación Navidad
 
-**Lugar:** universidad → alojamiento → Salerno → aeropuerto → Asturias.  
-**Objetivo:** resolver pendientes, despedirse y volver a casa.
+**Estado: pendiente de planificación definitiva.**
 
-### Inicio
+**Objetivo:** resolver los últimos asuntos pendientes de Amanda y regresar a Asturias por Navidad.
 
-Se acerca Navidad y Amy quiere volver a Asturias. El narrador recuerda que todavía quedan cosas por resolver.
+Será el último capítulo de la historia principal.
 
-### Misión 1. Últimos asuntos de Física
+### 7.1. Propuesta de contenido
 
-Amy busca un documento, habla con un profesor y localiza una entrega pendiente en un único escenario universitario. Los NPC aportan pistas y comentarios sobre el estrés universitario.
+- Últimos asuntos universitarios.
+- Preparativos para el regreso.
+- Maleta de vuelta.
+- Despedidas del grupo de amigos.
+- Último encuentro con Miguel.
+- Regreso a Asturias.
+- Felicitación personalizada de amigo invisible.
 
-### Misión 2. Maleta de vuelta
+Estas misiones son orientativas y podrán simplificarse o modificarse antes de comenzar su implementación.
 
-Se reutiliza la interfaz de equipaje del capítulo 1. Hay que llevar documentación, ropa, regalos y recuerdos sin superar el límite. Algunos objetos elegidos al comienzo del juego pueden aparecer como recuerdos o bromas. No habrá un segundo sistema de inventario.
+### 7.2. Consecuencias anteriores
 
-### Misión 3. Despedidas
+El último capítulo deberá recuperar algunas decisiones almacenadas durante el resto del juego.
 
-Amy habla con Luca, Sofia y Alex. **Aquí reaparecerán las consecuencias más importantes**:
+Posibles referencias:
 
-- Luca puede recordar cómo Amy pidió ayuda al llegar a Salerno.
-- Alguien mencionará el primer plan que escogieron.
-- Los amigos recordarán la noche de fiesta y el resultado de la conversación romántica.
-- Un personaje comentará el destino elegido en Eurotrip.
-- Un objeto del primer equipaje puede producir una última broma o pequeña escena.
+- Objetos seleccionados en la maleta inicial.
+- Asignaturas Erasmus aceptadas.
+- Resultado de la primera clase de Física.
+- Viajes realizados.
+- Recuerdos adquiridos.
+- Resultado del regreso de la Costa Amalfitana.
+- Conversaciones y planes pendientes con Miguel.
 
-No se escribirán cientos de combinaciones: cada NPC tendrá un diálogo base y **una o dos líneas condicionales** por recuerdo relevante. Si una elección no tuvo eco antes, este es un lugar adecuado para recuperarla.
+Se priorizarán consecuencias relevantes y fáciles de implementar.
 
-### Misión 4. Último aeropuerto
+### 7.3. Final
 
-Una versión corta del reto de orientación del capítulo 1: encontrar el transporte, confirmar el vuelo y alcanzar la puerta. Puede incluir un límite de tiempo moderado solo si su versión anterior ya funciona bien.
+La aventura terminará con la vuelta de Amanda a Asturias y una felicitación personalizada de Marcelo.
 
-### Final en Asturias
+El mensaje definitivo y la presentación visual se prepararán al desarrollar este capítulo.
 
-Amy aparece en un escenario navideño. El narrador resume la aventura y puede mencionar **uno o dos recuerdos elegidos durante la partida** para personalizar la despedida, sin necesidad de crear finales totalmente distintos.
-
-Después aparece la felicitación de amigo invisible, editable antes de publicar:
-
-> «Después de 19 años aguantándome, pensabas que marcharte a Italia iba a ser suficiente para librarte de mí. Pues no.  
-> Espero que estés disfrutando muchísimo de esta etapa, que sigas viajando, conociendo gente y acumulando historias que después tendrás que contarme.  
-> Y, aunque ahora estemos en países diferentes, seguimos teniendo muchas aventuras pendientes.  
-> Feliz amigo invisible, Amy».
-
-Se reservará espacio para fotografías personales o, si no se usan, una ilustración final. Después aparecerá:
-
-**¡AVENTURA COMPLETADA!**  
-**Has conseguido volver a casa por Navidad.**  
-**Pero el Erasmus todavía no ha terminado...**  
-**CONTINUARÁ · Erasmus Valley: Temporada 2**
-
-El menú permitirá ver los créditos y regresar al inicio.
+La finalización de la historia podrá dejar abierta la posibilidad de futuras aventuras Erasmus.
 
 ---
 
-## 9. Diseño de consecuencias: versión fácil de implementar
+## 8. Sistema de viajes y ampliaciones
 
-### 9.1. Estado único de partida
+El capítulo 3 está preparado para incorporar nuevos destinos sin modificar los capítulos anteriores.
 
-Un objeto JavaScript central puede guardar todo lo necesario. Ejemplo orientativo, **no es aún código definitivo**:
+Cada destino podrá incluir:
 
-```js
-const partida = {
-  version: 1,
-  capitulo: 1,
-  objetivo: "learningAgreement",
-  saludMental: 100,
-  inventario: [],
-  decisiones: {
-    equipajeOpcional: [],
-    respuestaItaliano: null,
-    primerPlan: null,
-    resultadoRomance: null,
-    finalFiesta: null,
-    destinoEurotrip: null,
-    objetoMochila: null
-  },
-  rutasCompletadas: [],
-  capitulosCompletados: []
-};
-```
+- Un mapa propio.
+- Personajes e interacciones.
+- Introducción narrativa.
+- Misiones o minijuegos independientes.
+- Decisiones específicas.
+- Consecuencias persistentes.
+- Regreso a Salerno.
 
-Cuando se elige una respuesta se actualiza el estado, se muestra su reacción y, si procede, se guarda. Más tarde, el diálogo comprueba ese valor:
+TripManager mantiene un registro de destinos seleccionados y completados.
 
-```js
-if (partida.decisiones.primerPlan === "pizza") {
-  // Un NPC recuerda aquella primera pizza en Salerno.
+Los destinos ya completados no vuelven a ofrecerse durante la misma partida.
+
+Cuando existan varios destinos disponibles, será posible realizar nuevas escapadas antes de finalizar Eurotrip.
+
+La ampliación prioritaria, una vez terminada la historia principal, será Dolomitas.
+
+---
+
+## 9. Modelo de datos y consecuencias
+
+### 9.1. Estado de partida
+
+SaveManager centraliza el almacenamiento de los datos.
+
+La estructura inicial utiliza el siguiente formato:
+
+```javascript
+{
+    version: 2,
+
+    chapter: 1,
+
+    objective: "learningAgreement",
+
+    scene: "RoomScene",
+
+    player: {
+        x: 480,
+        y: 390
+    },
+
+    mentalHealth: 100,
+
+    inventory: [],
+
+    decisions: {},
+
+    completedChapters: []
 }
 ```
 
-**No habrá un sistema de relaciones numéricas con cada NPC**, árboles narrativos gigantes ni reglas complicadas. Bastarán variables claras y condiciones pequeñas.
+Clave de LocalStorage:
 
-### 9.2. Cómo evitar una explosión de posibilidades
+```text
+erasmus-valley-save
+```
 
-- Una decisión puede cambiar una escena corta, no un capítulo completo.
-- Dos decisiones pueden producir diálogos distintos sin multiplicar todos los caminos.
-- Las rutas de Eurotrip son la **única bifurcación grande obligatoria**.
-- Se programarán primero las consecuencias dentro del capítulo y después sus recuerdos futuros.
-- Cada elección se registrará en una tabla breve: opciones, efecto, variable que modifica y lugar donde se consulta.
-- Si una decisión debe tener consecuencias importantes, se decidirá antes de escribir sus diálogos.
+### 9.2. Checkpoints
+
+CheckpointManager almacena una copia independiente del estado de partida.
+
+Clave de LocalStorage:
+
+```text
+erasmus-valley-checkpoint
+```
+
+Permite recuperar una misión tras Erasmus Over sin reiniciar toda la aventura.
+
+### 9.3. Decisiones relevantes
+
+| Identificador | Información almacenada |
+| --- | --- |
+| erasmus_spritz | Aceptación de la asignatura ficticia |
+| erasmus_awakening | Aceptación de la asignatura ficticia |
+| chapter2_class_attitude | Actitud ante el primer día de clase |
+| chapter2_physics_score | Número de respuestas correctas de Física |
+| chapter3_miguel_met | Encuentro inicial con Miguel |
+| chapter3_selected_trip | Destino seleccionado |
+| chapter3_completed_trips | Viajes completados |
+| chapter3_last_completed_trip | Último viaje completado |
+| chapter3_amalfi_budget | Resultado de la planificación del viaje |
+| chapter3_miguel_mirador_response | Tono de la conversación con Miguel |
+| chapter3_miguel_future_plan | Plan futuro elegido |
+| chapter3_amalfi_return_progress | Progreso de la contrarreloj |
+| chapter3_amalfi_return_result | Resultado del regreso |
+| chapter3_next_plan | Decisión de viajar o quedarse en Salerno |
+
+### 9.4. Consecuencias entre capítulos
+
+| Decisión inicial | Consecuencia posterior |
+| --- | --- |
+| Llevar comida asturiana | Desbloquea un picnic más económico |
+| Aceptar Termodinámica del Aperol Spritz | Conversación adicional con Miguel |
+| Aceptar Mecánica de llegar a clase después de salir | Cinco segundos adicionales en la contrarreloj |
+| Resultado de la clase de Física | Modifica la conversación en el mirador |
+| Presupuesto restante | Determina si puede pagar el transporte alternativo |
+| Comprar un recuerdo o hacer una foto | Modifica la conversación con Miguel |
+| Elegir un plan con Miguel | Se recupera en el encuentro posterior |
+| Perder el autobús y pedir dinero | Los amigos recuerdan la deuda al regresar |
+
+Los capítulos posteriores podrán consultar estas decisiones sin modificar los sistemas que las generaron.
+
+### 9.5. Consistencia de los guardados
+
+Las recompensas, penalizaciones y cambios de progreso relacionados se deben guardar conjuntamente siempre que sea posible.
+
+El estado de cada misión debe permitir:
+
+- Continuar una partida tras recargar la página.
+- Evitar recompensas duplicadas.
+- Recuperar pruebas pendientes.
+- Mantener las decisiones anteriores.
+- Restaurar correctamente los checkpoints.
 
 ---
 
@@ -409,53 +668,79 @@ if (partida.decisiones.primerPlan === "pizza") {
 
 ### 10.1. Dirección visual
 
-- **Pixel art 2D cenital**, colores y proporciones consistentes.
-- Amy identificable por su pelo castaño y un sprite con reposo y desplazamiento en cuatro direcciones.
-- Un pack principal de personajes y escenarios, complementado solo cuando encaje visualmente.
-- Habitaciones, calles, aula, aeropuerto, local y destinos europeos representados mediante mapas pequeños y elementos reconocibles.
-- UI discreta: salud mental, objetivo, interacción, pausa e inventario.
-- Los diálogos y menús pueden ser HTML/CSS aunque el escenario esté dibujado por el motor.
+- Pixel art 2D.
+- Vista cenital.
+- Personajes con animaciones de movimiento en cuatro direcciones.
+- Escenarios compactos.
+- Interfaces coherentes con la estética general.
+- HUD discreto con objetivo y salud mental.
 
-No se diseñarán todos los recursos desde cero. Se podrán usar sprites y tilesets gratuitos con licencias compatibles; se registrarán sus créditos cuando sea necesario.
+### 10.2. Escenarios
 
-### 10.2. Audio
+| Escena | Localización |
+| --- | --- |
+| RoomScene | Habitación de Amanda en Asturias |
+| AirportScene | Aeropuerto de salida |
+| ApartmentScene | Piso en Salerno |
+| StreetScene | Calles de Salerno |
+| UniversityScene | Universidad |
+| AmalfiScene | Costa Amalfitana |
 
-Música y sonidos opcionales, que puedan silenciarse. Es suficiente con algunos efectos cortos de interacción, acierto, error y final de misión. No es necesario un sistema musical complejo.
+Los escenarios pueden reutilizarse en distintos capítulos, modificando los personajes y las interacciones disponibles.
 
-### 10.3. Accesibilidad y dispositivos
+### 10.3. Controles
 
-**Primera fase: teclado en ordenador.** Interacción con E/espacio, diálogos con E/espacio/clic y pausa con Escape.
+El juego admite teclado y controles táctiles.
 
-**Segunda fase: móvil/tablet horizontal.** Joystick o controles direccionales táctiles y botón de interacción; diseño adaptable a pantallas pequeñas. En vertical se muestra un aviso para girar el dispositivo y se pausa la partida. Esto se probará antes de publicar, pero no frenará el desarrollo del primer prototipo.
+Los diálogos, menús y minijuegos utilizan interfaces HTML y CSS, integradas con el escenario gestionado por Phaser.
+
+La compatibilidad definitiva con dispositivos móviles se comprobará durante las pruebas finales.
+
+### 10.4. Audio
+
+La incorporación de música y efectos de sonido se considera una mejora opcional.
+
+No es un requisito para completar la historia principal.
 
 ---
 
-## 11. Tecnología y organización
+## 11. Tecnología y arquitectura
 
 ### 11.1. Tecnologías
 
-- **HTML** para la página y las interfaces.
-- **CSS** para menús, cuadros de diálogo, HUD y adaptación a tamaños de pantalla.
-- **JavaScript** para reglas, escenas, decisiones y guardado.
-- **Phaser 3, recomendado** para movimiento, sprites, colisiones y cámara. Es una biblioteca, no obliga a crear una aplicación compleja.
-- `localStorage` para el guardado.
-- **Sin backend, sin base de datos y sin cuentas de usuario.**
+- HTML5.
+- CSS3.
+- JavaScript.
+- Phaser 3.90.0.
+- LocalStorage.
+- Git y GitHub.
+- GitHub Pages.
 
-Vite y otros sistemas de construcción son **opcionales**: se incorporarán solo si facilitan el desarrollo o el despliegue. Se evitarán dependencias sin una función clara.
+El proyecto no requiere backend, base de datos ni proceso de compilación.
 
-### 11.2. Estructura del proyecto
+### 11.2. Organización del proyecto
 
 ```text
 erasmus-valley/
 ├── assets/
 │   ├── maps/
-│   │   └── chapter1/
+│   │   ├── chapter1/
+│   │   ├── chapter2/
+│   │   └── chapter3/
 │   └── sprites/
 ├── js/
 │   ├── chapters/
-│   │   └── chapter1/
+│   │   ├── chapter1/
+│   │   │   ├── controllers/
+│   │   │   ├── data/
+│   │   │   └── minigames/
+│   │   ├── chapter2/
+│   │   │   ├── controllers/
+│   │   │   └── data/
+│   │   └── chapter3/
 │   │       ├── controllers/
 │   │       ├── data/
+│   │       ├── managers/
 │   │       └── minigames/
 │   ├── entities/
 │   ├── scenes/
@@ -467,110 +752,254 @@ erasmus-valley/
 └── GAME_DESIGN.md
 ```
 
-Los sistemas generales se mantienen separados de los controladores, minijuegos y datos específicos de cada capítulo.
+### 11.3. Responsabilidades
 
-Los siguientes capítulos seguirán esta misma organización, reutilizando los sistemas y recursos existentes siempre que sea posible.
+#### Escenarios
 
-### 11.3. Principios de implementación
+Gestionan los mapas, la cámara, las colisiones, el jugador, los NPC y el ciclo de vida de Phaser.
 
-1. Preferir **funciones reutilizables y datos** frente a repetir código para cada capítulo.
-2. No crear una clase nueva para cada NPC u objeto.
-3. Usar un único formato de conversación y un único estado de partida.
-4. Crear los escenarios de uno en uno, con elementos provisionales si aún no hay sprites finales.
-5. Probar cada interacción al añadirla.
-6. Priorizar una misión terminada sobre diez sistemas a medio hacer.
-7. Mantener siempre una versión jugable.
+#### Entidades
+
+Representan al jugador y los personajes no jugables.
+
+#### Controladores
+
+Gestionan la lógica narrativa y las misiones específicas de cada capítulo.
+
+#### Datos
+
+Contienen diálogos, interacciones, configuraciones, destinos, preguntas y recorridos de NPC.
+
+#### Minijuegos
+
+Gestionan las interfaces específicas de las distintas pruebas.
+
+#### Sistemas
+
+Contienen funcionalidades reutilizables e independientes de los capítulos.
+
+### 11.4. Sistemas principales
+
+| Componente | Responsabilidad |
+| --- | --- |
+| SaveManager | Guardado y recuperación de partidas |
+| CheckpointManager | Captura y restauración de puntos de control |
+| ObjectiveManager | Secuencia y texto de objetivos |
+| ChapterProgressManager | Progreso entre capítulos |
+| MentalHealthManager | Salud mental y consecuencias |
+| HUDManager | Actualización de la interfaz de juego |
+| DialogManager | Diálogos y decisiones |
+| InteractionManager | Interacciones por proximidad |
+| NPCMovementManager | Desplazamiento de personajes |
+| SceneRegistry | Registro y consulta de escenarios |
+| GameNavigation | Navegación entre escenarios |
+| MenuManager | Menú principal |
+| GameOverManager | Pantalla Erasmus Over y reintentos |
+| ChapterJourneyManager | Presentación narrativa de viajes |
+| ChapterCompleteManager | Pantallas de capítulo completado |
+| TouchControls | Controles táctiles |
+| SceneUtils | Utilidades comunes para escenarios |
+
+### 11.5. Componentes de Eurotrip
+
+| Componente | Responsabilidad |
+| --- | --- |
+| TripManager | Selección, inicio y finalización de viajes |
+| Chapter3StreetController | Misiones de Eurotrip en Salerno |
+| AmalfiController | Desarrollo del viaje a la Costa Amalfitana |
+| AmalfiBudgetManager | Minijuego de planificación económica |
+| AmalfiReturnManager | Contrarreloj y resultado del regreso |
+| Chapter3EndingController | Finalización del capítulo 3 |
+
+### 11.6. Principios de implementación
+
+1. Separar los datos narrativos de la lógica.
+2. Reutilizar sistemas existentes.
+3. Evitar duplicar controladores e interfaces.
+4. Mantener un estado de partida centralizado.
+5. Gestionar las consecuencias mediante decisiones persistentes.
+6. Comprobar cada funcionalidad antes de continuar.
+7. Mantener una versión jugable del proyecto.
+8. Priorizar una historia terminada frente a ampliaciones opcionales.
 
 ---
 
-## 12. Plan de trabajo paso a paso
+## 12. Plan de trabajo
 
-La colaboración consistirá en diseñar una pieza pequeña, escribir o adaptar el código, ejecutarlo en el navegador, comprobar el resultado y corregirlo **antes** de añadir la siguiente.
+### Etapa 1. Prototipo
 
-### Etapa 1. Prototipo jugable
+- [x] Movimiento y animaciones.
+- [x] Escenarios y colisiones.
+- [x] Interacciones.
+- [x] Diálogos y decisiones.
 
-- [x] Crear la página y arrancar el escenario.
-- [x] Mostrar a Amy y moverla en cuatro direcciones.
-- [x] Añadir un escenario de habitación con obstáculos.
-- [x] Interactuar con un objeto y un NPC.
-- [x] Mostrar un diálogo con dos respuestas y consecuencias visibles.
+### Etapa 2. Capítulo 1
 
-**Resultado:** una habitación pequeña que ya parece un videojuego.
-
-### Etapa 2. Capítulo 1 completo
-
-- [x] Objetivos y progreso.
 - [x] Learning Agreement.
-- [x] Maleta con límite de peso.
-- [x] Aeropuerto y seguridad.
-- [x] Embarque y llegada a Salerno.
-- [x] Salud mental y guardado local.
+- [x] Preparación de la maleta.
+- [x] Facturación.
+- [x] Control de seguridad.
+- [x] Embarque.
+- [x] Llegada a Salerno.
+- [x] Final de capítulo.
 
-**Resultado:** primera aventura de principio a fin.
+### Etapa 3. Capítulo 2
 
-### Etapa 3. Historia y consecuencias
+- [x] Piso de Amanda.
+- [x] Preparación para las clases.
+- [x] Calles de Salerno.
+- [x] Orientación y desplazamiento a la universidad.
+- [x] Primera clase de Física.
+- [x] Introducción de los amigos.
+- [x] Primer plan grupal.
+- [x] Final de capítulo.
 
-- [ ] Capítulo 2: universidad, NPC y primer plan.
-- [ ] Capítulo 3: fiesta, romance y regreso.
-- [ ] Guardar decisiones y comprobar que cambian diálogos posteriores.
+### Etapa 4. Capítulo 3
 
-### Etapa 4. Rutas y desenlace
+- [x] Bloque 12.1: transición e introducción.
+- [x] Bloque 12.2: reunión del grupo e introducción de Miguel.
+- [x] Bloque 12.3: sistema de destinos.
+- [x] Bloque 12.4: escenario de la Costa Amalfitana.
+- [x] Bloque 12.5: planificación y presupuesto.
+- [x] Bloque 12.6: conversación con Miguel.
+- [x] Bloque 12.7: contrarreloj del último autobús.
+- [x] Bloque 12.8: regreso a Salerno y final de capítulo.
+- [x] Movimiento dinámico de NPC.
+- [x] Automatización del inicio del presupuesto.
+- [x] Automatización de la finalización de la contrarreloj.
 
-- [ ] Eurotrip: Roma, París y Ámsterdam con misiones distintas.
-- [ ] Capítulo 5: regreso a Asturias y recuerdos de decisiones previas.
-- [ ] Felicitación personalizada y créditos.
+### Etapa 5. Capítulo 4
 
-### Etapa 5. Pulido y entrega
+- [ ] Planificación definitiva de las misiones.
+- [ ] Transición desde el capítulo 3.
+- [ ] Implementación de las misiones finales.
+- [ ] Consecuencias y recuerdos de capítulos anteriores.
+- [ ] Despedidas.
+- [ ] Regreso a Asturias.
+- [ ] Felicitación personalizada.
+- [ ] Final del videojuego.
 
-- [ ] Revisar recursos gráficos, licencias y coherencia visual.
-- [ ] Añadir efectos y ajustes básicos de sonido.
-- [ ] Comprobar controles táctiles y orientación horizontal.
-- [ ] Corregir errores, ajustar dificultad y revisar que todas las rutas puedan terminarse.
-- [ ] Publicar en GitHub Pages y probar el enlace final.
+### Etapa 6. Pruebas y publicación
 
-Los logros, la selección de capítulos y detalles visuales adicionales son **mejoras opcionales**, nunca bloqueos para terminar el regalo.
+- [ ] Partida completa desde el capítulo 1.
+- [ ] Comprobación de decisiones alternativas.
+- [ ] Pruebas de guardado y recuperación.
+- [ ] Pruebas de Erasmus Over.
+- [ ] Ajustes de dificultad.
+- [ ] Pruebas en dispositivos móviles.
+- [ ] Revisión de recursos y licencias.
+- [ ] Publicación de la versión final en GitHub Pages.
+
+### Ampliaciones opcionales
+
+- [ ] Viaje a Dolomitas.
+- [ ] Viaje a Albania.
+- [ ] Viaje a Budapest.
+- [ ] Viaje a Bratislava.
+- [ ] Música y efectos de sonido.
+- [ ] Mejoras visuales y narrativas adicionales.
 
 ---
 
-## 13. Comprobaciones antes de darlo por terminado
+## 13. Plan de pruebas
 
-### Historia y jugabilidad
+### Funcionalidad general
 
-- [ ] Los cinco capítulos se pueden jugar en orden hasta el final.
-- [ ] Amy puede moverse e interactuar con objetos y NPC.
-- [ ] Cada elección de diálogo produce al menos una consecuencia identificable.
-- [ ] Algunas decisiones se recuerdan en capítulos posteriores.
-- [ ] Roma, París y Ámsterdam ofrecen desafíos distintos.
-- [ ] Los objetivos siempre pueden completarse, incluso tras errores.
-- [ ] La salud mental, la derrota y el reintento funcionan sin bloqueos.
-- [ ] El guardado permite continuar una partida.
-- [ ] El final muestra una felicitación personalizada.
+- [x] Movimiento e interacciones.
+- [x] Sistema de objetivos.
+- [x] Diálogos y decisiones.
+- [x] Salud mental.
+- [x] Guardado y checkpoints.
+- [x] Transiciones entre los capítulos 1, 2 y 3.
+- [ ] Transición al capítulo 4.
+- [ ] Finalización completa del videojuego.
 
-### Publicación
+### Consecuencias persistentes
 
-- [ ] Se ve y se controla correctamente en los dispositivos que finalmente se anuncien como compatibles.
-- [ ] Los recursos se cargan desde GitHub Pages sin rutas rotas.
-- [ ] Los recursos externos tienen permisos de uso apropiados y créditos cuando corresponda.
-- [ ] Una persona que no ha participado en el desarrollo puede jugar sin instrucciones adicionales.
+- [x] Recuperación del inventario de capítulos anteriores.
+- [x] Opciones de presupuesto condicionadas por la maleta.
+- [x] Conversaciones condicionadas por las asignaturas.
+- [x] Tiempo adicional condicionado por el Learning Agreement.
+- [x] Conversaciones condicionadas por la puntuación de Física.
+- [x] Consecuencias económicas del viaje.
+- [x] Recuerdos de las decisiones sobre Miguel.
+- [ ] Recuperación de recuerdos durante el capítulo final.
+
+### Costa Amalfitana
+
+- [x] Selección e inicio del viaje.
+- [x] Planificación automática tras la conversación.
+- [x] Validación del presupuesto.
+- [x] Movimiento de NPC.
+- [x] Aviso individual a los amigos.
+- [x] Desplazamiento de los NPC hacia la parada.
+- [x] Finalización automática de la contrarreloj.
+- [x] Resultados alternativos al perder el autobús.
+- [x] Regreso a Salerno.
+- [x] Registro del viaje completado.
+- [x] Finalización del capítulo.
+
+### Pruebas finales pendientes
+
+- [ ] Completar una partida de principio a fin.
+- [ ] Verificar que todas las misiones se pueden finalizar.
+- [ ] Revisar partidas con decisiones diferentes.
+- [ ] Comprobar que no existen recompensas duplicadas.
+- [ ] Revisar el comportamiento tras recargar la página.
+- [ ] Comprobar la recuperación de checkpoints.
+- [ ] Revisar controles táctiles y adaptación de pantalla.
+- [ ] Probar la versión desplegada en GitHub Pages.
+
+Las comprobaciones marcadas como completadas corresponden a las funcionalidades implementadas y probadas durante su desarrollo. No sustituyen las pruebas de regresión de la versión final.
 
 ---
 
-## 14. Recursos y personalización
+## 14. Control de versiones y recursos
 
-Antes de publicar, se podrán sustituir nombres ficticios por nombres reales, añadir anécdotas, ajustar bromas y personalizar la apariencia de Amy. Para los recursos visuales pueden consultarse [Kenney](https://kenney.nl/assets), [itch.io](https://itch.io/game-assets) y [OpenGameArt](https://opengameart.org/), siempre comprobando la licencia de **cada recurso**.
+### 14.1. Organización de ramas
 
-Cuando se incorporen assets externos se documentará su origen y atribución en `ASSETS_CREDITS.md` si es necesario. Las fotos personales se usarán solo con permiso de quienes aparezcan si se van a publicar abiertamente.
+- main: versión estable del proyecto.
+- feature/chapter-2: desarrollo del capítulo 2.
+- feature/chapter-3: desarrollo del capítulo 3.
+- feature/chapter-4: rama prevista para el último capítulo.
 
-## 15. Estado actual
+Cada rama de desarrollo se integra en main una vez completadas y comprobadas sus funcionalidades.
 
-- [x] Concepto y narrativa de los cinco capítulos.
-- [x] Mecánicas centrales y sistema de consecuencias.
-- [x] Diseño de las tres rutas alternativas de Eurotrip.
-- [x] Prototipo funcional.
-- [x] Capítulo 1 implementado.
-- [x] Sistemas generales de guardado, navegación y progreso.
-- [x] Reorganización del proyecto por capítulos.
-- [ ] Capítulos 2, 3, 4 y 5.
-- [ ] Pruebas finales y publicación.
+### 14.2. Commits
 
-**Regla final:** si una idea añade mucha programación y apenas mejora el juego, simplificarla. Si una decisión mejora el humor, la historia o el recuerdo que se llevará Amy, intentar conservarla.
+Los mensajes de commit se escriben en español siguiendo una estructura basada en Conventional Commits.
+
+Ejemplos:
+
+```text
+feat: implementar sistema de selección de viajes
+fix: automatizar el regreso a Salerno
+refactor: reorganizar controladores de misiones
+docs: actualizar documentación del proyecto
+```
+
+### 14.3. Recursos gráficos
+
+Los recursos visuales deben mantener una estética pixel art coherente.
+
+En caso de incorporar recursos externos, se comprobarán sus licencias y se documentará su atribución cuando corresponda.
+
+---
+
+## 15. Estado actual del proyecto
+
+| Elemento | Estado |
+| --- | --- |
+| Sistemas generales | Implementados |
+| Capítulo 1 — Rumbo a Salerno | Completado |
+| Capítulo 2 — Supervivencia: Primeros días | Completado |
+| Capítulo 3 — Eurotrip | Completado |
+| Costa Amalfitana | Completada |
+| Destinos adicionales | Pendientes |
+| Capítulo 4 — Operación Navidad | Pendiente |
+| Pruebas finales | Pendientes |
+| Publicación definitiva | Pendiente |
+
+La prioridad actual es terminar el capítulo 4 y garantizar que Erasmus Valley pueda jugarse desde el inicio hasta su final.
+
+Los viajes adicionales y otras ampliaciones se desarrollarán posteriormente, siempre que quede tiempo disponible.
