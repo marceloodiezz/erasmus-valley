@@ -149,6 +149,75 @@ class StreetController {
     }
 
     // =====================================
+    // PRIMER PLAN CON LOS AMIGOS
+    // =====================================
+
+    interactWithFriends(interaction) {
+        const decisions = SaveManager.load()?.decisions ?? {};
+
+        const friends = [
+            this.scene.lara,
+            this.scene.deva,
+            this.scene.pablo
+        ];
+
+        // Los amigos miran hacia Amanda.
+        friends.forEach(friend => {
+            friend.facePlayer(this.scene.player);
+        });
+
+        // Recuperar el final si el primer plan ya se completó.
+        if (decisions.chapter2_first_plan_completed) {
+            this.checkFirstPlan();
+            this.scene.resumeChapter2Ending();
+            return;
+        }
+
+        if (!ObjectiveManager.isCurrent("firstPlan")) {
+            return;
+        }
+
+        // Iniciar conversación grupal.
+        this.scene.dialog.open(interaction, () => {
+            const saved = this.scene.saveProgress({
+                chapter2_first_plan_completed: true
+            });
+
+            if (saved) {
+                this.checkFirstPlan();
+
+                this.scene.resumeChapter2Ending();
+            }
+        });
+    }
+
+    // =====================================
+    // COMPLETAR PRIMER PLAN
+    // =====================================
+
+    checkFirstPlan() {
+        if (!ObjectiveManager.isCurrent("firstPlan")) {
+            return false;
+        }
+
+        const decisions = SaveManager.load()?.decisions ?? {};
+
+        if (!decisions.chapter2_first_plan_completed) {
+            return false;
+        }
+
+        const completed = ObjectiveManager.complete(
+            "firstPlan"
+        );
+
+        if (completed) {
+            HUDManager.refresh();
+        }
+
+        return completed;
+    }
+
+    // =====================================
     // CONTROLADORES DE INTERACCIONES
     // =====================================
 
@@ -164,6 +233,18 @@ class StreetController {
 
             busStop: interaction => {
                 this.interactWithBus(interaction);
+            },
+
+            lara: interaction => {
+                this.interactWithFriends(interaction);
+            },
+
+            deva: interaction => {
+                this.interactWithFriends(interaction);
+            },
+
+            pablo: interaction => {
+                this.interactWithFriends(interaction);
             }
         };
     }

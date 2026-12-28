@@ -21,6 +21,10 @@ class StreetScene extends Phaser.Scene {
         );
 
         NPC.preload(this, "Vecino");
+
+        NPC.preload(this, "Lara");
+        NPC.preload(this, "Deva");
+        NPC.preload(this, "Pablo");
     }
 
     // =====================================
@@ -70,19 +74,16 @@ class StreetScene extends Phaser.Scene {
         // PERSONAJES NO JUGABLES
         // =====================================
 
-        this.neighbor = new NPC(
-            this,
-            "Vecino",
-            540,
-            218,
-            "down"
-        );
+        this.friendsPresent = [
+            "firstPlan",
+            "chapter2Completed"
+        ].includes(ObjectiveManager.getCurrent());
 
-        // Evitar que Amanda atraviese al vecino.
-        this.physics.add.collider(
-            this.player.sprite,
-            this.neighbor.sprite
-        );
+        if (this.friendsPresent) {
+            this.createFriends();
+        } else {
+            this.createNeighbor();
+        }
 
         // =====================================
         // CÁMARA
@@ -102,7 +103,19 @@ class StreetScene extends Phaser.Scene {
             this.saveProgress({ [id]: value });
         });
 
-        this.modalManagers = [];
+        // =====================================
+        // FINAL DEL CAPÍTULO 2
+        // =====================================
+
+        this.endingActive = false;
+
+        this.endingController = new Chapter2EndingController(this);
+
+        this.chapterComplete = this.endingController.completion;
+
+        this.modalManagers = [
+            this.chapterComplete
+        ];
 
         // =====================================
         // CONTROLADORES DE MISIONES
@@ -110,17 +123,28 @@ class StreetScene extends Phaser.Scene {
 
         this.streetController = new StreetController(this);
 
-        // Recuperar el progreso de la misión.
+        // Recuperar el progreso de las misiones.
         this.streetController.checkDirections();
+        this.streetController.checkFirstPlan();
 
         // =====================================
         // INTERACCIONES
         // =====================================
 
+        // Seleccionar las interacciones según el progreso.
+        const interactions = this.friendsPresent
+            ? [
+                ...streetInteractions.filter(
+                    interaction => interaction.id !== "neighbor"
+                ),
+                ...streetFriendsInteractions
+            ]
+            : streetInteractions;
+
         this.interactionManager = new InteractionManager(
             this,
             this.player,
-            streetInteractions,
+            interactions,
             this.dialog,
             this.streetController.getHandlers()
         );
@@ -173,8 +197,81 @@ class StreetScene extends Phaser.Scene {
                 this.handlePageHide
             );
 
+            this.endingController.destroy();
             this.interactionManager.destroy();
             this.dialog.destroy();
+        });
+
+        // Recuperar el final de una partida guardada.
+        this.time.delayedCall(0, () => {
+            if (this.scene.isActive()) {
+                this.resumeChapter2Ending();
+            }
+        });
+    }
+
+    // =====================================
+    // CREACIÓN DEL VECINO
+    // =====================================
+
+    createNeighbor() {
+        this.neighbor = new NPC(
+            this,
+            "Vecino",
+            540,
+            218,
+            "down"
+        );
+
+        this.physics.add.collider(
+            this.player.sprite,
+            this.neighbor.sprite
+        );
+    }
+
+    // =====================================
+    // CREACIÓN DE LOS AMIGOS
+    // =====================================
+
+    createFriends() {
+        // Lara.
+        this.lara = new NPC(
+            this,
+            "Lara",
+            410,
+            220,
+            "right"
+        );
+
+        // Deva.
+        this.deva = new NPC(
+            this,
+            "Deva",
+            470,
+            220,
+            "down"
+        );
+
+        // Pablo.
+        this.pablo = new NPC(
+            this,
+            "Pablo",
+            530,
+            220,
+            "left"
+        );
+
+        const friends = [
+            this.lara,
+            this.deva,
+            this.pablo
+        ];
+
+        friends.forEach(friend => {
+            this.physics.add.collider(
+                this.player.sprite,
+                friend.sprite
+            );
         });
     }
 
@@ -252,6 +349,22 @@ class StreetScene extends Phaser.Scene {
     handlePause() {
         this.player.resetMovement();
         this.interactionManager.reset(false);
+    }
+
+    // =====================================
+    // RECUPERAR FINAL DEL CAPÍTULO 2
+    // =====================================
+
+    resumeChapter2Ending() {
+        return this.endingController.resume();
+    }
+
+    // =====================================
+    // REANUDAR DESDE EL MENÚ
+    // =====================================
+
+    resumeAfterMenu() {
+        this.resumeChapter2Ending();
     }
 
     // =====================================

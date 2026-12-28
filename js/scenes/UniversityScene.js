@@ -30,6 +30,11 @@ class UniversityScene extends Phaser.Scene {
     // =====================================
 
     create() {
+        const friendsAtStreet = [
+            "firstPlan",
+            "chapter2Completed"
+        ].includes(ObjectiveManager.getCurrent());
+
         this.roomWidth = SceneUtils.MAP_WIDTH;
         this.roomHeight = SceneUtils.MAP_HEIGHT;
 
@@ -80,38 +85,40 @@ class UniversityScene extends Phaser.Scene {
             "down"
         );
 
-        // Deva.
-        this.deva = new NPC(
-            this,
-            "Deva",
-            705,
-            282,
-            "down"
-        );
-
-        // Pablo.
-        this.pablo = new NPC(
-            this,
-            "Pablo",
-            785,
-            282,
-            "down"
-        );
-
         this.physics.add.collider(
             this.player.sprite,
             this.professor.sprite
         );
 
-        this.physics.add.collider(
-            this.player.sprite,
-            this.deva.sprite
-        );
+        if (!friendsAtStreet) {
+            // Deva.
+            this.deva = new NPC(
+                this,
+                "Deva",
+                705,
+                282,
+                "down"
+            );
 
-        this.physics.add.collider(
-            this.player.sprite,
-            this.pablo.sprite
-        );
+            // Pablo.
+            this.pablo = new NPC(
+                this,
+                "Pablo",
+                785,
+                282,
+                "down"
+            );
+
+            this.physics.add.collider(
+                this.player.sprite,
+                this.deva.sprite
+            );
+
+            this.physics.add.collider(
+                this.player.sprite,
+                this.pablo.sprite
+            );
+        }
 
         // =====================================
         // CÁMARA
@@ -151,7 +158,15 @@ class UniversityScene extends Phaser.Scene {
         this.interactionManager = new InteractionManager(
             this,
             this.player,
-            universityInteractions,
+
+            friendsAtStreet
+                ? universityInteractions.filter(
+                    interaction =>
+                        interaction.id !== "deva" &&
+                        interaction.id !== "pablo"
+                )
+                : universityInteractions,
+
             this.dialog,
             this.universityController.getHandlers()
         );

@@ -27,6 +27,11 @@ class ApartmentScene extends Phaser.Scene {
     // =====================================
 
     create() {
+        const friendsAtStreet = [
+            "firstPlan",
+            "chapter2Completed"
+        ].includes(ObjectiveManager.getCurrent());
+
         this.roomWidth = SceneUtils.MAP_WIDTH;
         this.roomHeight = SceneUtils.MAP_HEIGHT;
 
@@ -62,29 +67,31 @@ class ApartmentScene extends Phaser.Scene {
             this.obstacles
         );
 
-        // =====================================
-        // COMPAÑERA DE PISO
-        // =====================================
+        if (!friendsAtStreet) {
+            // =====================================
+            // COMPAÑERA DE PISO
+            // =====================================
 
-        this.lara = new NPC(
-            this,
-            "Lara",
-            802,
-            340,
-            "down"
-        );
+            this.lara = new NPC(
+                this,
+                "Lara",
+                802,
+                340,
+                "down"
+            );
 
-        // Colisión entre Amanda y Lara.
-        this.physics.add.collider(
-            this.player.sprite,
-            this.lara.sprite
-        );
+            // Colisión entre Amanda y Lara.
+            this.physics.add.collider(
+                this.player.sprite,
+                this.lara.sprite
+            );
 
-        // Colisiones de Lara con el mobiliario.
-        this.physics.add.collider(
-            this.lara.sprite,
-            this.obstacles
-        );
+            // Colisiones de Lara con el mobiliario.
+            this.physics.add.collider(
+                this.lara.sprite,
+                this.obstacles
+            );
+        }
 
         // =====================================
         // CÁMARA
@@ -121,7 +128,13 @@ class ApartmentScene extends Phaser.Scene {
         this.interactionManager = new InteractionManager(
             this,
             this.player,
-            apartmentInteractions,
+
+            friendsAtStreet
+                ? apartmentInteractions.filter(
+                    interaction => interaction.id !== "lara"
+                )
+                : apartmentInteractions,
+
             this.dialog,
             this.apartmentController.getHandlers()
         );

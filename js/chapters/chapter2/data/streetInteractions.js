@@ -128,3 +128,114 @@ const streetInteractions = [
         ]
     }
 ];
+
+const streetFriendsDialogue = [
+    {
+        speaker: "Lara",
+        text: "¡Amanda! ¿Qué tal el primer día?"
+    },
+    {
+        speaker: "Amanda",
+        text: "He sobrevivido a Física. Ya es bastante."
+    },
+    {
+        speaker: "Deva",
+        text: "Bueno, ahora toca desconectar un poco."
+    },
+    {
+        speaker: "Amanda",
+        text: "Por cierto, Lara, este es Pablo. Lo hemos conocido en la universidad."
+    },
+    {
+        speaker: "Pablo",
+        text: "¡Hola, encantado!"
+    },
+    {
+        speaker: "Lara",
+        text: "¡Igualmente!"
+    },
+    {
+        speaker: "Pablo",
+        text: "Bueno, ¿qué vamos a tomar?"
+    },
+    {
+        speaker: "Amanda",
+        text: "Lo que sea, pero tenemos que celebrar que hemos llegado hasta aquí."
+    },
+    {
+        speaker: "Deva",
+        text: "Tenemos que empezar a organizar algún viaje también."
+    },
+    {
+        speaker: "Lara",
+        text: "Acabamos de llegar y ya estamos pensando en marcharnos."
+    },
+    {
+        speaker: "Amanda",
+        text: "Para eso hemos venido, ¿no?"
+    },
+    {
+        speaker: "Marcelo",
+        text: "Entre risas, conversaciones y futuros planes, Amanda empieza a sentirse como en casa."
+    }
+];
+
+const streetFriendsInteractions = [
+    {
+        id: "lara",
+        name: "Lara",
+
+        x: 410, y: 250,
+
+        promptX: 410,
+        promptY: 170,
+
+        hitbox: {
+            x: 410,
+            y: 220,
+            width: 60,
+            height: 85
+        },
+
+        action: "Hablar",
+        lines: streetFriendsDialogue
+    },
+    {
+        id: "deva",
+        name: "Deva",
+
+        x: 470, y: 250,
+
+        promptX: 470,
+        promptY: 170,
+
+        hitbox: {
+            x: 470,
+            y: 220,
+            width: 60,
+            height: 85
+        },
+
+        action: "Hablar",
+        lines: streetFriendsDialogue
+    },
+    {
+        id: "pablo",
+        name: "Pablo",
+
+        x: 530, y: 250,
+
+        promptX: 530,
+        promptY: 170,
+
+        hitbox: {
+            x: 530,
+            y: 220,
+            width: 60,
+            height: 85
+        },
+
+        action: "Hablar",
+        lines: streetFriendsDialogue
+    }
+];
