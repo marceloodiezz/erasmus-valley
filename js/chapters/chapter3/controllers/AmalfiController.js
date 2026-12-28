@@ -93,9 +93,23 @@ class AmalfiController {
             case "miguel":
 
                 if (interaction.id === "miguel") {
+                    this.interactWithMiguel();
+                    return;
+                }
+
+                this.scene.dialog.open({
+                    speaker: interaction.name,
+                    text: "¡Qué bien nos está sentando esta escapada!"
+                });
+
+                return;
+
+            case "return":
+
+                if (interaction.id === "miguel") {
                     this.scene.dialog.open({
                         speaker: "Miguel",
-                        text: "Bueno, por fin tenemos un rato tranquilos."
+                        text: "Vamos a comprobar a qué hora sale el autobús, anda."
                     });
 
                     return;
@@ -103,7 +117,7 @@ class AmalfiController {
 
                 this.scene.dialog.open({
                     speaker: interaction.name,
-                    text: "¡Qué bien nos está sentando esta escapada!"
+                    text: "¿Ya tenemos que volver?"
                 });
 
                 return;
@@ -374,10 +388,79 @@ class AmalfiController {
     }
 
     // =====================================
+    // ENCUENTRO CON MIGUEL
+    // =====================================
+
+    interactWithMiguel() {
+
+        if (this.getStage() !== "miguel") {
+            return;
+        }
+
+        const decisions = this.getDecisions();
+
+        this.scene.player.resetMovement();
+
+        this.scene.dialog.open(
+            createAmalfiMiguelDialogue(decisions),
+
+            () => {
+                this.completeMiguelMoment();
+            }
+        );
+    }
+
+    // =====================================
+    // COMPLETAR ENCUENTRO CON MIGUEL
+    // =====================================
+
+    completeMiguelMoment() {
+
+        // Evitar recompensas duplicadas.
+        if (this.getStage() !== "miguel") {
+            return false;
+        }
+
+        const health = MentalHealthManager.change(
+            5,
+            {
+                chapter3_amalfi_miguel_completed: true,
+
+                chapter3_amalfi_stage: "return"
+            }
+        );
+
+        if (health === null) {
+            alert("No se pudo guardar el encuentro con Miguel.");
+            return false;
+        }
+
+        return true;
+    }
+
+    // =====================================
     // REGRESAR A SALERNO
     // =====================================
 
     interactWithBus() {
+
+        if (this.getStage() === "return") {
+            this.scene.dialog.open({
+                lines: [
+                    {
+                        speaker: "Amanda",
+                        text: "A ver cuándo sale el último autobús..."
+                    },
+                    {
+                        speaker: "Amanda",
+                        text: "¡Mierda! ¡No queda casi nada de tiempo!"
+                    }
+                ]
+            });
+
+            return;
+        }
+
         this.scene.dialog.open({
             speaker: "Amanda",
             text: "Todavía no toca volver a Salerno."

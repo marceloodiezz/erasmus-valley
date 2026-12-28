@@ -37,6 +37,7 @@ class InteractionManager {
 
     createClickableZones() {
         this.zones = [];
+        this.zonesById = new Map();
 
         for (const interaction of this.interactions) {
             const hitbox = interaction.hitbox;
@@ -60,6 +61,8 @@ class InteractionManager {
             });
 
             this.zones.push(zone);
+
+            this.zonesById.set(interaction.id, zone);
         }
     }
 
@@ -111,6 +114,44 @@ class InteractionManager {
 
     hideIndicator() {
         this.panel.classList.add("hidden");
+    }
+
+    // =====================================
+    // MOVER UNA INTERACCIÓN
+    // =====================================
+
+    moveInteraction(id, x, y) {
+        const interaction = this.interactions.find(
+            item => item.id === id
+        );
+
+        if (!interaction?.hitbox) {
+            return;
+        }
+
+        // Calcular cuánto se ha desplazado el NPC.
+        const dx = x - interaction.hitbox.x;
+        const dy = y - interaction.hitbox.y;
+
+        if (dx === 0 && dy === 0) {
+            return;
+        }
+
+        // Actualizar el punto de interacción.
+        interaction.x += dx;
+        interaction.y += dy;
+
+        // Actualizar el indicador visual.
+        interaction.promptX += dx;
+        interaction.promptY += dy;
+
+        // Actualizar la zona pulsable.
+        interaction.hitbox.x = x;
+        interaction.hitbox.y = y;
+
+        const zone = this.zonesById.get(id);
+
+        zone?.setPosition(x, y);
     }
 
     // =====================================
@@ -342,5 +383,6 @@ class InteractionManager {
         }
 
         this.zones = [];
+        this.zonesById.clear();
     }
 }

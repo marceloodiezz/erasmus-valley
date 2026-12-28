@@ -171,6 +171,9 @@ class ObjectiveManager {
             case "miguel":
                 return "Reúnete con Miguel en el mirador";
 
+            case "return":
+                return "Comprueba la hora del último autobús";
+
             default:
                 return null;
         }

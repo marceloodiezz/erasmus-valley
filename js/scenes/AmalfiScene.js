@@ -111,13 +111,29 @@ class AmalfiScene extends Phaser.Scene {
         // INTERACCIONES
         // =====================================
 
+        const interactions = amalfiInteractions.map(
+            interaction => ({
+                ...interaction,
+
+                hitbox: interaction.hitbox
+                    ? { ...interaction.hitbox }
+                    : null
+            })
+        );
+
         this.interactionManager = new InteractionManager(
             this,
             this.player,
-            amalfiInteractions,
+            interactions,
             this.dialog,
             this.amalfiController.getHandlers()
         );
+
+        // =====================================
+        // MOVIMIENTO DE LOS NPC
+        // =====================================
+
+        this.createNPCMovement();
 
         // =====================================
         // EVENTOS Y GUARDADO
@@ -243,6 +259,30 @@ class AmalfiScene extends Phaser.Scene {
     }
 
     // =====================================
+    // MOVIMIENTO DE LOS NPC
+    // =====================================
+
+    createNPCMovement() {
+        this.npcMovement = new NPCMovementManager(this);
+
+        amalfiPatrols.forEach(patrol => {
+
+            const npc = this[patrol.id];
+
+            this.npcMovement.addPatrol(
+                patrol.id,
+                npc,
+                patrol.points,
+                {
+                    speed: patrol.speed,
+                    waitTime: patrol.waitTime,
+                    initialWait: patrol.initialWait
+                }
+            );
+        });
+    }
+
+    // =====================================
     // COLISIONES
     // =====================================
 
@@ -355,6 +395,8 @@ class AmalfiScene extends Phaser.Scene {
     handlePause() {
         this.player.resetMovement();
 
+        this.npcMovement.stopAll();
+
         this.amalfiController.budget.close();
 
         this.interactionManager.reset(false);
@@ -376,7 +418,11 @@ class AmalfiScene extends Phaser.Scene {
     // ACTUALIZACIÓN
     // =====================================
 
-    update() {
+    update(time, delta) {
+
+        // Actualizar los recorridos de los personajes.
+        this.npcMovement.update(delta);
+
         if (SceneUtils.isGameplayBlocked(this)) {
             this.player.resetMovement();
             return;
