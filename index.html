@@ -725,6 +725,25 @@
             <p id="hud-objective"></p>
         </div>
 
+        <!-- Contrarreloj del último autobús -->
+        <div id="amalfi-return-hud" class="hud-panel hidden">
+            <div class="amalfi-return-header">
+                <span>Último autobús</span>
+                <strong id="amalfi-return-time">
+                    00:30
+                </strong>
+            </div>
+
+            <div id="amalfi-return-track">
+                <div id="amalfi-return-fill"></div>
+            </div>
+
+            <p id="amalfi-return-friends">
+                Amigos avisados: 0/4
+            </p>
+
+        </div>
+
     </div>
 
     <!-- Controles táctiles -->
@@ -833,9 +852,11 @@
     <script src="js/chapters/chapter3/data/amalfiBudget.js"></script>
     <script src="js/chapters/chapter3/data/amalfiMiguelDialogue.js"></script>
     <script src="js/chapters/chapter3/data/amalfiPatrols.js"></script>
+    <script src="js/chapters/chapter3/data/amalfiReturn.js"></script>
 
     <!-- Minijuegos del capítulo 3 -->
     <script src="js/chapters/chapter3/minigames/AmalfiBudgetManager.js"></script>
+    <script src="js/chapters/chapter3/minigames/AmalfiReturnManager.js"></script>
 
     <!-- Controladores del capítulo 3 -->
     <script src="js/chapters/chapter3/controllers/Chapter3StreetController.js"></script>

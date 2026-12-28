@@ -174,6 +174,26 @@ class ObjectiveManager {
             case "return":
                 return "Comprueba la hora del último autobús";
 
+            case "returnChallenge": {
+
+                const progress =
+                    decisions.chapter3_amalfi_return_progress;
+
+                const notified =
+                    progress?.notified?.length ?? 0;
+
+                const total = amalfiReturn.friends.length;
+
+                if (notified === total) {
+                    return "Regresa a la parada antes de que salga el autobús";
+                }
+
+                return `Avisa a tus amigos (${notified}/${total})`;
+            }
+
+            case "returnResolved":
+                return "Regresa a Salerno";
+
             default:
                 return null;
         }

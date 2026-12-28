@@ -5,7 +5,6 @@ class NPCMovementManager {
 
         this.patrols = [];
 
-        // Distancia a la que un NPC deja de caminar.
         this.interactionDistance = 115;
     }
 
@@ -33,8 +32,60 @@ class NPCMovementManager {
 
             remainingWait: options.initialWait ?? 1000,
 
-            moving: false
+            moving: false,
+
+            oneWay: false,
+
+            arrived: false
         });
+    }
+
+    // =====================================
+    // ENVIAR UN NPC A UN DESTINO
+    // =====================================
+
+    sendTo(id, points, speed = 150) {
+
+        const patrol = this.patrols.find(
+            item => item.id === id
+        );
+
+        if (!patrol || points.length === 0) {
+            return false;
+        }
+
+        this.stopPatrol(patrol);
+
+        // Sustituir su recorrido habitual.
+        patrol.points = points.map(
+            point => ({ ...point })
+        );
+
+        patrol.currentPoint = 0;
+
+        patrol.speed = speed;
+
+        // No esperar entre los puntos de la ruta.
+        patrol.remainingWait = 0;
+
+        patrol.oneWay = true;
+
+        patrol.arrived = false;
+
+        return true;
+    }
+
+    // =====================================
+    // CONSULTAR SI UN NPC HA LLEGADO
+    // =====================================
+
+    hasArrived(id) {
+
+        const patrol = this.patrols.find(
+            item => item.id === id
+        );
+
+        return patrol?.arrived === true;
     }
 
     // =====================================
@@ -43,7 +94,8 @@ class NPCMovementManager {
 
     update(delta) {
 
-        const blocked = SceneUtils.isGameplayBlocked(this.scene);
+        const blocked =
+            SceneUtils.isGameplayBlocked(this.scene);
 
         this.patrols.forEach(patrol => {
 
@@ -56,8 +108,25 @@ class NPCMovementManager {
                 npc.sprite.y
             );
 
-            // No caminar durante diálogos o minijuegos.
-            if (blocked || this.isPlayerNearby(npc)) {
+            // Detenerse durante diálogos y minijuegos.
+            if (blocked) {
+                this.stopPatrol(patrol);
+                return;
+            }
+
+            // No volver a caminar al llegar al destino.
+            if (patrol.arrived) {
+                return;
+            }
+
+            // Los recorridos normales se interrumpen
+            // cuando Amanda se acerca.
+            //
+            // Los desplazamientos urgentes continúan.
+            if (
+                !patrol.oneWay &&
+                this.isPlayerNearby(npc)
+            ) {
                 this.stopPatrol(patrol);
                 return;
             }
@@ -70,7 +139,6 @@ class NPCMovementManager {
                 return;
             }
 
-            // Desplazarse hacia el siguiente punto.
             this.moveToPoint(patrol, delta);
         });
     }
@@ -80,6 +148,7 @@ class NPCMovementManager {
     // =====================================
 
     isPlayerNearby(npc) {
+
         const player = this.scene.player;
 
         if (!player?.sprite?.body || !npc.sprite.body) {
@@ -103,6 +172,7 @@ class NPCMovementManager {
     // =====================================
 
     moveToPoint(patrol, delta) {
+
         const npc = patrol.npc;
 
         const target = patrol.points[patrol.currentPoint];
@@ -117,7 +187,28 @@ class NPCMovementManager {
 
             this.stopPatrol(patrol);
 
-            // Continuar cíclicamente por la ruta.
+            // Desplazamiento hacia un destino final.
+            if (patrol.oneWay) {
+
+                const lastPoint =
+                    patrol.currentPoint ===
+                    patrol.points.length - 1;
+
+                if (lastPoint) {
+                    patrol.arrived = true;
+
+                    npc.setFacing("down");
+
+                    return;
+                }
+
+                // Continuar sin esperar.
+                patrol.currentPoint++;
+
+                return;
+            }
+
+            // Recorrido cíclico habitual.
             patrol.currentPoint =
                 (patrol.currentPoint + 1) %
                 patrol.points.length;
@@ -127,8 +218,7 @@ class NPCMovementManager {
             return;
         }
 
-        // Reducir la velocidad al acercarse al destino
-        // para evitar sobrepasarlo.
+        // Evitar sobrepasar el punto de destino.
         const speed = Math.min(
             patrol.speed,
             distance / Math.max(delta / 1000, 0.001)
@@ -144,6 +234,7 @@ class NPCMovementManager {
     // =====================================
 
     stopPatrol(patrol) {
+
         if (!patrol.moving) {
             return;
         }
@@ -158,6 +249,7 @@ class NPCMovementManager {
     // =====================================
 
     stopAll() {
+
         this.patrols.forEach(patrol => {
             this.stopPatrol(patrol);
         });

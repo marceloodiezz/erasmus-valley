@@ -6,6 +6,8 @@ class AmalfiController {
         this.budget = new AmalfiBudgetManager(
             result => this.completeBudget(result)
         );
+
+        this.returnManager = new AmalfiReturnManager(this.scene);
     }
 
     // =====================================
@@ -118,6 +120,21 @@ class AmalfiController {
                 this.scene.dialog.open({
                     speaker: interaction.name,
                     text: "¿Ya tenemos que volver?"
+                });
+
+                return;
+
+            case "returnChallenge":
+
+                this.returnManager.notifyFriend(interaction);
+
+                return;
+
+            case "returnResolved":
+
+                this.scene.dialog.open({
+                    speaker: interaction.name,
+                    text: "¡Venga, que nos volvemos a Salerno!"
                 });
 
                 return;
@@ -444,9 +461,13 @@ class AmalfiController {
 
     interactWithBus() {
 
-        if (this.getStage() === "return") {
-            this.scene.dialog.open({
-                lines: [
+        switch (this.getStage()) {
+
+            case "return": {
+
+                const decisions = this.getDecisions();
+
+                const lines = [
                     {
                         speaker: "Amanda",
                         text: "A ver cuándo sale el último autobús..."
@@ -454,17 +475,65 @@ class AmalfiController {
                     {
                         speaker: "Amanda",
                         text: "¡Mierda! ¡No queda casi nada de tiempo!"
+                    },
+                    {
+                        speaker: "Marcelo",
+                        text: "Amanda tendrá que avisar a todos sus amigos y regresar a la parada antes de que salga el autobús."
                     }
-                ]
-            });
+                ];
 
-            return;
+                // Ventaja por el Learning Agreement.
+                if (decisions.erasmus_awakening === "accepted") {
+                    lines.push(
+                        {
+                            speaker: "Amanda",
+                            text: "Para algo tenía que servir la asignatura de Mecánica de llegar a clase después de salir."
+                        },
+                        {
+                            speaker: "Marcelo",
+                            text: "Amanda organiza rápidamente su recorrido. Dispondrá de cinco segundos adicionales."
+                        }
+                    );
+                }
+
+                lines.push({
+                    speaker: "Marcelo",
+                    text: "¡Corre, Amanda!"
+                });
+
+                this.scene.dialog.open({
+                    lines
+                }, () => {
+                    if (!this.returnManager.start()) {
+                        alert("No se pudo iniciar la contrarreloj.");
+                    }
+                });
+
+                return;
+            }
+
+            case "returnChallenge":
+
+                this.returnManager.board();
+
+                return;
+
+            case "returnResolved":
+
+                this.scene.dialog.open({
+                    speaker: "Amanda",
+                    text: "Ya tenemos cómo volver. Vámonos a Salerno."
+                });
+
+                return;
+
+            default:
+
+                this.scene.dialog.open({
+                    speaker: "Amanda",
+                    text: "Todavía no toca volver a Salerno."
+                });
         }
-
-        this.scene.dialog.open({
-            speaker: "Amanda",
-            text: "Todavía no toca volver a Salerno."
-        });
     }
 
     // =====================================
@@ -505,5 +574,6 @@ class AmalfiController {
 
     destroy() {
         this.budget.destroy();
+        this.returnManager.destroy();
     }
 }

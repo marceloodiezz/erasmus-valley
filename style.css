@@ -3243,3 +3243,50 @@ body {
         font-size: 12px;
     }
 }
+
+/* =====================================
+   CONTRARRELOJ: ÚLTIMO AUTOBÚS
+   ===================================== */
+
+.amalfi-return-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+#amalfi-return-time {
+    font-size: 20px;
+    color: #e6c27a;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#amalfi-return-time.urgent {
+    color: #e57465;
+}
+
+#amalfi-return-track {
+    height: 7px;
+    margin-top: 8px;
+
+    background: rgba(0, 0, 0, 0.3);
+
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#amalfi-return-fill {
+    height: 100%;
+    width: 100%;
+
+    background: #d8a44d;
+
+    transition: width 0.2s linear;
+}
+
+#amalfi-return-friends {
+    font-size: 12px;
+    margin: 8px 0 0;
+}

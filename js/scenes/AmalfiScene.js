@@ -157,6 +157,8 @@ class AmalfiScene extends Phaser.Scene {
                 this.scene.isActive() &&
                 menu?.classList.contains("hidden")
             ) {
+                this.amalfiController.returnManager.persist();
+
                 this.saveProgress();
             }
         };
@@ -199,6 +201,7 @@ class AmalfiScene extends Phaser.Scene {
         // =====================================
 
         this.amalfiController.showIntroduction();
+        this.amalfiController.returnManager.restore();
     }
 
     // =====================================
@@ -399,6 +402,8 @@ class AmalfiScene extends Phaser.Scene {
 
         this.amalfiController.budget.close();
 
+        this.amalfiController.returnManager.persist();
+
         this.interactionManager.reset(false);
     }
 
@@ -420,8 +425,11 @@ class AmalfiScene extends Phaser.Scene {
 
     update(time, delta) {
 
-        // Actualizar los recorridos de los personajes.
+        // Movimiento de los personajes.
         this.npcMovement.update(delta);
+
+        // Temporizador del último autobús.
+        this.amalfiController.returnManager.update(delta);
 
         if (SceneUtils.isGameplayBlocked(this)) {
             this.player.resetMovement();
