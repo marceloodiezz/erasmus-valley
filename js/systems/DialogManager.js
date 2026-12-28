@@ -13,6 +13,7 @@ class DialogManager {
         this.lines = [];
         this.currentLine = 0;
         this.opened = false;
+        this.suspended = false;
 
         this.handleClick = () => this.next();
 
@@ -40,6 +41,7 @@ class DialogManager {
 
         this.currentLine = 0;
         this.opened = true;
+        this.suspended = false;
 
         this.overlay.classList.remove("hidden");
         this.showLine();
@@ -94,7 +96,7 @@ class DialogManager {
 
     // Seleccionar una respuesta.
     choose(index) {
-        if (!this.opened) return;
+        if (!this.opened || this.suspended) return;
 
         const line = this.lines[this.currentLine];
 
@@ -129,7 +131,7 @@ class DialogManager {
 
     // Avanzar a la siguiente frase.
     next() {
-        if (!this.opened) return;
+        if (!this.opened || this.suspended) return;
 
         const line = this.lines[this.currentLine];
 
@@ -154,9 +156,26 @@ class DialogManager {
         }
     }
 
+    // Ocultar temporalmente la conversación sin perder su estado.
+    suspend() {
+        if (!this.opened) return;
+
+        this.suspended = true;
+        this.overlay.classList.add("hidden");
+    }
+
+    // Recuperar la conversación al reanudar la escena.
+    resume() {
+        if (!this.opened || !this.suspended) return;
+
+        this.suspended = false;
+        this.overlay.classList.remove("hidden");
+    }
+
     // Cerrar la conversación.
     close() {
         this.opened = false;
+        this.suspended = false;
         this.lines = [];
         this.currentLine = 0;
         this.onFinished = null;

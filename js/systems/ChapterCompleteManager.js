@@ -1,8 +1,9 @@
 class ChapterCompleteManager {
 
-    constructor({ onMenu } = {}) {
+    constructor({ onMenu, onStartNext } = {}) {
 
         this.onMenu = onMenu;
+        this.onStartNext = onStartNext;
 
         // =====================================
         // PANTALLA DE CAPÍTULO COMPLETADO
@@ -68,6 +69,14 @@ class ChapterCompleteManager {
             "chapter-next-back"
         );
 
+        this.nextStartButton = document.getElementById(
+            "chapter-next-start"
+        );
+
+        this.nextComingElement = document.getElementById(
+            "chapter-next-coming"
+        );
+
         // =====================================
         // ESTADO
         // =====================================
@@ -106,6 +115,15 @@ class ChapterCompleteManager {
         this.nextBackButton.addEventListener(
             "click",
             this.handleNextBackClick
+        );
+
+        this.handleNextStartClick = () => {
+            this.startNextChapter();
+        };
+
+        this.nextStartButton.addEventListener(
+            "click",
+            this.handleNextStartClick
         );
     }
 
@@ -189,6 +207,20 @@ class ChapterCompleteManager {
         this.nextDescriptionElement.textContent =
             data.message;
 
+        const available =
+            data.available === true &&
+            typeof this.onStartNext === "function";
+
+        this.nextStartButton.classList.toggle(
+            "hidden",
+            !available
+        );
+
+        this.nextComingElement.classList.toggle(
+            "hidden",
+            available
+        );
+
         // Ocultar resultados.
         this.element.classList.add("hidden");
 
@@ -231,6 +263,23 @@ class ChapterCompleteManager {
     }
 
     // =====================================
+    // COMENZAR SIGUIENTE CAPÍTULO
+    // =====================================
+
+    startNextChapter() {
+        if (
+            !this.previewOpened ||
+            this.nextChapterData?.available !== true
+        ) {
+            return;
+        }
+
+        if (this.onStartNext?.(this.nextChapterData) === true) {
+            this.close();
+        }
+    }
+
+    // =====================================
     // CERRAR PANTALLAS
     // =====================================
 
@@ -270,6 +319,11 @@ class ChapterCompleteManager {
         this.nextBackButton.removeEventListener(
             "click",
             this.handleNextBackClick
+        );
+
+        this.nextStartButton.removeEventListener(
+            "click",
+            this.handleNextStartClick
         );
 
         this.close();

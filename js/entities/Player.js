@@ -1,5 +1,34 @@
 class Player {
 
+    static preload(scene) {
+        const path = "assets/sprites/";
+
+        const sprites = {
+            down: "Amanda_walk_Forward_64x64.png",
+            up: "Amanda_walk_Up_64x64.png",
+            left: "Amanda_walk_Left_64x64.png",
+            right: "Amanda_walk_Right_64x64.png"
+        };
+
+        for (const [direction, filename] of Object.entries(sprites)) {
+            const key = `amy-${direction}`;
+
+            // Evitar cargar una textura que ya existe.
+            if (scene.textures.exists(key)) {
+                continue;
+            }
+
+            scene.load.spritesheet(
+                key,
+                path + filename,
+                {
+                    frameWidth: 64,
+                    frameHeight: 64
+                }
+            );
+        }
+    }
+
     constructor(scene, x, y) {
         this.scene = scene;
         this.speed = 175;
