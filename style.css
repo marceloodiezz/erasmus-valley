@@ -3077,3 +3077,216 @@ body {
     min-width: 230px;
     margin-top: 28px;
 }
+
+/* =====================================
+   MINIJUEGO: PRESUPUESTO ERASMUS
+   ===================================== */
+
+#amalfi-budget {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 16px;
+
+    background: rgba(10, 22, 25, 0.85);
+}
+
+#amalfi-budget.hidden {
+    display: none;
+}
+
+#amalfi-budget-close {
+    width: 32px;
+    height: 32px;
+
+    border: 2px solid #745635;
+    border-radius: 4px;
+
+    background: #ead7b1;
+    color: #493b2b;
+
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Resumen económico. */
+
+.amalfi-budget-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+    padding: 16px 22px;
+
+    background: #dce5ce;
+    border-bottom: 2px solid #cbb895;
+
+    font-size: 13px;
+}
+
+.amalfi-budget-summary strong {
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 24px;
+    color: #385e40;
+}
+
+#amalfi-budget-remaining.over-budget {
+    color: #a63d36;
+}
+
+#amalfi-budget-reserve {
+    margin: 12px 22px 0;
+    font-size: 12px;
+    color: #755b3e;
+}
+
+/* Opciones disponibles. */
+
+#amalfi-budget-form {
+    padding: 16px 22px;
+}
+
+#amalfi-budget-options fieldset {
+    margin: 0 0 12px;
+    padding: 10px;
+
+    border: 2px solid #cbb895;
+    border-radius: 4px;
+}
+
+#amalfi-budget-options legend {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.amalfi-budget-option {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    padding: 9px;
+    margin-bottom: 5px;
+
+    background: #eadcc0;
+
+    border-radius: 4px;
+    cursor: pointer;
+
+    font-size: 13px;
+}
+
+.amalfi-budget-option:last-child {
+    margin-bottom: 0;
+}
+
+.amalfi-budget-option:has(input:checked) {
+    background: #cbd9b9;
+}
+
+.amalfi-budget-option input {
+    accent-color: #527345;
+}
+
+.amalfi-budget-option strong {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* Resultado y confirmación. */
+
+#amalfi-budget-feedback {
+    min-height: 20px;
+    font-size: 13px;
+}
+
+#amalfi-budget-confirm {
+    width: 100%;
+    padding: 12px;
+
+    background: #527345;
+    color: white;
+
+    border: 2px solid #375331;
+    border-radius: 4px;
+
+    font: inherit;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#amalfi-budget-confirm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    #amalfi-budget {
+        padding: 8px;
+    }
+
+    #amalfi-budget-form {
+        padding: 12px;
+    }
+
+    .amalfi-budget-option {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+
+/* =====================================
+   CONTRARRELOJ: ÚLTIMO AUTOBÚS
+   ===================================== */
+
+.amalfi-return-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+#amalfi-return-time {
+    font-size: 20px;
+    color: #e6c27a;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#amalfi-return-time.urgent {
+    color: #e57465;
+}
+
+#amalfi-return-track {
+    height: 7px;
+    margin-top: 8px;
+
+    background: rgba(0, 0, 0, 0.3);
+
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#amalfi-return-fill {
+    height: 100%;
+    width: 100%;
+
+    background: #d8a44d;
+
+    transition: width 0.2s linear;
+}
+
+#amalfi-return-friends {
+    font-size: 12px;
+    margin: 8px 0 0;
+}

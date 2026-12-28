@@ -65,6 +65,33 @@ class ObjectiveManager {
                 id: "chapter2Completed",
                 text: "Disfruta de tu Erasmus"
             }
+        ],
+
+        3: [
+            {
+                id: "meetMiguel",
+                text: "Reúnete con tus amigos en Salerno"
+            },
+            {
+                id: "chooseTrip",
+                text: "Elige tu próximo destino"
+            },
+            {
+                id: "completeTrip",
+                text: "Disfruta de tu viaje"
+            },
+            {
+                id: "decideNextPlan",
+                text: "Decide qué hacer a continuación"
+            },
+            {
+                id: "spendTimeWithMiguel",
+                text: "Reúnete con Miguel"
+            },
+            {
+                id: "chapter3Completed",
+                text: "Sigue disfrutando de tu Erasmus"
+            }
         ]
     };
 
@@ -97,6 +124,20 @@ class ObjectiveManager {
             return "";
         }
 
+        // Objetivos específicos de la Costa Amalfitana.
+        if (
+            saveData.chapter === 3 &&
+            saveData.objective === "completeTrip" &&
+            saveData.scene === "AmalfiScene"
+        ) {
+            const tripObjective = this.getAmalfiObjective(saveData);
+
+            if (tripObjective) {
+                return tripObjective;
+            }
+        }
+
+        // Objetivos generales del capítulo.
         const objectives = this.getObjectives(saveData.chapter);
 
         const objective = objectives.find(
@@ -111,10 +152,58 @@ class ObjectiveManager {
     }
 
     // =====================================
+    // OBJETIVOS DE LA COSTA AMALFITANA
+    // =====================================
+
+    static getAmalfiObjective(saveData) {
+        const decisions = saveData.decisions ?? {};
+
+        const stage = decisions.chapter3_amalfi_stage;
+
+        switch (stage) {
+
+            case "plan":
+                return "Organiza el día con tus amigos";
+
+            case "budget":
+                return "Planifica el día con tus amigos";
+
+            case "miguel":
+                return "Reúnete con Miguel en el mirador";
+
+            case "return":
+                return "Comprueba la hora del último autobús";
+
+            case "returnChallenge": {
+
+                const progress =
+                    decisions.chapter3_amalfi_return_progress;
+
+                const notified =
+                    progress?.notified?.length ?? 0;
+
+                const total = amalfiReturn.friends.length;
+
+                if (notified === total) {
+                    return "Reúnete con tus amigos en la parada";
+                }
+
+                return `Avisa a tus amigos (${notified}/${total})`;
+            }
+
+            case "returnResolved":
+                return "Regresa a Salerno";
+
+            default:
+                return null;
+        }
+    }
+
+    // =====================================
     // COMPLETAR UNA MISIÓN
     // =====================================
 
-    static complete(id) {
+    static complete(id, data = {}) {
         const saveData = SaveManager.load();
 
         if (!saveData) {
@@ -144,6 +233,7 @@ class ObjectiveManager {
         const nextObjective = objectives[index + 1];
 
         return SaveManager.save({
+            ...data,
             objective: nextObjective.id
         });
     }

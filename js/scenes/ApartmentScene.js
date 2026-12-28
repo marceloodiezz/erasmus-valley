@@ -27,10 +27,12 @@ class ApartmentScene extends Phaser.Scene {
     // =====================================
 
     create() {
-        const friendsAtStreet = [
-            "firstPlan",
-            "chapter2Completed"
-        ].includes(ObjectiveManager.getCurrent());
+        const friendsAtStreet =
+            SaveManager.load()?.chapter === 3 ||
+            [
+                "firstPlan",
+                "chapter2Completed"
+            ].includes(ObjectiveManager.getCurrent());
 
         this.roomWidth = SceneUtils.MAP_WIDTH;
         this.roomHeight = SceneUtils.MAP_HEIGHT;
@@ -67,11 +69,11 @@ class ApartmentScene extends Phaser.Scene {
             this.obstacles
         );
 
-        if (!friendsAtStreet) {
-            // =====================================
-            // COMPAÑERA DE PISO
-            // =====================================
+        // =====================================
+        // COMPAÑERA DE PISO
+        // =====================================
 
+        if (!friendsAtStreet) {
             this.lara = new NPC(
                 this,
                 "Lara",
@@ -188,16 +190,29 @@ class ApartmentScene extends Phaser.Scene {
             this.dialog.destroy();
         });
 
-        // Mostrar la introducción si todavía no se ha visto.
+        // =====================================
+        // INTRODUCCIÓN DEL CAPÍTULO
+        // =====================================
+
         const saveData = SaveManager.load();
 
-        if (!saveData?.decisions.chapter2_intro_seen) {
+        if (
+            saveData?.chapter === 2 &&
+            !saveData.decisions.chapter2_intro_seen
+        ) {
             this.showIntroduction();
+        }
+
+        if (
+            saveData?.chapter === 3 &&
+            !saveData.decisions.chapter3_intro_seen
+        ) {
+            this.showChapter3Introduction();
         }
     }
 
     // =====================================
-    // INTRODUCCIÓN
+    // INTRODUCCIÓN DEL CAPÍTULO 2
     // =====================================
 
     showIntroduction() {
@@ -208,6 +223,22 @@ class ApartmentScene extends Phaser.Scene {
         }, () => {
             this.saveProgress({
                 chapter2_intro_seen: true
+            });
+        });
+    }
+
+    // =====================================
+    // INTRODUCCIÓN DEL CAPÍTULO 3
+    // =====================================
+
+    showChapter3Introduction() {
+        this.player.resetMovement();
+
+        this.dialog.open({
+            lines: chapter3Intro.lines
+        }, () => {
+            this.saveProgress({
+                chapter3_intro_seen: true
             });
         });
     }
@@ -249,6 +280,10 @@ class ApartmentScene extends Phaser.Scene {
         this.addObstacle(631, 420, 114, 52);
         this.addObstacle(855, 340, 45, 135);
     }
+
+    // =====================================
+    // CREACIÓN DE OBSTÁCULOS
+    // =====================================
 
     addObstacle(x, y, width, height) {
         return SceneUtils.addObstacleFromTopLeft(

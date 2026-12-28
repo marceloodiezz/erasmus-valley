@@ -634,6 +634,71 @@
         </div>
     </section>
 
+    <!-- =====================================
+        MINIJUEGO: PRESUPUESTO ERASMUS
+        ===================================== -->
+
+    <section id="amalfi-budget" class="hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="amalfi-budget-title">
+
+        <div class="suitcase-window">
+
+            <header class="suitcase-header">
+
+                <div>
+                    <span class="suitcase-destination">
+                        COSTA AMALFITANA
+                    </span>
+
+                    <h2 id="amalfi-budget-title">
+                        Presupuesto Erasmus
+                    </h2>
+                </div>
+
+                <button id="amalfi-budget-close"
+                        type="button"
+                        aria-label="Cerrar">
+                    ×
+                </button>
+
+            </header>
+
+            <div class="amalfi-budget-summary">
+
+                <div>
+                    Presupuesto inicial
+                    <strong id="amalfi-budget-initial">30 €</strong>
+                </div>
+
+                <div>
+                    Dinero restante
+                    <strong id="amalfi-budget-remaining">22 €</strong>
+                </div>
+
+            </div>
+
+            <p id="amalfi-budget-reserve"></p>
+
+            <form id="amalfi-budget-form">
+
+                <div id="amalfi-budget-options"></div>
+
+                <p id="amalfi-budget-feedback"
+                aria-live="polite"></p>
+
+                <button id="amalfi-budget-confirm"
+                        type="submit">
+                    Confirmar plan
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
     <!-- Botón temporal para volver al menú -->
     <button id="back-menu" class="game-button hidden">
         Volver al menú
@@ -658,6 +723,25 @@
         <div class="hud-panel">
             <span class="hud-title">OBJETIVO ACTUAL</span>
             <p id="hud-objective"></p>
+        </div>
+
+        <!-- Contrarreloj del último autobús -->
+        <div id="amalfi-return-hud" class="hud-panel hidden">
+            <div class="amalfi-return-header">
+                <span>Último autobús</span>
+                <strong id="amalfi-return-time">
+                    00:30
+                </strong>
+            </div>
+
+            <div id="amalfi-return-track">
+                <div id="amalfi-return-fill"></div>
+            </div>
+
+            <p id="amalfi-return-friends">
+                Amigos avisados: 0/4
+            </p>
+
         </div>
 
     </div>
@@ -715,6 +799,7 @@
     <script src="js/systems/ChapterJourneyManager.js"></script>
     <script src="js/systems/ChapterCompleteManager.js"></script>
     <script src="js/systems/TouchControls.js"></script>
+    <script src="js/systems/NPCMovementManager.js"></script>
 
     <!-- Datos del capítulo 1 -->
     <script src="js/chapters/chapter1/data/roomInteractions.js"></script>
@@ -759,12 +844,36 @@
     <script src="js/chapters/chapter2/controllers/UniversityController.js"></script>
     <script src="js/chapters/chapter2/controllers/Chapter2EndingController.js"></script>
 
+    <!-- Datos del capítulo 3 -->
+    <script src="js/chapters/chapter3/data/chapter3Intro.js"></script>
+    <script src="js/chapters/chapter3/data/chapter3StreetInteractions.js"></script>
+    <script src="js/chapters/chapter3/data/tripDestinations.js"></script>
+    <script src="js/chapters/chapter3/data/amalfiInteractions.js"></script>
+    <script src="js/chapters/chapter3/data/amalfiBudget.js"></script>
+    <script src="js/chapters/chapter3/data/amalfiMiguelDialogue.js"></script>
+    <script src="js/chapters/chapter3/data/amalfiPatrols.js"></script>
+    <script src="js/chapters/chapter3/data/amalfiReturn.js"></script>
+    <script src="js/chapters/chapter3/data/chapter3Ending.js"></script>
+
+    <!-- Minijuegos del capítulo 3 -->
+    <script src="js/chapters/chapter3/minigames/AmalfiBudgetManager.js"></script>
+    <script src="js/chapters/chapter3/minigames/AmalfiReturnManager.js"></script>
+
+    <!-- Controladores del capítulo 3 -->
+    <script src="js/chapters/chapter3/controllers/Chapter3StreetController.js"></script>
+    <script src="js/chapters/chapter3/controllers/AmalfiController.js"></script>
+    <script src="js/chapters/chapter3/controllers/Chapter3EndingController.js"></script>
+
+    <!-- Manejadores del capítulo 3 -->
+    <script src="js/chapters/chapter3/managers/TripManager.js"></script>
+
     <!-- Escenarios -->
     <script src="js/scenes/RoomScene.js"></script>
     <script src="js/scenes/AirportScene.js"></script>
     <script src="js/scenes/ApartmentScene.js"></script>
     <script src="js/scenes/StreetScene.js"></script>
     <script src="js/scenes/UniversityScene.js"></script>
+    <script src="js/scenes/AmalfiScene.js"></script>
 
     <!-- Navegación y gestores globales -->
     <script src="js/systems/SceneRegistry.js"></script>
