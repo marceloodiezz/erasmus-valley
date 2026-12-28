@@ -20,6 +20,10 @@ class SceneRegistry {
         {
             key: "UniversityScene",
             sceneClass: UniversityScene
+        },
+        {
+            key: "AmalfiScene",
+            sceneClass: AmalfiScene
         }
     ];
 

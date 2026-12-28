@@ -9,7 +9,19 @@ class ApartmentController {
     // =====================================
 
     interactWithDesk(interaction) {
-        const decisions = SaveManager.load()?.decisions ?? {};
+        const saveData = SaveManager.load();
+
+        // Diálogo correspondiente al capítulo 3.
+        if (saveData?.chapter === 3) {
+            this.scene.dialog.open({
+                speaker: "Amanda",
+                text: "Hoy no toca estudiar Física. Tenemos otros planes."
+            });
+
+            return;
+        }
+
+        const decisions = saveData?.decisions ?? {};
 
         if (decisions.chapter2_schedule_checked) {
             this.scene.dialog.open({
@@ -96,8 +108,18 @@ class ApartmentController {
     // =====================================
 
     interactWithExit() {
-        const decisions = SaveManager.load()?.decisions ?? {};
+        const saveData = SaveManager.load();
 
+        // Permitir salir libremente durante
+        // el capítulo 3.
+        if (saveData?.chapter === 3) {
+            this.leaveApartment();
+            return;
+        }
+
+        const decisions = saveData?.decisions ?? {};
+
+        // Comprobar la preparación del capítulo 2.
         if (!decisions.chapter2_schedule_checked) {
             this.scene.dialog.open({
                 speaker: "Amanda",
@@ -120,7 +142,7 @@ class ApartmentController {
     }
 
     // =====================================
-    // SALIR DEL PISO
+    // TRANSICIÓN A LA CALLE
     // =====================================
 
     leaveApartment() {

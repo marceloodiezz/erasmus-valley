@@ -30,10 +30,12 @@ class UniversityScene extends Phaser.Scene {
     // =====================================
 
     create() {
-        const friendsAtStreet = [
-            "firstPlan",
-            "chapter2Completed"
-        ].includes(ObjectiveManager.getCurrent());
+        const friendsAtStreet =
+            SaveManager.load()?.chapter === 3 ||
+            [
+                "firstPlan",
+                "chapter2Completed"
+            ].includes(ObjectiveManager.getCurrent());
 
         this.roomWidth = SceneUtils.MAP_WIDTH;
         this.roomHeight = SceneUtils.MAP_HEIGHT;

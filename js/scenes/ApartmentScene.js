@@ -27,10 +27,12 @@ class ApartmentScene extends Phaser.Scene {
     // =====================================
 
     create() {
-        const friendsAtStreet = [
-            "firstPlan",
-            "chapter2Completed"
-        ].includes(ObjectiveManager.getCurrent());
+        const friendsAtStreet =
+            SaveManager.load()?.chapter === 3 ||
+            [
+                "firstPlan",
+                "chapter2Completed"
+            ].includes(ObjectiveManager.getCurrent());
 
         this.roomWidth = SceneUtils.MAP_WIDTH;
         this.roomHeight = SceneUtils.MAP_HEIGHT;
@@ -67,11 +69,11 @@ class ApartmentScene extends Phaser.Scene {
             this.obstacles
         );
 
-        if (!friendsAtStreet) {
-            // =====================================
-            // COMPAÑERA DE PISO
-            // =====================================
+        // =====================================
+        // COMPAÑERA DE PISO
+        // =====================================
 
+        if (!friendsAtStreet) {
             this.lara = new NPC(
                 this,
                 "Lara",
@@ -210,7 +212,7 @@ class ApartmentScene extends Phaser.Scene {
     }
 
     // =====================================
-    // INTRODUCCIÓN
+    // INTRODUCCIÓN DEL CAPÍTULO 2
     // =====================================
 
     showIntroduction() {
@@ -278,6 +280,10 @@ class ApartmentScene extends Phaser.Scene {
         this.addObstacle(631, 420, 114, 52);
         this.addObstacle(855, 340, 45, 135);
     }
+
+    // =====================================
+    // CREACIÓN DE OBSTÁCULOS
+    // =====================================
 
     addObstacle(x, y, width, height) {
         return SceneUtils.addObstacleFromTopLeft(

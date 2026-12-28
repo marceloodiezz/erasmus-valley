@@ -21,10 +21,10 @@ class StreetScene extends Phaser.Scene {
         );
 
         NPC.preload(this, "Vecino");
-
         NPC.preload(this, "Lara");
         NPC.preload(this, "Deva");
         NPC.preload(this, "Pablo");
+        NPC.preload(this, "Miguel");
     }
 
     // =====================================
@@ -32,6 +32,8 @@ class StreetScene extends Phaser.Scene {
     // =====================================
 
     create() {
+        this.chapter = SaveManager.load()?.chapter ?? 2;
+
         this.roomWidth = SceneUtils.MAP_WIDTH;
         this.roomHeight = SceneUtils.MAP_HEIGHT;
 
@@ -74,13 +76,19 @@ class StreetScene extends Phaser.Scene {
         // PERSONAJES NO JUGABLES
         // =====================================
 
-        this.friendsPresent = [
-            "firstPlan",
-            "chapter2Completed"
-        ].includes(ObjectiveManager.getCurrent());
+        this.friendsPresent =
+            this.chapter === 3 ||
+            [
+                "firstPlan",
+                "chapter2Completed"
+            ].includes(ObjectiveManager.getCurrent());
 
         if (this.friendsPresent) {
             this.createFriends();
+
+            if (this.chapter === 3) {
+                this.createMiguel();
+            }
         } else {
             this.createNeighbor();
         }
@@ -104,42 +112,59 @@ class StreetScene extends Phaser.Scene {
         });
 
         // =====================================
-        // FINAL DEL CAPÍTULO 2
+        // CONTROLADORES DE FINAL DE CAPÍTULO
         // =====================================
 
         this.endingActive = false;
 
-        this.endingController = new Chapter2EndingController(this);
+        this.endingController = this.chapter === 2
+            ? new Chapter2EndingController(this)
+            : null;
 
-        this.chapterComplete = this.endingController.completion;
+        this.chapterComplete =
+            this.endingController?.completion ?? null;
 
-        this.modalManagers = [
-            this.chapterComplete
-        ];
+        this.modalManagers = this.chapterComplete
+            ? [this.chapterComplete]
+            : [];
 
         // =====================================
         // CONTROLADORES DE MISIONES
         // =====================================
 
-        this.streetController = new StreetController(this);
+        if (this.chapter === 3) {
+            this.streetController =
+                new Chapter3StreetController(this);
 
-        // Recuperar el progreso de las misiones.
-        this.streetController.checkDirections();
-        this.streetController.checkFirstPlan();
+            this.streetController.checkMeeting();
+        } else {
+            this.streetController =
+                new StreetController(this);
+
+            this.streetController.checkDirections();
+            this.streetController.checkFirstPlan();
+        }
 
         // =====================================
         // INTERACCIONES
         // =====================================
 
-        // Seleccionar las interacciones según el progreso.
-        const interactions = this.friendsPresent
-            ? [
+        // Seleccionar las interacciones según
+        // el capítulo y el progreso de la partida.
+        let interactions;
+
+        if (this.chapter === 3) {
+            interactions = chapter3StreetInteractions;
+        } else if (this.friendsPresent) {
+            interactions = [
                 ...streetInteractions.filter(
                     interaction => interaction.id !== "neighbor"
                 ),
                 ...streetFriendsInteractions
-            ]
-            : streetInteractions;
+            ];
+        } else {
+            interactions = streetInteractions;
+        }
 
         this.interactionManager = new InteractionManager(
             this,
@@ -197,7 +222,7 @@ class StreetScene extends Phaser.Scene {
                 this.handlePageHide
             );
 
-            this.endingController.destroy();
+            this.endingController?.destroy();
             this.interactionManager.destroy();
             this.dialog.destroy();
         });
@@ -273,6 +298,25 @@ class StreetScene extends Phaser.Scene {
                 friend.sprite
             );
         });
+    }
+
+    // =====================================
+    // CREACIÓN DE MIGUEL
+    // =====================================
+
+    createMiguel() {
+        this.miguel = new NPC(
+            this,
+            "Miguel",
+            590,
+            220,
+            "left"
+        );
+
+        this.physics.add.collider(
+            this.player.sprite,
+            this.miguel.sprite
+        );
     }
 
     // =====================================
@@ -356,7 +400,7 @@ class StreetScene extends Phaser.Scene {
     // =====================================
 
     resumeChapter2Ending() {
-        return this.endingController.resume();
+        return this.endingController?.resume() ?? false;
     }
 
     // =====================================

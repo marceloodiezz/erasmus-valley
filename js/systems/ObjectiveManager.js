@@ -141,7 +141,7 @@ class ObjectiveManager {
     // COMPLETAR UNA MISIÓN
     // =====================================
 
-    static complete(id) {
+    static complete(id, data = {}) {
         const saveData = SaveManager.load();
 
         if (!saveData) {
@@ -171,6 +171,7 @@ class ObjectiveManager {
         const nextObjective = objectives[index + 1];
 
         return SaveManager.save({
+            ...data,
             objective: nextObjective.id
         });
     }
