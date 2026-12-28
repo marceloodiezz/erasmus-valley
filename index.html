@@ -634,6 +634,71 @@
         </div>
     </section>
 
+    <!-- =====================================
+        MINIJUEGO: PRESUPUESTO ERASMUS
+        ===================================== -->
+
+    <section id="amalfi-budget" class="hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="amalfi-budget-title">
+
+        <div class="suitcase-window">
+
+            <header class="suitcase-header">
+
+                <div>
+                    <span class="suitcase-destination">
+                        COSTA AMALFITANA
+                    </span>
+
+                    <h2 id="amalfi-budget-title">
+                        Presupuesto Erasmus
+                    </h2>
+                </div>
+
+                <button id="amalfi-budget-close"
+                        type="button"
+                        aria-label="Cerrar">
+                    ×
+                </button>
+
+            </header>
+
+            <div class="amalfi-budget-summary">
+
+                <div>
+                    Presupuesto inicial
+                    <strong id="amalfi-budget-initial">30 €</strong>
+                </div>
+
+                <div>
+                    Dinero restante
+                    <strong id="amalfi-budget-remaining">22 €</strong>
+                </div>
+
+            </div>
+
+            <p id="amalfi-budget-reserve"></p>
+
+            <form id="amalfi-budget-form">
+
+                <div id="amalfi-budget-options"></div>
+
+                <p id="amalfi-budget-feedback"
+                aria-live="polite"></p>
+
+                <button id="amalfi-budget-confirm"
+                        type="submit">
+                    Confirmar plan
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
     <!-- Botón temporal para volver al menú -->
     <button id="back-menu" class="game-button hidden">
         Volver al menú
@@ -764,6 +829,10 @@
     <script src="js/chapters/chapter3/data/chapter3StreetInteractions.js"></script>
     <script src="js/chapters/chapter3/data/tripDestinations.js"></script>
     <script src="js/chapters/chapter3/data/amalfiInteractions.js"></script>
+    <script src="js/chapters/chapter3/data/amalfiBudget.js"></script>
+
+    <!-- Minijuegos del capítulo 3 -->
+    <script src="js/chapters/chapter3/minigames/AmalfiBudgetManager.js"></script>
 
     <!-- Controladores del capítulo 3 -->
     <script src="js/chapters/chapter3/controllers/Chapter3StreetController.js"></script>

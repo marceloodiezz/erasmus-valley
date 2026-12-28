@@ -22,7 +22,7 @@ const amalfiIntro = {
         },
         {
             speaker: "Marcelo",
-            text: "Los amigos se dispersan por la playa y el paseo. Seguro que alguien acaba perdiendo algo."
+            text: "Antes de empezar a gastar dinero, el grupo tendrá que ponerse de acuerdo sobre qué hacer durante el día."
         }
     ]
 };
@@ -128,9 +128,10 @@ const amalfiInteractions = [
             height: 66
         },
 
-        action: "Examinar",
+        action: "Organizar plan",
+
         speaker: "Amanda",
-        text: "Aquí podríamos venir a comer después."
+        text: "Aquí podríamos organizar lo que vamos a hacer durante el día."
     },
     {
         id: "busStop",

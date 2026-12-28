@@ -93,13 +93,19 @@ class AmalfiScene extends Phaser.Scene {
             this.saveProgress({ [id]: value });
         });
 
-        this.modalManagers = [];
-
         // =====================================
         // CONTROLADORES DE MISIONES
         // =====================================
 
         this.amalfiController = new AmalfiController(this);
+
+        // =====================================
+        // INTERFACES BLOQUEANTES
+        // =====================================
+
+        this.modalManagers = [
+            this.amalfiController.budget
+        ];
 
         // =====================================
         // INTERACCIONES
@@ -165,6 +171,8 @@ class AmalfiScene extends Phaser.Scene {
                 "pagehide",
                 this.handlePageHide
             );
+
+            this.amalfiController.destroy();
 
             this.interactionManager.destroy();
             this.dialog.destroy();
@@ -346,6 +354,9 @@ class AmalfiScene extends Phaser.Scene {
 
     handlePause() {
         this.player.resetMovement();
+
+        this.amalfiController.budget.close();
+
         this.interactionManager.reset(false);
     }
 

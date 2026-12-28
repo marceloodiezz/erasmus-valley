@@ -24,6 +24,11 @@ class GameOverManager {
         boardingGate: {
             comment: "Has perdido el vuelo. Literalmente.",
             checkpoint: "Aeropuerto"
+        },
+
+        completeTrip: {
+            comment: "Lo que iba a ser una escapada tranquila ha terminado en otra crisis Erasmus.",
+            checkpoint: "Inicio del viaje"
         }
     };
 

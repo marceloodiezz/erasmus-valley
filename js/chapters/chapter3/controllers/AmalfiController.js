@@ -2,6 +2,22 @@ class AmalfiController {
 
     constructor(scene) {
         this.scene = scene;
+
+        this.budget = new AmalfiBudgetManager(
+            result => this.completeBudget(result)
+        );
+    }
+
+    // =====================================
+    // ESTADO DEL VIAJE
+    // =====================================
+
+    getDecisions() {
+        return SaveManager.load()?.decisions ?? {};
+    }
+
+    getStage() {
+        return this.getDecisions().chapter3_amalfi_stage;
     }
 
     // =====================================
@@ -9,9 +25,22 @@ class AmalfiController {
     // =====================================
 
     showIntroduction() {
-        const decisions = SaveManager.load()?.decisions ?? {};
+        const decisions = this.getDecisions();
 
         if (decisions.chapter3_amalfi_intro_seen) {
+
+            // Compatibilidad con la antigua misión.
+            if (
+                !this.getStage() ||
+                ["lostItems", "pizza"].includes(this.getStage())
+            ) {
+                this.scene.saveProgress({
+                    chapter3_amalfi_stage: "plan"
+                });
+
+                HUDManager.refresh();
+            }
+
             return;
         }
 
@@ -20,8 +49,10 @@ class AmalfiController {
         this.scene.dialog.open(amalfiIntro, () => {
             this.scene.saveProgress({
                 chapter3_amalfi_intro_seen: true,
-                chapter3_amalfi_stage: "lostItems"
+                chapter3_amalfi_stage: "plan"
             });
+
+            HUDManager.refresh();
         });
     }
 
@@ -34,7 +65,312 @@ class AmalfiController {
 
         friend?.facePlayer(this.scene.player);
 
-        this.scene.dialog.open(interaction);
+        switch (this.getStage()) {
+
+            case "plan":
+
+                if (interaction.id === "miguel") {
+                    this.scene.dialog.open({
+                        speaker: "Miguel",
+                        text: "Habla con los demás para organizar qué hacemos hoy. Luego nos vemos por aquí."
+                    });
+
+                    return;
+                }
+
+                this.organizePlan();
+                return;
+
+            case "budget":
+
+                this.scene.dialog.open({
+                    speaker: interaction.name,
+                    text: "Tenemos que decidir cuánto queremos gastar."
+                });
+
+                return;
+
+            case "miguel":
+
+                if (interaction.id === "miguel") {
+                    this.scene.dialog.open({
+                        speaker: "Miguel",
+                        text: "Bueno, por fin tenemos un rato tranquilos."
+                    });
+
+                    return;
+                }
+
+                this.scene.dialog.open({
+                    speaker: interaction.name,
+                    text: "¡Qué bien nos está sentando esta escapada!"
+                });
+
+                return;
+
+            default:
+
+                this.scene.dialog.open(interaction);
+        }
+    }
+
+    // =====================================
+    // ORGANIZAR EL DÍA
+    // =====================================
+
+    organizePlan() {
+        const inventory = SaveManager.load()?.inventory ?? [];
+
+        const lines = [
+            {
+                speaker: "Lara",
+                text: "Bueno, ¿qué hacemos hoy? Yo quiero pasar un rato en la playa."
+            },
+            {
+                speaker: "Deva",
+                text: "Y tenemos que visitar el pueblo y hacernos alguna foto."
+            },
+            {
+                speaker: "Pablo",
+                text: "A mí, con que comamos bien, me vale."
+            },
+            {
+                speaker: "Lara",
+                text: "Tampoco hace falta que nos dejemos aquí toda la beca, ¿no?"
+            },
+            {
+                speaker: "Amanda",
+                text: "Vale, tengo treinta euros para hoy. Y necesito guardar algo para volver."
+            }
+        ];
+
+        // Recuperar una decisión de la maleta.
+        if (inventory.includes("asturianFood")) {
+            lines.push(
+                {
+                    speaker: "Amanda",
+                    text: "También me queda comida de Asturias. Podemos aprovecharla y ahorrar algo."
+                },
+                {
+                    speaker: "Marcelo",
+                    text: "Resulta que traer media despensa de Asturias no era tan mala idea."
+                }
+            );
+        }
+
+        lines.push(
+            {
+                speaker: "Pablo",
+                text: "Vamos a mirar qué opciones tenemos por la zona de la pizzería."
+            },
+            {
+                speaker: "Marcelo",
+                text: "Primera lección del turismo Erasmus: intentar pasárselo bien sin quedarse sin dinero."
+            }
+        );
+
+        this.scene.dialog.open({
+            lines
+        }, () => {
+            const saved = this.scene.saveProgress({
+                chapter3_amalfi_stage: "budget"
+            });
+
+            if (saved) {
+                HUDManager.refresh();
+            }
+        });
+    }
+
+    // =====================================
+    // PIZZERÍA
+    // =====================================
+
+    interactWithPizzeria() {
+
+        if (this.getStage() === "plan") {
+            this.scene.dialog.open({
+                speaker: "Amanda",
+                text: "Primero debería hablar con los demás para organizar el día."
+            });
+
+            return;
+        }
+
+        if (this.getStage() === "budget") {
+            this.scene.player.resetMovement();
+
+            this.budget.open();
+
+            return;
+        }
+
+        this.scene.dialog.open({
+            speaker: "Amanda",
+            text: "Creo que hemos aprovechado bastante bien el día."
+        });
+    }
+
+    // =====================================
+    // CONFIRMAR PRESUPUESTO
+    // =====================================
+
+    completeBudget(result) {
+
+        // Evitar confirmar el mismo plan varias veces.
+        if (this.getStage() !== "budget") {
+            return false;
+        }
+
+        if (result.remaining < 0) {
+            return false;
+        }
+
+        // Recompensa según las actividades elegidas.
+        const reward = result.enjoyment;
+
+        // Guardar conjuntamente la salud mental,
+        // el presupuesto y el progreso del viaje.
+        const health = MentalHealthManager.change(
+            reward,
+            {
+                chapter3_amalfi_budget: result,
+                chapter3_amalfi_budget_completed: true,
+
+                chapter3_amalfi_stage: "miguel"
+            }
+        );
+
+        if (health === null) {
+            return false;
+        }
+
+        if (health <= 0) {
+            return true;
+        }
+
+        this.budget.close();
+
+        this.showPlanResult(result);
+
+        return true;
+    }
+
+    // =====================================
+    // RESULTADO DEL PLAN
+    // =====================================
+
+    showPlanResult(result) {
+        const lines = [];
+
+        // Actividad seleccionada.
+        switch (result.choices.activity) {
+
+            case "beach":
+                lines.push({
+                    speaker: "Marcelo",
+                    text: "El grupo pasa un rato en la playa disfrutando del sol."
+                });
+                break;
+
+            case "walk":
+                lines.push({
+                    speaker: "Marcelo",
+                    text: "Los amigos recorren el pueblo mientras disfrutan de un helado."
+                });
+                break;
+
+            case "umbrella":
+                lines.push({
+                    speaker: "Lara",
+                    text: "Esto de tener nuestra propia sombrilla ya es otro nivel."
+                });
+                break;
+        }
+
+        // Comida seleccionada.
+        switch (result.choices.food) {
+
+            case "pizza":
+                lines.push({
+                    speaker: "Pablo",
+                    text: "Pizza, playa y buen tiempo. No necesito nada más."
+                });
+                break;
+
+            case "restaurant":
+                lines.push({
+                    speaker: "Amanda",
+                    text: "Bueno, tampoco vamos a venir hasta aquí para no disfrutar de la comida."
+                });
+                break;
+
+            case "picnic":
+                lines.push({
+                    speaker: "Marcelo",
+                    text: "La comida asturiana vuelve a salvar el Erasmus de Amanda."
+                });
+                break;
+        }
+
+        // Gasto adicional.
+        switch (result.choices.extra) {
+
+            case "photo":
+                lines.push({
+                    speaker: "Deva",
+                    text: "¡Venga, juntaos todos para la foto!"
+                });
+                break;
+
+            case "granita":
+                lines.push({
+                    speaker: "Amanda",
+                    text: "Con este calor, necesitaba algo fresquito."
+                });
+                break;
+
+            case "souvenir":
+                lines.push({
+                    speaker: "Amanda",
+                    text: "Así me llevo un recuerdo de este viaje."
+                });
+                break;
+        }
+
+        // Consecuencias económicas.
+        if (result.remaining >= 6) {
+            lines.push({
+                speaker: "Marcelo",
+                text: `Después de organizar el día, Amanda todavía tiene ${result.remaining} euros para cualquier imprevisto.`
+            });
+
+        } else {
+            lines.push({
+                speaker: "Marcelo",
+                text: `Amanda ha disfrutado del día, aunque solo le quedan ${result.remaining} euros aparte del dinero del autobús.`
+            });
+        }
+
+        // Preparar el siguiente momento narrativo.
+        lines.push(
+            {
+                speaker: "Deva",
+                text: "Por cierto, Miguel está en el mirador."
+            },
+            {
+                speaker: "Lara",
+                text: "Anda, vete a hacerle compañía. Nosotras estaremos por aquí."
+            },
+            {
+                speaker: "Amanda",
+                text: "Bueno, voy a ver qué hace."
+            }
+        );
+
+        this.scene.dialog.open({
+            lines
+        });
     }
 
     // =====================================
@@ -44,7 +380,7 @@ class AmalfiController {
     interactWithBus() {
         this.scene.dialog.open({
             speaker: "Amanda",
-            text: "Acabamos de llegar. Todavía queda mucho por hacer."
+            text: "Todavía no toca volver a Salerno."
         });
     }
 
@@ -70,9 +406,21 @@ class AmalfiController {
                 this.interactWithFriend(interaction);
             },
 
+            pizzeria: () => {
+                this.interactWithPizzeria();
+            },
+
             busStop: () => {
                 this.interactWithBus();
             }
         };
+    }
+
+    // =====================================
+    // LIMPIEZA
+    // =====================================
+
+    destroy() {
+        this.budget.destroy();
     }
 }

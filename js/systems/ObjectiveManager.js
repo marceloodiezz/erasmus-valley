@@ -124,6 +124,20 @@ class ObjectiveManager {
             return "";
         }
 
+        // Objetivos específicos de la Costa Amalfitana.
+        if (
+            saveData.chapter === 3 &&
+            saveData.objective === "completeTrip" &&
+            saveData.scene === "AmalfiScene"
+        ) {
+            const tripObjective = this.getAmalfiObjective(saveData);
+
+            if (tripObjective) {
+                return tripObjective;
+            }
+        }
+
+        // Objetivos generales del capítulo.
         const objectives = this.getObjectives(saveData.chapter);
 
         const objective = objectives.find(
@@ -135,6 +149,31 @@ class ObjectiveManager {
 
     static isCurrent(id) {
         return this.getCurrent() === id;
+    }
+
+    // =====================================
+    // OBJETIVOS DE LA COSTA AMALFITANA
+    // =====================================
+
+    static getAmalfiObjective(saveData) {
+        const decisions = saveData.decisions ?? {};
+
+        const stage = decisions.chapter3_amalfi_stage;
+
+        switch (stage) {
+
+            case "plan":
+                return "Organiza el día con tus amigos";
+
+            case "budget":
+                return "Prepara el presupuesto del viaje";
+
+            case "miguel":
+                return "Reúnete con Miguel en el mirador";
+
+            default:
+                return null;
+        }
     }
 
     // =====================================
