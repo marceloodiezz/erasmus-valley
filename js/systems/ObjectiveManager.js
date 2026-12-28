@@ -166,7 +166,7 @@ class ObjectiveManager {
                 return "Organiza el día con tus amigos";
 
             case "budget":
-                return "Prepara el presupuesto del viaje";
+                return "Planifica el día con tus amigos";
 
             case "miguel":
                 return "Reúnete con Miguel en el mirador";
@@ -185,7 +185,7 @@ class ObjectiveManager {
                 const total = amalfiReturn.friends.length;
 
                 if (notified === total) {
-                    return "Regresa a la parada antes de que salga el autobús";
+                    return "Reúnete con tus amigos en la parada";
                 }
 
                 return `Avisa a tus amigos (${notified}/${total})`;

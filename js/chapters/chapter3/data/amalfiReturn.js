@@ -6,6 +6,14 @@ const amalfiReturn = {
 
     alternativeCost: 10,
 
+    // Zona de encuentro en la parada.
+    meetingArea: {
+        x: 30,
+        y: 305,
+        width: 240,
+        height: 70
+    },
+
     rewards: {
         success: 5,
         alternative: -5,

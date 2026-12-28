@@ -85,10 +85,7 @@ class AmalfiController {
 
             case "budget":
 
-                this.scene.dialog.open({
-                    speaker: interaction.name,
-                    text: "Tenemos que decidir cuánto queremos gastar."
-                });
+                this.openBudget();
 
                 return;
 
@@ -132,10 +129,7 @@ class AmalfiController {
 
             case "returnResolved":
 
-                this.scene.dialog.open({
-                    speaker: interaction.name,
-                    text: "¡Venga, que nos volvemos a Salerno!"
-                });
+                this.travelBackToSalerno();
 
                 return;
 
@@ -192,7 +186,7 @@ class AmalfiController {
         lines.push(
             {
                 speaker: "Pablo",
-                text: "Vamos a mirar qué opciones tenemos por la zona de la pizzería."
+                text: "Bueno, vamos a decidir qué hacemos y cuánto nos queremos gastar."
             },
             {
                 speaker: "Marcelo",
@@ -209,8 +203,28 @@ class AmalfiController {
 
             if (saved) {
                 HUDManager.refresh();
+
+                this.openBudget();
             }
         });
+    }
+
+    // =====================================
+    // ABRIR PLANIFICACIÓN DEL DÍA
+    // =====================================
+
+    openBudget() {
+        if (
+            this.getStage() !== "budget" ||
+            this.budget.isOpen() ||
+            this.scene.dialog.isOpen()
+        ) {
+            return;
+        }
+
+        this.scene.player.resetMovement();
+
+        this.budget.open();
     }
 
     // =====================================
@@ -222,16 +236,14 @@ class AmalfiController {
         if (this.getStage() === "plan") {
             this.scene.dialog.open({
                 speaker: "Amanda",
-                text: "Primero debería hablar con los demás para organizar el día."
+                text: "Tiene buena pinta. Voy a ver qué quieren hacer los demás."
             });
 
             return;
         }
 
         if (this.getStage() === "budget") {
-            this.scene.player.resetMovement();
-
-            this.budget.open();
+            this.openBudget();
 
             return;
         }
@@ -534,6 +546,38 @@ class AmalfiController {
                     text: "Todavía no toca volver a Salerno."
                 });
         }
+    }
+
+    // =====================================
+    // REGRESAR A SALERNO
+    // =====================================
+
+    travelBackToSalerno() {
+
+        const decisions = this.getDecisions();
+
+        if (
+            this.getStage() !== "returnResolved" ||
+            !decisions.chapter3_amalfi_return_completed
+        ) {
+            return false;
+        }
+
+        const completed = TripManager.finish(
+            this.scene,
+            "amalfi",
+            {
+                chapter3_amalfi_completed: true,
+
+                chapter3_amalfi_stage: "completed"
+            }
+        );
+
+        if (!completed) {
+            alert("No se pudo completar el viaje.");
+        }
+
+        return completed;
     }
 
     // =====================================

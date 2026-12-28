@@ -83,6 +83,34 @@ class Chapter3StreetController {
             return;
         }
 
+        // Decidir si realizar otro viaje.
+        if (ObjectiveManager.isCurrent("decideNextPlan")) {
+            this.decideNextPlan();
+            return;
+        }
+
+        // Último encuentro con Miguel.
+        if (ObjectiveManager.isCurrent("spendTimeWithMiguel")) {
+
+            if (interaction.id === "miguel") {
+                this.spendTimeWithMiguel();
+                return;
+            }
+
+            this.scene.dialog.open({
+                speaker: interaction.name,
+                text: "Ha estado muy bien el viaje. Por cierto, Miguel está por aquí."
+            });
+
+            return;
+        }
+
+        // Recuperar un final pendiente.
+        if (ObjectiveManager.isCurrent("chapter3Completed")) {
+            this.scene.resumeChapterEnding();
+            return;
+        }
+
         this.scene.dialog.open({
             speaker: interaction.name,
             text: "¡Qué ganas de seguir viajando!"
@@ -190,6 +218,18 @@ class Chapter3StreetController {
         const selected = decisions.chapter3_trip_choice;
 
         if (!selected || selected === "cancel") {
+
+            // Si ya ha realizado un viaje, permitir
+            // reconsiderar la decisión de seguir viajando.
+            if (TripManager.getCompleted().length > 0) {
+
+                if (SaveManager.save({
+                    objective: "decideNextPlan"
+                })) {
+                    HUDManager.refresh();
+                }
+            }
+
             return;
         }
 
@@ -256,6 +296,307 @@ class Chapter3StreetController {
         this.scene.dialog.open({
             speaker: "Amanda",
             text: "De momento no tengo que coger ningún autobús."
+        });
+    }
+
+    // =====================================
+    // DECIDIR SIGUIENTE PLAN
+    // =====================================
+
+    decideNextPlan() {
+
+        const decisions = SaveManager.load()?.decisions ?? {};
+
+        const lastTrip = TripManager.getDestination(
+            decisions.chapter3_last_completed_trip
+        );
+
+        const lines = [
+            {
+                speaker: "Lara",
+                text: "Bueno, ya estamos otra vez en Salerno."
+            },
+            {
+                speaker: "Deva",
+                text: lastTrip
+                    ? `Me ha encantado el viaje a ${lastTrip.name}.`
+                    : "Me ha encantado el viaje."
+            }
+        ];
+
+        // Recordar las consecuencias del regreso de Amalfi.
+        if (lastTrip?.id === "amalfi") {
+
+            const result =
+                decisions.chapter3_amalfi_return_result;
+
+            if (result?.mode === "borrowed") {
+
+                lines.push(
+                    {
+                        speaker: "Lara",
+                        text: `Por cierto, Amanda, acuérdate de los ${result.borrowed} euros.`
+                    },
+                    {
+                        speaker: "Amanda",
+                        text: "Sí, sí. No me olvido."
+                    }
+                );
+
+            } else if (result?.mode === "alternative") {
+
+                lines.push({
+                    speaker: "Pablo",
+                    text: "La próxima vez miramos los horarios del autobús antes de hacer cualquier otra cosa."
+                });
+
+            } else if (result?.mode === "bus") {
+
+                lines.push({
+                    speaker: "Pablo",
+                    text: "Todavía no sé cómo conseguimos coger aquel autobús."
+                });
+            }
+        }
+
+        // Si hay otros viajes, permitir seguir viajando.
+        if (TripManager.hasAvailableTrips()) {
+
+            lines.push(
+                {
+                    speaker: "Miguel",
+                    text: "¿Qué hacemos? ¿Organizamos otro viaje o descansamos un poco?"
+                },
+                {
+                    speaker: "Amanda",
+                    text: "A ver qué hacemos ahora...",
+
+                    decisionId: "chapter3_next_plan",
+
+                    choices: [
+                        {
+                            id: "travel",
+                            text: "¡Nos vamos de viaje otra vez!",
+                            speaker: "Deva",
+                            response: "¡Esa es la actitud!"
+                        },
+                        {
+                            id: "stay",
+                            text: "Prefiero quedarme unos días en Salerno.",
+                            speaker: "Lara",
+                            response: "También nos viene bien descansar un poco."
+                        }
+                    ]
+                }
+            );
+
+            this.scene.dialog.open({
+                lines
+            }, () => {
+                const choice =
+                    SaveManager.load()?.decisions.chapter3_next_plan;
+
+                this.confirmNextPlan(choice);
+            });
+
+            return;
+        }
+
+        // No quedan destinos disponibles.
+        lines.push(
+            {
+                speaker: "Amanda",
+                text: "Creo que por unos días me voy a quedar tranquilamente en Salerno."
+            },
+            {
+                speaker: "Deva",
+                text: "Tampoco estaría mal acordarnos de que hemos venido a estudiar."
+            },
+            {
+                speaker: "Amanda",
+                text: "Bueno, tampoco vamos a exagerar."
+            }
+        );
+
+        this.scene.dialog.open({
+            lines
+        }, () => {
+            this.confirmNextPlan("stay");
+        });
+    }
+
+    // =====================================
+    // CONFIRMAR SIGUIENTE PLAN
+    // =====================================
+
+    confirmNextPlan(choice) {
+
+        if (!ObjectiveManager.isCurrent("decideNextPlan")) {
+            return false;
+        }
+
+        // Regresar a la selección de destinos.
+        if (
+            choice === "travel" &&
+            TripManager.hasAvailableTrips()
+        ) {
+            const saved = SaveManager.save({
+                objective: "chooseTrip",
+
+                decisions: {
+                    chapter3_next_plan: "travel",
+                    chapter3_selected_trip: null,
+                    chapter3_trip_choice: null
+                }
+            });
+
+            if (saved) {
+                HUDManager.refresh();
+            }
+
+            return saved;
+        }
+
+        // Quedarse en Salerno.
+        if (choice === "stay") {
+
+            const completed = ObjectiveManager.complete(
+                "decideNextPlan",
+                {
+                    decisions: {
+                        chapter3_next_plan: "stay"
+                    }
+                }
+            );
+
+            if (completed) {
+                HUDManager.refresh();
+            }
+
+            return completed;
+        }
+
+        return false;
+    }
+
+    // =====================================
+    // ÚLTIMO ENCUENTRO CON MIGUEL
+    // =====================================
+
+    spendTimeWithMiguel() {
+
+        if (!ObjectiveManager.isCurrent("spendTimeWithMiguel")) {
+            return;
+        }
+
+        const decisions = SaveManager.load()?.decisions ?? {};
+
+        const lines = [
+            {
+                speaker: "Miguel",
+                text: "Bueno, ¿qué? ¿Ha merecido la pena el viaje?"
+            },
+            {
+                speaker: "Amanda",
+                text: "La verdad es que sí."
+            }
+        ];
+
+        // Recordar el tono de la conversación en Amalfi.
+        switch (decisions.chapter3_miguel_mirador_response) {
+
+            case "flirt":
+
+                lines.push({
+                    speaker: "Miguel",
+                    text: "Al final va a ser verdad que somos buena compañía."
+                });
+
+                break;
+
+            case "tease":
+
+                lines.push({
+                    speaker: "Miguel",
+                    text: "Y eso que según tú tampoco era tan buena compañía."
+                });
+
+                break;
+
+            case "friendly":
+
+                lines.push({
+                    speaker: "Miguel",
+                    text: "La verdad es que hemos hecho un grupo bastante bueno."
+                });
+
+                break;
+        }
+
+        // Recuperar el futuro plan elegido en el mirador.
+        switch (decisions.chapter3_miguel_future_plan) {
+
+            case "dinner":
+
+                lines.push({
+                    speaker: "Miguel",
+                    text: "Que no se te olvide que tenemos una cena pendiente."
+                });
+
+                break;
+
+            case "trip":
+
+                lines.push({
+                    speaker: "Miguel",
+                    text: "Todavía tenemos pendiente organizar otro viaje."
+                });
+
+                break;
+
+            case "movie":
+
+                lines.push({
+                    speaker: "Miguel",
+                    text: "Cuando quieras hacemos ese plan de peli que dijimos."
+                });
+
+                break;
+        }
+
+        lines.push(
+            {
+                speaker: "Amanda",
+                text: "Anda, sí. Luego hablamos."
+            },
+            {
+                speaker: "Miguel",
+                text: "Venga, nos vemos."
+            },
+            {
+                speaker: "Marcelo",
+                text: "En fin. Cosas de amigos."
+            }
+        );
+
+        this.scene.dialog.open({
+            lines
+        }, () => {
+
+            const completed = ObjectiveManager.complete(
+                "spendTimeWithMiguel",
+                {
+                    decisions: {
+                        chapter3_miguel_after_trip: true
+                    }
+                }
+            );
+
+            if (completed) {
+                HUDManager.refresh();
+
+                this.scene.resumeChapterEnding();
+            }
         });
     }
 

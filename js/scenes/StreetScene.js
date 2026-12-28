@@ -117,9 +117,26 @@ class StreetScene extends Phaser.Scene {
 
         this.endingActive = false;
 
-        this.endingController = this.chapter === 2
-            ? new Chapter2EndingController(this)
-            : null;
+        switch (this.chapter) {
+
+            case 2:
+
+                this.endingController =
+                    new Chapter2EndingController(this);
+
+                break;
+
+            case 3:
+
+                this.endingController =
+                    new Chapter3EndingController(this);
+
+                break;
+
+            default:
+
+                this.endingController = null;
+        }
 
         this.chapterComplete =
             this.endingController?.completion ?? null;
@@ -230,7 +247,7 @@ class StreetScene extends Phaser.Scene {
         // Recuperar el final de una partida guardada.
         this.time.delayedCall(0, () => {
             if (this.scene.isActive()) {
-                this.resumeChapter2Ending();
+                this.resumeChapterEnding();
             }
         });
     }
@@ -396,11 +413,21 @@ class StreetScene extends Phaser.Scene {
     }
 
     // =====================================
-    // RECUPERAR FINAL DEL CAPÍTULO 2
+    // RECUPERAR FINAL DEL CAPÍTULO
+    // =====================================
+
+    resumeChapterEnding() {
+
+        return this.endingController?.resume() ?? false;
+    }
+
+    // =====================================
+    // COMPATIBILIDAD CON EL CAPÍTULO 2
     // =====================================
 
     resumeChapter2Ending() {
-        return this.endingController?.resume() ?? false;
+
+        return this.resumeChapterEnding();
     }
 
     // =====================================
@@ -408,7 +435,8 @@ class StreetScene extends Phaser.Scene {
     // =====================================
 
     resumeAfterMenu() {
-        this.resumeChapter2Ending();
+
+        this.resumeChapterEnding();
     }
 
     // =====================================

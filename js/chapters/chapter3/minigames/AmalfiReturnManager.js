@@ -84,13 +84,19 @@ class AmalfiReturnManager {
 
         const stage = this.getStage();
 
-        // Si la prueba ya terminó, reunir al grupo
-        // para preparar el regreso.
+        // Recuperar el resultado pendiente de mostrar.
         if (stage === "returnResolved") {
 
             amalfiReturn.friends.forEach(id => {
                 this.sendFriendToBus(id);
             });
+
+            const result =
+                this.getDecisions().chapter3_amalfi_return_result;
+
+            if (result) {
+                this.showResult(result);
+            }
 
             return;
         }
@@ -146,6 +152,48 @@ class AmalfiReturnManager {
     }
 
     // =====================================
+    // COMPROBAR LLEGADA DE LOS AMIGOS
+    // =====================================
+
+    allArrived() {
+
+        return amalfiReturn.friends.every(
+            id => this.scene.npcMovement.hasArrived(id)
+        );
+    }
+
+    // =====================================
+    // COMPROBAR LLEGADA DE AMANDA
+    // =====================================
+
+    isPlayerAtBusStop() {
+
+        const player = this.scene.player.sprite;
+
+        const area = amalfiReturn.meetingArea;
+
+        return (
+            player.x >= area.x &&
+            player.x <= area.x + area.width &&
+            player.y >= area.y &&
+            player.y <= area.y + area.height
+        );
+    }
+
+    // =====================================
+    // COMPROBAR SI EL GRUPO ESTÁ REUNIDO
+    // =====================================
+
+    canBoard() {
+
+        return (
+            this.allNotified() &&
+            this.allArrived() &&
+            this.isPlayerAtBusStop()
+        );
+    }
+
+    // =====================================
     // ACTUALIZAR TEMPORIZADOR
     // =====================================
 
@@ -155,12 +203,22 @@ class AmalfiReturnManager {
             return;
         }
 
-        // No descontar tiempo mientras Amanda
-        // está leyendo un diálogo.
+        // Pausar durante diálogos y minijuegos.
         if (SceneUtils.isGameplayBlocked(this.scene)) {
             return;
         }
 
+        // Completar automáticamente si todos
+        // han llegado antes de agotar el tiempo.
+        if (
+            this.state.remaining > 0 &&
+            this.canBoard()
+        ) {
+            this.finish(true);
+            return;
+        }
+
+        // Descontar tiempo.
         this.state.remaining = Math.max(
             0,
             this.state.remaining - delta
@@ -285,7 +343,6 @@ class AmalfiReturnManager {
             return;
         }
 
-        // Es necesario avisar a todo el grupo.
         if (!this.allNotified()) {
             this.scene.dialog.open({
                 speaker: "Amanda",
@@ -295,7 +352,15 @@ class AmalfiReturnManager {
             return;
         }
 
-        this.finish(true);
+        if (this.canBoard()) {
+            this.finish(true);
+            return;
+        }
+
+        this.scene.dialog.open({
+            speaker: "Amanda",
+            text: "Ya están todos avisados. Solo falta que lleguemos todos."
+        });
     }
 
     // =====================================
@@ -402,6 +467,12 @@ class AmalfiReturnManager {
 
         this.scene.player.resetMovement();
 
+        // Eliminar el indicador de interacción.
+        this.scene.interactionManager.reset(false);
+
+        // Reiniciar los controles táctiles.
+        this.scene.game.events.emit("interaction-open");
+
         // No mostrar diálogos durante Erasmus Over.
         if (health <= 0) {
             return;
@@ -506,6 +577,8 @@ class AmalfiReturnManager {
 
         this.scene.dialog.open({
             lines
+        }, () => {
+            this.scene.amalfiController.travelBackToSalerno();
         });
     }
 

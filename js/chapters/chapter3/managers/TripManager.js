@@ -138,4 +138,77 @@ class TripManager {
 
         return true;
     }
+
+    // =====================================
+    // COMPLETAR VIAJE Y REGRESAR A SALERNO
+    // =====================================
+
+    static finish(scene, id, decisions = {}) {
+        const saveData = SaveManager.load();
+
+        if (
+            saveData?.chapter !== 3 ||
+            !ObjectiveManager.isCurrent("completeTrip")
+        ) {
+            return false;
+        }
+
+        const destination = this.getSelected();
+
+        // Comprobar que corresponde al viaje actual.
+        if (
+            !destination ||
+            destination.id !== id ||
+            destination.sceneKey !== scene.scene.key ||
+            this.isCompleted(id)
+        ) {
+            return false;
+        }
+
+        const completed = this.getCompleted();
+
+        completed.push(id);
+
+        const returnPosition = {
+            x: 600,
+            y: 420
+        };
+
+        // Registrar el viaje, avanzar el objetivo
+        // y guardar el escenario de destino.
+        const saved = ObjectiveManager.complete(
+            "completeTrip",
+            {
+                scene: "StreetScene",
+
+                player: returnPosition,
+
+                decisions: {
+                    ...decisions,
+
+                    chapter3_completed_trips: completed,
+
+                    chapter3_last_completed_trip: id,
+
+                    chapter3_selected_trip: null,
+                    chapter3_trip_choice: null
+                }
+            }
+        );
+
+        if (!saved) {
+            return false;
+        }
+
+        HUDManager.refresh();
+
+        // Regresar a Salerno.
+        scene.game.events.emit(
+            "travel-to-scene",
+            "StreetScene",
+            returnPosition
+        );
+
+        return true;
+    }
 }
