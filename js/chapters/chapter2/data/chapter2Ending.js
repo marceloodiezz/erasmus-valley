@@ -61,12 +61,11 @@ const chapter2Ending = {
     nextChapter: {
         chapter: 3,
 
-        title: "Nuevas aventuras",
+        title: "Eurotrip",
 
         message:
-            "Nuevos destinos, nuevos planes y muchas historias " +
-            "que todavía están por llegar.",
+            "Mucho viaje, poca Física y alguna que otra distracción...",
 
-        available: false
+        available: true
     }
 };

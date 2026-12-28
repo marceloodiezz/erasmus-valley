@@ -65,6 +65,33 @@ class ObjectiveManager {
                 id: "chapter2Completed",
                 text: "Disfruta de tu Erasmus"
             }
+        ],
+
+        3: [
+            {
+                id: "meetMiguel",
+                text: "Reúnete con tus amigos en Salerno"
+            },
+            {
+                id: "chooseTrip",
+                text: "Elige tu próximo destino"
+            },
+            {
+                id: "completeTrip",
+                text: "Disfruta de tu viaje"
+            },
+            {
+                id: "decideNextPlan",
+                text: "Decide qué hacer a continuación"
+            },
+            {
+                id: "spendTimeWithMiguel",
+                text: "Reúnete con Miguel"
+            },
+            {
+                id: "chapter3Completed",
+                text: "Sigue disfrutando de tu Erasmus"
+            }
         ]
     };
 

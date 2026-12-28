@@ -188,11 +188,24 @@ class ApartmentScene extends Phaser.Scene {
             this.dialog.destroy();
         });
 
-        // Mostrar la introducción si todavía no se ha visto.
+        // =====================================
+        // INTRODUCCIÓN DEL CAPÍTULO
+        // =====================================
+
         const saveData = SaveManager.load();
 
-        if (!saveData?.decisions.chapter2_intro_seen) {
+        if (
+            saveData?.chapter === 2 &&
+            !saveData.decisions.chapter2_intro_seen
+        ) {
             this.showIntroduction();
+        }
+
+        if (
+            saveData?.chapter === 3 &&
+            !saveData.decisions.chapter3_intro_seen
+        ) {
+            this.showChapter3Introduction();
         }
     }
 
@@ -208,6 +221,22 @@ class ApartmentScene extends Phaser.Scene {
         }, () => {
             this.saveProgress({
                 chapter2_intro_seen: true
+            });
+        });
+    }
+
+    // =====================================
+    // INTRODUCCIÓN DEL CAPÍTULO 3
+    // =====================================
+
+    showChapter3Introduction() {
+        this.player.resetMovement();
+
+        this.dialog.open({
+            lines: chapter3Intro.lines
+        }, () => {
+            this.saveProgress({
+                chapter3_intro_seen: true
             });
         });
     }
