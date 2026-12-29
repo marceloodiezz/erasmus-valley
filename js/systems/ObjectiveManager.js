@@ -168,6 +168,33 @@ class ObjectiveManager {
             }
         }
 
+        // =====================================
+        // OBJETIVOS ESPECÍFICOS DEL CAPÍTULO 4
+        // =====================================
+
+        if (saveData.chapter === 4) {
+
+            const decisions =
+                saveData.decisions ?? {};
+
+            if (
+                saveData.objective === "meetMiguelForAirport" &&
+                decisions.chapter4_escort_started &&
+                !decisions.chapter4_escort_completed
+            ) {
+
+                return "Acompaña a Miguel hasta la parada de autobús";
+            }
+
+            if (
+                saveData.objective === "resolveWalletIncident" &&
+                !decisions.chapter4_wallet_lost
+            ) {
+
+                return "Comprueba tus pertenencias en el aeropuerto";
+            }
+        }
+
         // Objetivos generales del capítulo.
         const objectives = this.getObjectives(saveData.chapter);
 

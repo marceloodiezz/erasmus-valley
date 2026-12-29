@@ -24,6 +24,10 @@ class SceneRegistry {
         {
             key: "AmalfiScene",
             sceneClass: AmalfiScene
+        },
+        {
+            key: "ReturnAirportScene",
+            sceneClass: ReturnAirportScene
         }
     ];
 

@@ -2,6 +2,10 @@ class Chapter4StreetController {
 
     constructor(scene) {
         this.scene = scene;
+        this.escortActive = false;
+        this.movement = new NPCMovementManager(
+            this.scene
+        );
     }
 
     // =====================================
@@ -9,6 +13,14 @@ class Chapter4StreetController {
     // =====================================
 
     enterApartment() {
+        if (this.escortActive) {
+            this.scene.dialog.open({
+                speaker: "Amanda",
+                text: "Ya tengo todo preparado. Miguel me está esperando."
+            });
+
+            return;
+        }
 
         this.scene.game.events.emit(
             "travel-to-scene",
@@ -25,6 +37,15 @@ class Chapter4StreetController {
     // =====================================
 
     interactWithBus() {
+
+        if (this.escortActive) {
+            this.scene.dialog.open({
+                speaker: "Amanda",
+                text: "Voy a seguir a Miguel. Él me acompaña al aeropuerto."
+            });
+
+            return;
+        }
 
         if (
             ObjectiveManager.isCurrent(
@@ -256,12 +277,7 @@ class Chapter4StreetController {
                 )
             ) {
 
-                // El acompañamiento al aeropuerto
-                // se implementará en el bloque 13.5.
-                this.scene.dialog.open({
-                    speaker: "Miguel",
-                    text: "¿Ya tienes todo preparado? Pues vamos pensando en salir."
-                });
+                this.interactWithMiguelForAirport();
 
                 return;
             }
@@ -287,6 +303,391 @@ class Chapter4StreetController {
 
             text: responses[interaction.id]
         });
+    }
+
+    // =====================================
+    // REUNIRSE CON MIGUEL
+    // =====================================
+
+    interactWithMiguelForAirport() {
+
+        if (this.escortActive) {
+
+            this.scene.dialog.open({
+                speaker: "Miguel",
+                text: "Venga, que ya nos queda poco."
+            });
+
+            return;
+        }
+
+        const decisions =
+            SaveManager.load()?.decisions ?? {};
+
+        if (!decisions.chapter4_return_suitcase_completed) {
+
+            this.scene.dialog.open({
+                speaker: "Miguel",
+                text: "¿No te falta preparar la maleta?"
+            });
+
+            return;
+        }
+
+        const lines =
+            createChapter4AirportJourneyDialogue(
+                decisions
+            );
+
+        this.scene.dialog.open({
+            lines
+
+        }, () => {
+
+            this.startEscort();
+        });
+    }
+
+    // =====================================
+    // INICIAR ACOMPAÑAMIENTO
+    // =====================================
+
+    startEscort() {
+
+        if (
+            this.escortActive ||
+            !ObjectiveManager.isCurrent(
+                "meetMiguelForAirport"
+            )
+        ) {
+
+            return false;
+        }
+
+        const saved = this.scene.saveProgress({
+
+            chapter4_escort_started: true,
+            chapter4_escort_waypoint: 0,
+
+            chapter4_escort_position: {
+                x: this.scene.miguel.sprite.x,
+                y: this.scene.miguel.sprite.y
+            }
+        });
+
+        if (!saved) {
+
+            alert(
+                "No se pudo guardar el inicio del viaje."
+            );
+
+            return false;
+        }
+
+        this.configureEscort();
+
+        HUDManager.refresh();
+
+        return true;
+    }
+
+    // =====================================
+    // CONFIGURAR MOVIMIENTO DE MIGUEL
+    // =====================================
+
+    configureEscort() {
+
+        if (this.escortActive) {
+
+            return;
+        }
+
+        const config =
+            chapter4AirportJourney.escort;
+
+        const points = config.points;
+
+        // Registrar a Miguel.
+        this.movement.addPatrol(
+            "miguel",
+
+            this.scene.miguel,
+
+            points,
+
+            {
+                speed: config.speed,
+
+                initialWait: 0
+            }
+        );
+
+        // Iniciar el recorrido completo.
+        this.movement.sendTo(
+            "miguel",
+
+            points,
+
+            config.speed
+        );
+
+        // Recuperar el punto del recorrido guardado.
+        const decisions =
+            SaveManager.load()?.decisions ?? {};
+
+        const patrol = this.movement.patrols.find(
+            item => item.id === "miguel"
+        );
+
+        if (patrol) {
+
+            patrol.currentPoint = Math.max(
+                0,
+
+                Math.min(
+                    decisions.chapter4_escort_waypoint ?? 0,
+
+                    points.length - 1
+                )
+            );
+        }
+
+        this.scene.miguelCollider.active = false;
+
+        this.escortActive = true;
+    }
+
+    // =====================================
+    // RECUPERAR ACOMPAÑAMIENTO
+    // =====================================
+
+    resumeEscort() {
+
+        const decisions =
+            SaveManager.load()?.decisions ?? {};
+
+        if (
+            !ObjectiveManager.isCurrent(
+                "meetMiguelForAirport"
+            ) ||
+            !decisions.chapter4_escort_started
+        ) {
+
+            return false;
+        }
+
+        this.configureEscort();
+
+        HUDManager.refresh();
+
+        return true;
+    }
+
+    // =====================================
+    // ACTUALIZAR ACOMPAÑAMIENTO
+    // =====================================
+
+    updateEscort(delta) {
+
+        if (!this.escortActive) {
+
+            return;
+        }
+
+        const config =
+            chapter4AirportJourney.escort;
+
+        const player =
+            this.scene.player.sprite;
+
+        const miguel =
+            this.scene.miguel.sprite;
+
+        const distance = Math.hypot(
+            player.x - miguel.x,
+
+            player.y - miguel.y
+        );
+
+        // Detener a Miguel durante conversaciones.
+        if (SceneUtils.isGameplayBlocked(this.scene)) {
+
+            this.movement.stopAll();
+
+            return;
+        }
+
+        // Miguel espera a Amanda si se queda atrás.
+        if (distance > config.maxDistance) {
+
+            this.movement.stopAll();
+
+            this.scene.interactionManager.moveInteraction(
+                "miguel",
+                miguel.x,
+                miguel.y
+            );
+
+            return;
+        }
+
+        // Actualizar el recorrido.
+        this.movement.update(delta);
+
+        // Todavía no ha llegado al destino.
+        if (!this.movement.hasArrived("miguel")) {
+
+            return;
+        }
+
+        // Esperar a que Amanda llegue también.
+        if (distance > config.arrivalDistance) {
+
+            return;
+        }
+
+        this.showAirportDeparture();
+    }
+
+    // =====================================
+    // SALIDA HACIA EL AEROPUERTO
+    // =====================================
+
+    showAirportDeparture() {
+
+        if (this.scene.dialog.isOpen()) {
+
+            return;
+        }
+
+        this.scene.player.resetMovement();
+
+        this.movement.stopAll();
+
+        this.scene.miguel.facePlayer(
+            this.scene.player
+        );
+
+        this.scene.dialog.open({
+
+            lines:
+                chapter4AirportJourney.departureLines
+
+        }, () => {
+
+            this.travelToAirport();
+        });
+    }
+
+    // =====================================
+    // VIAJAR AL AEROPUERTO
+    // =====================================
+
+    travelToAirport() {
+
+        if (
+            !this.escortActive ||
+            !ObjectiveManager.isCurrent(
+                "meetMiguelForAirport"
+            )
+        ) {
+
+            return false;
+        }
+
+        const arrival =
+            chapter4AirportJourney.arrival;
+
+        const completed = ObjectiveManager.complete(
+            "meetMiguelForAirport",
+
+            {
+                scene: arrival.scene,
+
+                player: {
+                    ...arrival.player
+                },
+
+                decisions: {
+
+                    chapter4_escort_completed: true,
+
+                    chapter4_miguel_accompanied: true,
+
+                    chapter4_airport_arrived: true
+                }
+            }
+        );
+
+        if (!completed) {
+
+            alert(
+                "No se pudo guardar la llegada al aeropuerto."
+            );
+
+            return false;
+        }
+
+        this.escortActive = false;
+
+        this.movement.stopAll();
+
+        HUDManager.refresh();
+
+        this.scene.game.events.emit(
+            "travel-to-scene",
+
+            arrival.scene,
+
+            arrival.player
+        );
+
+        return true;
+    }
+
+    // =====================================
+    // GUARDAR POSICIÓN DE MIGUEL
+    // =====================================
+
+    getEscortProgress() {
+
+        if (!this.escortActive) {
+            return {};
+        }
+
+        const patrol = this.movement.patrols.find(
+            item => item.id === "miguel"
+        );
+
+        return {
+
+            chapter4_escort_position: {
+
+                x: this.scene.miguel.sprite.x,
+                y: this.scene.miguel.sprite.y
+            },
+
+            chapter4_escort_waypoint:
+                patrol?.currentPoint ?? 0
+        };
+    }
+
+    // =====================================
+    // PAUSA
+    // =====================================
+
+    pause() {
+
+        this.movement.stopAll();
+    }
+
+    // =====================================
+    // LIMPIEZA
+    // =====================================
+
+    destroy() {
+
+        this.movement.stopAll();
     }
 
     // =====================================
