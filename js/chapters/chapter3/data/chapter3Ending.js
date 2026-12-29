@@ -67,6 +67,6 @@ const chapter3Ending = {
             "Últimos asuntos pendientes, despedidas " +
             "y una vuelta a Asturias que no será tan fácil.",
 
-        available: false
+        available: true
     }
 };

@@ -78,8 +78,8 @@ class ChapterProgressManager {
 
         const nextChapter = saveData.chapter + 1;
 
-        // El juego tiene cinco capítulos.
-        if (nextChapter > 5) {
+        // El juego tiene cuatro capítulos.
+        if (nextChapter > 4) {
             return false;
         }
 

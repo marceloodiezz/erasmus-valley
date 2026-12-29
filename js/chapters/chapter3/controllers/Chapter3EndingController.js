@@ -4,7 +4,9 @@ class Chapter3EndingController {
         this.scene = scene;
 
         this.completion = new ChapterCompleteManager({
-            onMenu: () => this.returnToMenu()
+            onMenu: () => this.returnToMenu(),
+
+            onStartNext: () => this.startChapter4()
         });
     }
 
@@ -156,6 +158,38 @@ class Chapter3EndingController {
 
         // Recuperar el final narrativo pendiente.
         this.start();
+
+        return true;
+    }
+
+    // =====================================
+    // COMENZAR CAPÍTULO 4
+    // =====================================
+
+    startChapter4() {
+
+        if (SaveManager.load()?.chapter !== 3) {
+            return false;
+        }
+
+        const started = ChapterProgressManager.startNextChapter(
+            "ApartmentScene",
+            {
+                x: 190,
+                y: 270
+            }
+        );
+
+        if (!started) {
+            alert("No se pudo iniciar el capítulo 4.");
+            return false;
+        }
+
+        this.scene.game.events.emit(
+            "start-next-chapter",
+            "ApartmentScene",
+            SaveManager.load()
+        );
 
         return true;
     }

@@ -92,6 +92,37 @@ class ObjectiveManager {
                 id: "chapter3Completed",
                 text: "Sigue disfrutando de tu Erasmus"
             }
+        ],
+
+        4: [
+            {
+                id: "finishUniversityTasks",
+                text: "Resuelve tus últimos asuntos en la universidad"
+            },
+            {
+                id: "sayGoodbyeToFriends",
+                text: "Despídete de tus amigos"
+            },
+            {
+                id: "packReturnSuitcase",
+                text: "Prepara tu maleta para volver a Asturias"
+            },
+            {
+                id: "meetMiguelForAirport",
+                text: "Reúnete con Miguel para ir al aeropuerto"
+            },
+            {
+                id: "resolveWalletIncident",
+                text: "Resuelve el imprevisto de la cartera"
+            },
+            {
+                id: "returnToAsturias",
+                text: "Despídete de Miguel y coge tu vuelo"
+            },
+            {
+                id: "chapter4Completed",
+                text: "Disfruta de la Navidad en casa"
+            }
         ]
     };
 
