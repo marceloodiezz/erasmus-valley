@@ -699,6 +699,67 @@
 
     </section>
 
+    <!-- =====================================
+        CAPÍTULO 4: ÚLTIMAS ENTREGAS
+        ===================================== -->
+
+    <section id="university-tasks"
+            class="hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="university-tasks-title">
+
+        <div class="suitcase-window">
+
+            <header class="suitcase-header">
+
+                <div>
+                    <span class="suitcase-destination">
+                        UNIVERSITÀ DI SALERNO
+                    </span>
+
+                    <h2 id="university-tasks-title">
+                        Últimas entregas
+                    </h2>
+                </div>
+
+                <button id="university-tasks-close"
+                        type="button"
+                        aria-label="Cerrar">
+                    ×
+                </button>
+
+            </header>
+
+            <form id="university-tasks-form">
+
+                <p class="university-tasks-instructions">
+                    Selecciona el archivo correcto para
+                    cada asignatura antes de enviar
+                    tus trabajos.
+                </p>
+
+                <p id="university-tasks-hint"
+                class="hidden">
+                </p>
+
+                <div id="university-tasks-assignments"></div>
+
+                <p id="university-tasks-feedback"
+                aria-live="polite">
+                </p>
+
+                <button id="university-tasks-confirm"
+                        type="submit">
+                    Confirmar entregas
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
     <!-- Botón temporal para volver al menú -->
     <button id="back-menu" class="game-button hidden">
         Volver al menú
@@ -867,16 +928,22 @@
     <!-- Manejadores del capítulo 3 -->
     <script src="js/chapters/chapter3/managers/TripManager.js"></script>
 
-    <!-- Datos del capítulo 3 -->
+    <!-- Datos del capítulo 4 -->
     <script src="js/chapters/chapter4/data/chapter4Intro.js"></script>
     <script src="js/chapters/chapter4/data/chapter4ApartmentInteractions.js"></script>
+    <script src="js/chapters/chapter4/data/chapter4StreetInteractions.js"></script>
+    <script src="js/chapters/chapter4/data/chapter4UniversityInteractions.js"></script>
+    <script src="js/chapters/chapter4/data/finalUniversityTasks.js"></script>
 
-    <!-- Minijuegos del capítulo 3 -->
+    <!-- Minijuegos del capítulo 4 -->
+     <script src="js/chapters/chapter4/minigames/UniversityTasksManager.js"></script>
 
-    <!-- Controladores del capítulo 3 -->
+    <!-- Controladores del capítulo 4 -->
     <script src="js/chapters/chapter4/controllers/Chapter4ApartmentController.js"></script>
+    <script src="js/chapters/chapter4/controllers/Chapter4StreetController.js"></script>
+    <script src="js/chapters/chapter4/controllers/Chapter4UniversityController.js"></script>
 
-    <!-- Manejadores del capítulo 3 -->
+    <!-- Manejadores del capítulo 4 -->
 
     <!-- Escenarios -->
     <script src="js/scenes/RoomScene.js"></script>

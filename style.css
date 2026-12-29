@@ -3290,3 +3290,158 @@ body {
     font-size: 12px;
     margin: 8px 0 0;
 }
+
+/* =====================================
+   CAPÍTULO 4: ÚLTIMAS ENTREGAS
+   ===================================== */
+
+#university-tasks {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 16px;
+
+    background: rgba(10, 22, 25, 0.85);
+}
+
+#university-tasks.hidden {
+    display: none;
+}
+
+#university-tasks-close {
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    border: 2px solid #745635;
+    border-radius: 4px;
+
+    background: #ead7b1;
+    color: #493b2b;
+
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#university-tasks-form {
+    padding: 16px 22px;
+}
+
+.university-tasks-instructions {
+    margin: 0 0 16px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.university-task {
+    margin-bottom: 12px;
+    padding: 12px;
+
+    background: #eadcc0;
+
+    border: 2px solid #cbb895;
+    border-radius: 4px;
+}
+
+.university-task h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+}
+
+.university-task p {
+    margin: 0 0 10px;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.university-task select {
+    box-sizing: border-box;
+    width: 100%;
+
+    padding: 10px;
+
+    background: #f7eedb;
+    color: #493b2b;
+
+    border: 2px solid #9a805c;
+    border-radius: 4px;
+
+    font: inherit;
+    font-size: 12px;
+}
+
+#university-tasks-hint {
+    margin: 0 0 16px;
+    padding: 10px;
+
+    background: #dce5ce;
+    color: #385e40;
+
+    border: 2px solid #aebd9b;
+    border-radius: 4px;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#university-tasks-hint.hidden {
+    display: none;
+}
+
+#university-tasks-feedback {
+    min-height: 20px;
+    font-size: 13px;
+}
+
+#university-tasks-feedback.error {
+    color: #a63d36;
+}
+
+#university-tasks-feedback.success {
+    color: #385e40;
+}
+
+#university-tasks-confirm {
+    width: 100%;
+    padding: 12px;
+
+    background: #527345;
+    color: white;
+
+    border: 2px solid #375331;
+    border-radius: 4px;
+
+    font: inherit;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#university-tasks-confirm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    #university-tasks {
+        padding: 8px;
+    }
+
+    #university-tasks-form {
+        padding: 12px;
+    }
+
+    .university-task {
+        padding: 8px;
+    }
+}

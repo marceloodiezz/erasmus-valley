@@ -29,6 +29,11 @@ class GameOverManager {
         completeTrip: {
             comment: "Lo que iba a ser una escapada tranquila ha terminado en otra crisis Erasmus.",
             checkpoint: "Inicio del viaje"
+        },
+
+        finishUniversityTasks: {
+            comment: "Amanda ha agotado sus últimas neuronas intentando entregar los trabajos antes de Navidad.",
+            checkpoint: "Últimas entregas universitarias"
         }
     };
 

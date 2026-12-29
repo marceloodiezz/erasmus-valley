@@ -55,13 +55,7 @@ class Chapter4ApartmentController {
     // =====================================
 
     interactWithExit() {
-
-        // Bloqueo provisional hasta implementar
-        // las calles y la universidad del capítulo 4.
-        this.scene.dialog.open({
-            speaker: "Marcelo",
-            text: "El desplazamiento a la universidad estará disponible en el siguiente bloque de desarrollo."
-        });
+        this.leaveApartment();
     }
 
     // =====================================

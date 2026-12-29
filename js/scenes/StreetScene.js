@@ -77,7 +77,7 @@ class StreetScene extends Phaser.Scene {
         // =====================================
 
         this.friendsPresent =
-            this.chapter === 3 ||
+            [3, 4].includes(this.chapter) ||
             [
                 "firstPlan",
                 "chapter2Completed"
@@ -86,7 +86,7 @@ class StreetScene extends Phaser.Scene {
         if (this.friendsPresent) {
             this.createFriends();
 
-            if (this.chapter === 3) {
+            if ([3, 4].includes(this.chapter)) {
                 this.createMiguel();
             }
         } else {
@@ -149,7 +149,10 @@ class StreetScene extends Phaser.Scene {
         // CONTROLADORES DE MISIONES
         // =====================================
 
-        if (this.chapter === 3) {
+        if (this.chapter === 4) {
+            this.streetController =
+                new Chapter4StreetController(this);
+        } else if (this.chapter === 3) {
             this.streetController =
                 new Chapter3StreetController(this);
 
@@ -166,11 +169,11 @@ class StreetScene extends Phaser.Scene {
         // INTERACCIONES
         // =====================================
 
-        // Seleccionar las interacciones según
-        // el capítulo y el progreso de la partida.
         let interactions;
 
-        if (this.chapter === 3) {
+        if (this.chapter === 4) {
+            interactions = chapter4StreetInteractions;
+        } else if (this.chapter === 3) {
             interactions = chapter3StreetInteractions;
         } else if (this.friendsPresent) {
             interactions = [
