@@ -187,11 +187,14 @@ class ObjectiveManager {
             }
 
             if (
-                saveData.objective === "resolveWalletIncident" &&
-                !decisions.chapter4_wallet_lost
+                saveData.objective === "resolveWalletIncident"
             ) {
 
-                return "Comprueba tus pertenencias en el aeropuerto";
+                if (!decisions.chapter4_wallet_lost) {
+                    return "Dirígete a los mostradores de facturación";
+                }
+
+                return "Resuelve el imprevisto de la cartera";
             }
         }
 

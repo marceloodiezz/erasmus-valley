@@ -38,8 +38,8 @@ const chapter4AirportJourney = {
         },
 
         miguel: {
-            x: 550,
-            y: 410
+            x: 525,
+            y: 470
         }
     },
 

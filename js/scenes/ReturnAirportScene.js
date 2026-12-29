@@ -87,22 +87,30 @@ class ReturnAirportScene extends Phaser.Scene {
         // MIGUEL
         // =====================================
 
+        const decisions =
+            SaveManager.load()?.decisions ?? {};
+
+        const savedMiguel =
+            decisions.chapter4_airport_miguel_position;
+
         this.miguel = new NPC(
             this,
 
             "Miguel",
 
-            arrival.miguel.x,
+            savedMiguel?.x ?? arrival.miguel.x,
 
-            arrival.miguel.y,
+            savedMiguel?.y ?? arrival.miguel.y,
 
             "down"
         );
 
+        // Colisiones de Miguel con el escenario.
         this.physics.add.collider(
-            this.player.sprite,
 
-            this.miguel.sprite
+            this.miguel.sprite,
+
+            this.obstacles
         );
 
         // =====================================
@@ -139,37 +147,29 @@ class ReturnAirportScene extends Phaser.Scene {
         this.modalManagers = [];
 
         // =====================================
+        // CONTROLADORES DE MISIONES
+        // =====================================
+
+        this.airportController =
+            new ReturnAirportController(this);
+
+        // =====================================
         // INTERACCIONES
         // =====================================
 
-        const interactions = [
-            {
-                id: "miguel",
+        const interactions =
+            returnAirportInteractions.map(
+                interaction => ({
 
-                name: "Miguel",
+                    ...interaction,
 
-                x: arrival.miguel.x,
+                    hitbox: interaction.hitbox
 
-                y: arrival.miguel.y + 30,
+                        ? { ...interaction.hitbox }
 
-                promptX: arrival.miguel.x,
-
-                promptY: arrival.miguel.y - 50,
-
-                hitbox: {
-
-                    x: arrival.miguel.x,
-
-                    y: arrival.miguel.y,
-
-                    width: 60,
-
-                    height: 85
-                },
-
-                action: "Hablar"
-            }
-        ];
+                        : null
+                })
+            );
 
         this.interactionManager =
             new InteractionManager(
@@ -182,13 +182,19 @@ class ReturnAirportScene extends Phaser.Scene {
 
                 this.dialog,
 
-                {
-                    miguel: () => {
-
-                        this.interactWithMiguel();
-                    }
-                }
+                this.airportController.getHandlers()
             );
+
+        // Sincronizar la interacción con la
+        // posición recuperada de Miguel.
+        this.interactionManager.moveInteraction(
+
+            "miguel",
+
+            this.miguel.sprite.x,
+
+            this.miguel.sprite.y
+        );
 
         // =====================================
         // EVENTOS Y GUARDADO
@@ -202,8 +208,10 @@ class ReturnAirportScene extends Phaser.Scene {
             this
         );
 
+        // Guardar al entrar en el aeropuerto.
         this.saveProgress();
 
+        // Guardar al cerrar o recargar la página.
         this.handlePageHide = () => {
 
             const menu =
@@ -256,26 +264,12 @@ class ReturnAirportScene extends Phaser.Scene {
 
             this.dialog.destroy();
         });
-    }
 
-    // =====================================
-    // HABLAR CON MIGUEL
-    // =====================================
+        // =====================================
+        // RECUPERAR PROGRESO DEL AEROPUERTO
+        // =====================================
 
-    interactWithMiguel() {
-
-        this.miguel.facePlayer(
-            this.player
-        );
-
-        // Conversación provisional.
-        // Se ampliará durante el bloque 13.6.
-        this.dialog.open({
-
-            speaker: "Miguel",
-
-            text: "Ya hemos llegado. Vamos a comprobar que tienes todo antes de ir a facturar."
-        });
+        this.airportController.resumeProgress();
     }
 
     // =====================================
@@ -353,7 +347,19 @@ class ReturnAirportScene extends Phaser.Scene {
                 y: this.player.sprite.y
             },
 
-            decisions
+            decisions: {
+
+                // Conservar la posición de Miguel
+                // al guardar o recuperar la partida.
+                chapter4_airport_miguel_position: {
+
+                    x: this.miguel.sprite.x,
+
+                    y: this.miguel.sprite.y
+                },
+
+                ...decisions
+            }
         });
     }
 
@@ -362,9 +368,8 @@ class ReturnAirportScene extends Phaser.Scene {
     // =====================================
 
     handlePause() {
-
         this.player.resetMovement();
-
+        this.miguel.stop();
         this.interactionManager.reset(false);
     }
 
@@ -388,7 +393,10 @@ class ReturnAirportScene extends Phaser.Scene {
     // ACTUALIZACIÓN
     // =====================================
 
-    update() {
+    update(time, delta) {
+
+        // Actualizar el acompañamiento de Miguel.
+        this.airportController.updateCompanion(delta);
 
         if (SceneUtils.isGameplayBlocked(this)) {
 
