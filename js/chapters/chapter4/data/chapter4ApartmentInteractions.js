@@ -21,7 +21,7 @@ const chapter4ApartmentTexts = {
     },
 
     suitcase: {
-        action: "Examinar",
+        action: "Preparar maleta",
 
         speaker: "Amanda",
 

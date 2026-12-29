@@ -126,6 +126,10 @@ class ApartmentScene extends Phaser.Scene {
             this.apartmentController =
                 new Chapter4ApartmentController(this);
 
+            this.modalManagers = [
+                this.apartmentController.suitcase
+            ];
+
         } else {
 
             this.apartmentController =
@@ -208,6 +212,7 @@ class ApartmentScene extends Phaser.Scene {
                 this.handlePageHide
             );
 
+            this.apartmentController?.destroy?.();
             this.interactionManager.destroy();
             this.dialog.destroy();
         });
@@ -378,6 +383,7 @@ class ApartmentScene extends Phaser.Scene {
 
     handlePause() {
         this.player.resetMovement();
+        this.apartmentController?.suitcase?.close(false);
         this.interactionManager.reset(false);
     }
 

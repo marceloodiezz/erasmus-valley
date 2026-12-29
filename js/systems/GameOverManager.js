@@ -34,6 +34,14 @@ class GameOverManager {
         finishUniversityTasks: {
             comment: "Amanda ha agotado sus últimas neuronas intentando entregar los trabajos antes de Navidad.",
             checkpoint: "Últimas entregas universitarias"
+        },
+
+        packReturnSuitcase: {
+            comment:
+                "Amanda ha conseguido convertir las vacaciones de Navidad en una mudanza internacional.",
+
+            checkpoint:
+                "Preparar la maleta de vuelta"
         }
     };
 

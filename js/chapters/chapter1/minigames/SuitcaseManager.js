@@ -13,7 +13,9 @@
 
 class SuitcaseManager {
 
-    constructor(callbacks = {}) {
+    constructor(callbacks = {}, data = suitcaseData) {
+
+        this.data = data;
 
         this.onInvalid = callbacks.onInvalid ?? (() => {});
         this.onComplete = callbacks.onComplete ?? (() => {});
@@ -21,6 +23,10 @@ class SuitcaseManager {
 
         // Ventana principal.
         this.overlay = document.getElementById("suitcase-game");
+        // Cabecera del minijuego.
+        this.titleElement = document.getElementById("suitcase-title");
+        this.destinationElement = this.overlay.querySelector(".suitcase-destination");
+        this.maxWeightElement = document.getElementById("suitcase-max-weight");
         this.closeButton = document.getElementById("suitcase-close");
 
         // Báscula.
@@ -62,9 +68,23 @@ class SuitcaseManager {
     // =====================================
 
     open() {
+        if (this.isOpen()) {
+            return;
+        }
+
         this.selectedItems.clear();
         this.failedConfigurations.clear();
         this.finished = false;
+
+        // Adaptar la cabecera al capítulo.
+        this.titleElement.textContent =
+            this.data.title;
+
+        this.destinationElement.textContent =
+            this.data.subtitle;
+
+        this.maxWeightElement.textContent =
+            `/ ${this.data.maxWeight} kg`;
 
         this.confirmButton.textContent = "Cerrar maleta";
         this.confirmButton.disabled = false;
@@ -104,7 +124,7 @@ class SuitcaseManager {
             return;
         }
 
-        const item = suitcaseData.items.find(
+        const item = this.data.items.find(
             item => item.id === id
         );
 
@@ -132,7 +152,7 @@ class SuitcaseManager {
     }
 
     getSelectedItems() {
-        return suitcaseData.items.filter(item =>
+        return this.data.items.filter(item =>
             this.selectedItems.has(item.id)
         );
     }
@@ -147,7 +167,7 @@ class SuitcaseManager {
     }
 
     getMissingRequired() {
-        return suitcaseData.items.filter(item =>
+        return this.data.items.filter(item =>
             item.required && !this.selectedItems.has(item.id)
         );
     }
@@ -165,7 +185,7 @@ class SuitcaseManager {
     renderItems() {
         this.itemsElement.replaceChildren();
 
-        suitcaseData.items.forEach(item => {
+        this.data.items.forEach(item => {
 
             const selected = this.selectedItems.has(item.id);
 
@@ -191,8 +211,12 @@ class SuitcaseManager {
 
             const weight = this.formatWeight(item.weight);
 
+            const weightLabel = item.carryOn
+                ? "A mano"
+                : `${weight} kg`;
+
             details.textContent =
-                `${weight} kg · ${item.required ? "Obligatorio" : "Opcional"}`;
+                `${weightLabel} · ${item.required ? "Obligatorio" : "Opcional"}`;
 
             info.appendChild(name);
             info.appendChild(details);
@@ -217,7 +241,7 @@ class SuitcaseManager {
 
     updateWeight() {
         const weight = this.getTotalWeight();
-        const maxWeight = suitcaseData.maxWeight;
+        const maxWeight = this.data.maxWeight;
 
         this.weightElement.textContent = this.formatWeight(weight);
 
@@ -258,7 +282,7 @@ class SuitcaseManager {
 
     updateItemCount() {
         this.itemCountElement.textContent =
-            `${this.selectedItems.size} / ${suitcaseData.items.length} seleccionados`;
+            `${this.selectedItems.size} / ${this.data.items.length} seleccionados`;
     }
 
     formatWeight(weight) {
@@ -283,12 +307,12 @@ class SuitcaseManager {
             };
         }
 
-        if (weight > suitcaseData.maxWeight) {
+        if (weight > this.data.maxWeight) {
             return {
                 valid: false,
                 reason: "overweight",
                 excess: Math.round(
-                    (weight - suitcaseData.maxWeight) * 10
+                    (weight - this.data.maxWeight) * 10
                 ) / 10
             };
         }
@@ -317,7 +341,7 @@ class SuitcaseManager {
     }
     
     handleInvalid(result) {
-        const validation = suitcaseData.validation[result.reason];
+        const validation = this.data.validation[result.reason];
 
         // Mostrar el error y el comentario de Marcelo.
         this.setFeedback(
@@ -340,7 +364,7 @@ class SuitcaseManager {
 
         // Descontar salud mental.
         MentalHealthManager.damage(
-            suitcaseData.healthPenalty
+            this.data.healthPenalty
         );
 
         // Avisar a otros sistemas del error.
@@ -352,28 +376,43 @@ class SuitcaseManager {
     // =====================================
 
     complete(result) {
+        if (this.finished) {
+            return;
+        }
+
+        // Guardar el resultado antes de finalizar
+        // visualmente el minijuego.
+        const completed = this.onComplete({
+            items: [...result.items],
+
+            weight: result.weight
+        });
+
+        if (completed === false) {
+            this.setFeedback(
+                "No se pudo guardar el equipaje.",
+                "error"
+            );
+
+            return;
+        }
+
         this.finished = true;
 
-        const completion = suitcaseData.completion;
+        const completion = this.data.completion;
 
         this.setFeedback(
             `${completion.message} Peso final: ${this.formatWeight(result.weight)} kg.`,
             "success"
         );
 
-        this.hintElement.textContent = "Equipaje preparado";
+        this.hintElement.textContent =
+            "Equipaje preparado";
 
-        this.confirmButton.textContent = "Continuar";
+        this.confirmButton.textContent =
+            "Continuar";
 
-        // Actualizar las tarjetas para bloquear cambios.
         this.renderItems();
-
-        // Se conectará al guardado y los objetivos
-        // durante el paso 5.6.
-        this.onComplete({
-            items: [...result.items],
-            weight: result.weight
-        });
     }
 
     // =====================================
