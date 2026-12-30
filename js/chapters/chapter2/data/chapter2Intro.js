@@ -10,7 +10,7 @@ const chapter2Intro = {
     lines: [
         {
             speaker: "Marcelo",
-            text: "Primer día en Salerno. Amanda ha sobrevivido al Learning Agreement, a la maleta y al aeropuerto."
+            text: "Primer día en Salerno."
         },
         {
             speaker: "Amanda",
@@ -25,12 +25,8 @@ const chapter2Intro = {
             text: "Mierda."
         },
         {
-            speaker: "Marcelo",
-            text: "Pero tranquila, seguro que consigues llegar a la universidad. Aunque sea preguntando."
-        },
-        {
             speaker: "Amanda",
-            text: "Primero tendré que mirar a qué hora tengo clase..."
+            text: "Voy a mirar a qué hora tengo clase..."
         }
     ]
 };

@@ -5,7 +5,7 @@ const universityFriendsDialogue = [
     },
     {
         speaker: "Amanda",
-        text: "Bueno, he sobrevivido. Algo es algo."
+        text: "Bueno, para ser el primer día..."
     },
     {
         speaker: "Deva",
@@ -21,23 +21,15 @@ const universityFriendsDialogue = [
     },
     {
         speaker: "Pablo",
-        text: "Oye, ¿os apetece ir a tomar algo después de clase?"
+        text: "Oye, ¿os apetece ir a tomar algo?"
     },
     {
         speaker: "Deva",
-        text: "Por mí perfecto. Podemos avisar también a Lara."
+        text: "¡Sí! Podemos avisar también a Lara."
     },
     {
         speaker: "Amanda",
-        text: "Sí, vamos. Después de la clase de hoy me lo he ganado."
-    },
-    {
-        speaker: "Pablo",
-        text: "Pues quedamos luego en Salerno."
-    },
-    {
-        speaker: "Deva",
-        text: "¡Nos vemos luego!"
+        text: "Perfecto. Nos vemos luego en Salerno."
     }
 ];
 
@@ -62,20 +54,12 @@ const universityInteractions = [
 
         lines: [
             {
-                speaker: "Marcelo",
-                text: "Amanda consulta el tablón de anuncios de la universidad."
-            },
-            {
                 speaker: "Tablón de anuncios",
                 text: "Orario delle lezioni - Fisica - Aula 1."
             },
             {
                 speaker: "Amanda",
                 text: "Vale, Física en el aula 1. Es la de la izquierda."
-            },
-            {
-                speaker: "Amanda",
-                text: "A ver qué tal la primera clase."
             }
         ]
     },
@@ -260,10 +244,6 @@ const universityInteractions = [
             {
                 speaker: "Amanda",
                 text: "Grazie, professore. Arrivederci!"
-            },
-            {
-                speaker: "Marcelo",
-                text: "Primera clase de Física en Italia completada."
             }
         ]
     },
