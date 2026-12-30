@@ -114,6 +114,13 @@ class DolomitesScene extends Phaser.Scene {
         );
 
         // =====================================
+        // CONTROLADOR DE MISIONES
+        // =====================================
+
+        this.dolomitesController =
+            new DolomitesController(this);
+
+        // =====================================
         // INTERFACES BLOQUEANTES
         // =====================================
 
@@ -140,7 +147,7 @@ class DolomitesScene extends Phaser.Scene {
                 this.player,
                 interactions,
                 this.dialog,
-                this.getHandlers()
+                this.dolomitesController.getHandlers()
             );
 
         // =====================================
@@ -208,6 +215,12 @@ class DolomitesScene extends Phaser.Scene {
 
             this.dialog.destroy();
         });
+
+        // =====================================
+        // INTRODUCCIÓN DEL VIAJE
+        // =====================================
+
+        this.dolomitesController.showIntroduction();
     }
 
     // =====================================
@@ -238,30 +251,6 @@ class DolomitesScene extends Phaser.Scene {
                 this.obstacles
             );
         });
-    }
-
-    // =====================================
-    // INTERACCIONES CON LOS PERSONAJES
-    // =====================================
-
-    getHandlers() {
-
-        return Object.fromEntries(
-
-            dolomitesFriends.map(friend => [
-
-                friend.id,
-
-                interaction => {
-
-                    this[friend.id].facePlayer(
-                        this.player
-                    );
-
-                    this.dialog.open(interaction);
-                }
-            ])
-        );
     }
 
     // =====================================

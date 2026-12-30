@@ -168,6 +168,22 @@ class ObjectiveManager {
             }
         }
 
+        // Objetivos específicos de los Dolomitas.
+        if (
+            saveData.chapter === 3 &&
+            saveData.objective === "completeTrip" &&
+            saveData.scene === "DolomitesScene"
+        ) {
+
+            const tripObjective =
+                this.getDolomitesObjective(saveData);
+
+            if (tripObjective) {
+
+                return tripObjective;
+            }
+        }
+
         // =====================================
         // OBJETIVOS ESPECÍFICOS DEL CAPÍTULO 4
         // =====================================
@@ -322,6 +338,63 @@ class ObjectiveManager {
                 return "Regresa a Salerno";
 
             default:
+                return null;
+        }
+    }
+
+    // =====================================
+    // OBJETIVOS DE LOS DOLOMITAS
+    // =====================================
+
+    static getDolomitesObjective(saveData) {
+
+        const decisions =
+            saveData.decisions ?? {};
+
+        const stage =
+            decisions.chapter3_dolomites_stage ?? "route";
+
+        switch (stage) {
+
+            case "route":
+
+                return "Consulta el panel de rutas";
+
+            case "photos": {
+
+                const photos = Array.isArray(
+                    decisions.chapter3_dolomites_photos
+                )
+
+                    ? decisions.chapter3_dolomites_photos
+
+                    : [];
+
+                const completed =
+                    dolomitesPhotoSpots.filter(
+                        id => photos.includes(id)
+                    ).length;
+
+                const total =
+                    dolomitesPhotoSpots.length;
+
+                return `Fotografía los lugares de interés (${completed}/${total})`;
+            }
+
+            case "meeting":
+
+                return "Reúnete con tus amigos en el refugio";
+
+            case "postcard":
+
+                return "Completa la postal de los Dolomitas";
+
+            case "return":
+
+                return "Regresa a Salerno";
+
+            default:
+
                 return null;
         }
     }
