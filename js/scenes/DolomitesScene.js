@@ -124,7 +124,10 @@ class DolomitesScene extends Phaser.Scene {
         // INTERFACES BLOQUEANTES
         // =====================================
 
-        this.modalManagers = [];
+        this.modalManagers = [
+
+            this.dolomitesController.postcard
+        ];
 
         // =====================================
         // INTERACCIONES
@@ -221,6 +224,8 @@ class DolomitesScene extends Phaser.Scene {
             );
 
             this.npcMovement?.stopAll();
+
+            this.dolomitesController.destroy();
 
             this.interactionManager.destroy();
 
@@ -580,6 +585,8 @@ class DolomitesScene extends Phaser.Scene {
         this.player.resetMovement();
 
         this.npcMovement?.stopAll();
+
+        this.dolomitesController.postcard.close();
 
         this.interactionManager.reset(false);
     }

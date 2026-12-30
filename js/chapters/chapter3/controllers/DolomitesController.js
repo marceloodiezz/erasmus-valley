@@ -7,6 +7,13 @@ class DolomitesController {
         this.meetingStarted = false;
 
         this.meetingReady = false;
+
+        this.postcard = new SlidingPuzzleManager(
+
+            dolomitesPostcard,
+
+            state => this.savePostcardState(state)
+        );
     }
 
     // =====================================
@@ -211,15 +218,13 @@ class DolomitesController {
             return;
         }
 
-        // Preparar la postal.
-        if (this.getStage() === "postcard") {
+        // Preparar o consultar la postal.
+        if (
+            this.getStage() === "postcard" ||
+            this.getStage() === "return"
+        ) {
 
-            this.scene.dialog.open({
-
-                speaker: interaction.name,
-
-                text: "Vamos a preparar esa postal."
-            });
+            this.openPostcard();
 
             return;
         }
@@ -693,6 +698,9 @@ class DolomitesController {
 
         HUDManager.refresh();
 
+        // Abrir automáticamente el puzzle.
+        this.openPostcard();
+
         return true;
     }
 
@@ -720,6 +728,188 @@ class DolomitesController {
 
             this.startMeeting();
         }
+    }
+
+    // =====================================
+    // ABRIR PUZZLE DE LA POSTAL
+    // =====================================
+
+    openPostcard() {
+
+        if (
+            !this.isTripActive() ||
+            this.scene.dialog.isOpen() ||
+            this.postcard.isOpen()
+        ) {
+
+            return false;
+        }
+
+        const stage = this.getStage();
+
+        const decisions = this.getDecisions();
+
+        // Permitir también consultar la postal
+        // una vez completada.
+        if (
+            stage !== "postcard" &&
+
+            !(
+                stage === "return" &&
+                decisions.chapter3_dolomites_postcard_completed
+            )
+        ) {
+
+            return false;
+        }
+
+        this.scene.player.resetMovement();
+
+        this.scene.interactionManager.reset(false);
+
+        // Detener los controles táctiles.
+        this.scene.game.events.emit(
+            "interaction-open"
+        );
+
+        const opened = this.postcard.open(
+
+            decisions.chapter3_dolomites_postcard_state
+        );
+
+        if (!opened) {
+
+            alert(
+                "No se pudo recuperar el puzzle de la postal."
+            );
+        }
+
+        return opened;
+    }
+
+    // =====================================
+    // GUARDAR PROGRESO DE LA POSTAL
+    // =====================================
+
+    savePostcardState(state) {
+
+        const saveData = SaveManager.load();
+
+        if (
+            !saveData ||
+            !this.isTripActive() ||
+            this.getStage() !== "postcard" ||
+            !this.postcard.isValidState(state)
+        ) {
+
+            return false;
+        }
+
+        const solved =
+            this.postcard.isSolved(state.tiles);
+
+        // Guardar el tablero y los movimientos.
+        if (!solved) {
+
+            return this.scene.saveProgress({
+
+                chapter3_dolomites_postcard_state:
+                    state,
+
+                chapter3_dolomites_postcard_moves:
+                    state.moves
+            });
+        }
+
+        // Si está resuelto, completar la misión.
+        return this.completePostcard(state);
+    }
+
+    // =====================================
+    // COMPLETAR LA POSTAL
+    // =====================================
+
+    completePostcard(state) {
+
+        const saveData = SaveManager.load();
+
+        if (
+            !saveData ||
+            !this.isTripActive() ||
+            this.getStage() !== "postcard" ||
+            !this.postcard.isValidState(state) ||
+            !this.postcard.isSolved(state.tiles) ||
+            saveData.decisions.chapter3_dolomites_postcard_completed
+        ) {
+
+            return false;
+        }
+
+        // Recompensa de salud mental.
+        const health = MentalHealthManager.clamp(
+
+            saveData.mentalHealth +
+
+            dolomitesPostcard.reward
+        );
+
+        // Añadir la postal al inventario.
+        const inventory = [
+            ...saveData.inventory
+        ];
+
+        if (
+            !inventory.includes(
+                dolomitesPostcard.itemId
+            )
+        ) {
+
+            inventory.push(
+                dolomitesPostcard.itemId
+            );
+        }
+
+        // Guardar conjuntamente la recompensa,
+        // el inventario y el progreso del viaje.
+        const saved = SaveManager.save({
+
+            scene: "DolomitesScene",
+
+            player: {
+
+                x: this.scene.player.sprite.x,
+
+                y: this.scene.player.sprite.y
+            },
+
+            mentalHealth: health,
+
+            inventory,
+
+            decisions: {
+
+                chapter3_dolomites_postcard_state:
+                    state,
+
+                chapter3_dolomites_postcard_moves:
+                    state.moves,
+
+                chapter3_dolomites_postcard_completed:
+                    true,
+
+                chapter3_dolomites_stage:
+                    "return"
+            }
+        });
+
+        if (!saved) {
+
+            return false;
+        }
+
+        HUDManager.refresh();
+
+        return true;
     }
 
     // =====================================
@@ -774,16 +964,13 @@ class DolomitesController {
             return;
         }
 
-        // El puzzle se implementará
-        // durante el bloque 14.5.
-        if (stage === "postcard") {
+        // Preparar o consultar la postal.
+        if (
+            stage === "postcard" ||
+            stage === "return"
+        ) {
 
-            this.scene.dialog.open({
-
-                speaker: "Amanda",
-
-                text: "Es hora de preparar la postal de los Dolomitas."
-            });
+            this.openPostcard();
 
             return;
         }
@@ -839,5 +1026,14 @@ class DolomitesController {
                 this.interactWithRefuge(interaction);
             }
         };
+    }
+
+    // =====================================
+    // LIMPIEZA
+    // =====================================
+
+    destroy() {
+
+        this.postcard.destroy();
     }
 }
