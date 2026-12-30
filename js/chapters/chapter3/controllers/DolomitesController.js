@@ -12,7 +12,9 @@ class DolomitesController {
 
             dolomitesPostcard,
 
-            state => this.savePostcardState(state)
+            state => this.savePostcardState(state),
+
+            () => this.handlePostcardClose()
         );
     }
 
@@ -218,13 +220,18 @@ class DolomitesController {
             return;
         }
 
-        // Preparar o consultar la postal.
-        if (
-            this.getStage() === "postcard" ||
-            this.getStage() === "return"
-        ) {
+        // Preparar la postal.
+        if (this.getStage() === "postcard") {
 
             this.openPostcard();
+
+            return;
+        }
+
+        // Regresar a Salerno.
+        if (this.getStage() === "return") {
+
+            this.showReturnDialogue();
 
             return;
         }
@@ -913,6 +920,118 @@ class DolomitesController {
     }
 
     // =====================================
+    // CIERRE DEL PUZZLE
+    // =====================================
+
+    handlePostcardClose() {
+
+        const decisions = this.getDecisions();
+
+        // Si todavía no ha completado el puzzle,
+        // puede continuar explorando el escenario.
+        if (
+            this.getStage() !== "return" ||
+
+            !decisions.chapter3_dolomites_postcard_completed
+        ) {
+
+            return;
+        }
+
+        this.showReturnDialogue();
+    }
+
+    // =====================================
+    // CONVERSACIÓN DE REGRESO
+    // =====================================
+
+    showReturnDialogue() {
+
+        const decisions = this.getDecisions();
+
+        if (
+            !this.isTripActive() ||
+
+            this.getStage() !== "return" ||
+
+            !decisions.chapter3_dolomites_postcard_completed ||
+
+            this.scene.dialog.isOpen() ||
+
+            this.postcard.isOpen()
+        ) {
+
+            return false;
+        }
+
+        this.scene.player.resetMovement();
+
+        this.scene.interactionManager.reset(false);
+
+        // Detener los controles táctiles.
+        this.scene.game.events.emit(
+            "interaction-open"
+        );
+
+        this.scene.dialog.open(
+
+            dolomitesReturnDialogue,
+
+            () => {
+
+                this.finishTrip();
+            }
+        );
+
+        return true;
+    }
+
+    // =====================================
+    // COMPLETAR VIAJE
+    // =====================================
+
+    finishTrip() {
+
+        const decisions = this.getDecisions();
+
+        if (
+            !this.isTripActive() ||
+
+            this.getStage() !== "return" ||
+
+            !decisions.chapter3_dolomites_postcard_completed ||
+
+            TripManager.isCompleted("dolomites")
+        ) {
+
+            return false;
+        }
+
+        const completed = TripManager.finish(
+
+            this.scene,
+
+            "dolomites",
+
+            {
+
+                chapter3_dolomites_completed: true
+            }
+        );
+
+        if (!completed) {
+
+            alert(
+                "No se pudo guardar la finalización del viaje."
+            );
+
+            return false;
+        }
+
+        return true;
+    }
+
+    // =====================================
     // INTERACTUAR CON EL REFUGIO
     // =====================================
 
@@ -964,13 +1083,18 @@ class DolomitesController {
             return;
         }
 
-        // Preparar o consultar la postal.
-        if (
-            stage === "postcard" ||
-            stage === "return"
-        ) {
+        // Preparar la postal.
+        if (stage === "postcard") {
 
             this.openPostcard();
+
+            return;
+        }
+
+        // Regresar a Salerno.
+        if (stage === "return") {
+
+            this.showReturnDialogue();
 
             return;
         }

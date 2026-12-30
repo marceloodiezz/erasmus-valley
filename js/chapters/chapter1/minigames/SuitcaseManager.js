@@ -226,6 +226,20 @@ class SuitcaseManager {
             check.className = "suitcase-item-check";
             check.setAttribute("aria-hidden", "true");
 
+            // Imagen opcional del objeto.
+            if (item.image) {
+
+                const image = document.createElement("img");
+
+                image.src = item.image;
+
+                image.alt = "";
+
+                image.className = "suitcase-item-icon";
+
+                button.appendChild(image);
+            }
+
             button.appendChild(info);
             button.appendChild(check);
 

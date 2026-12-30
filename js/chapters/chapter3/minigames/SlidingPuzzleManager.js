@@ -1,10 +1,12 @@
 class SlidingPuzzleManager {
 
-    constructor(config, onSave) {
+    constructor(config, onSave, onClose = () => {}) {
 
         this.config = config;
 
         this.onSave = onSave;
+
+        this.onClose = onClose;
 
         this.size = config.size;
 
@@ -72,7 +74,7 @@ class SlidingPuzzleManager {
 
         this.handleClose = () => {
 
-            this.close();
+            this.close(true);
         };
 
         this.handleReset = () => {
@@ -114,7 +116,7 @@ class SlidingPuzzleManager {
 
                 event.preventDefault();
 
-                this.close();
+                this.close(true);
             }
         };
 
@@ -772,7 +774,9 @@ class SlidingPuzzleManager {
         );
     }
 
-    close() {
+    close(notify = false) {
+
+        const wasOpen = this.isOpen();
 
         this.element.classList.add("hidden");
 
@@ -783,6 +787,13 @@ class SlidingPuzzleManager {
         ) {
 
             document.activeElement.blur();
+        }
+
+        // Avisar al controlador únicamente cuando
+        // el jugador cierra el minijuego.
+        if (notify && wasOpen) {
+
+            this.onClose();
         }
     }
 

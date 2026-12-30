@@ -177,3 +177,38 @@ const dolomitesMeetingDialogue = {
         }
     ]
 };
+
+// =====================================
+// REGRESO A SALERNO
+// =====================================
+
+const dolomitesReturnDialogue = {
+
+    lines: [
+        {
+            speaker: "Amanda",
+
+            text: "¡Listo! Ya tenemos nuestra postal."
+        },
+        {
+            speaker: "Lara",
+
+            text: "Ha quedado bastante bien."
+        },
+        {
+            speaker: "Pablo",
+
+            text: "Bueno, ¿vamos volviendo?"
+        },
+        {
+            speaker: "Deva",
+
+            text: "Sí, que todavía nos queda un buen viaje."
+        },
+        {
+            speaker: "Marcelo",
+
+            text: "Tras un día entre montañas, lagos y fotografías, Amanda y sus amigos regresan a Salerno."
+        }
+    ]
+};
