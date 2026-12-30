@@ -14,6 +14,11 @@ const config = {
         pixelArt: true
     },
 
+    // El sonido se gestiona mediante AudioManager tras una interacción real.
+    audio: {
+        noAudio: true
+    },
+
     physics: {
         default: "arcade",
         arcade: {
@@ -30,6 +35,7 @@ const config = {
 
 const game = new Phaser.Game(config);
 const navigation = new GameNavigation(game);
+const audioManager = new AudioManager(game);
 
 // =====================================
 // ELEMENTOS GENERALES
@@ -229,6 +235,7 @@ game.events.once("destroy", () => {
         handleBrowserKeyDown
     );
 
+    audioManager.destroy();
     menuManager.destroy();
     gameOverManager.destroy();
     touchControls.destroy();

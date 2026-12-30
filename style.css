@@ -3729,3 +3729,24 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* CONTROL GENERAL DE SONIDO */
+
+#audio-toggle {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 31;
+    width: auto;
+    min-width: 0;
+    padding: 6px 12px;
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: nowrap;
+    touch-action: manipulation;
+}
+
+#audio-toggle[aria-pressed="false"] {
+    opacity: 0.82;
+}

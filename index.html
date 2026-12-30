@@ -7,11 +7,16 @@
 
     <title>Erasmus Valley: Salerno Edition</title>
 
+    <link rel="icon" type="image/png" href="assets/items/pasaporte_64x64.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <main id="game-container"></main>
+
+    <button id="audio-toggle" type="button" class="game-button"
+            aria-label="Activar o desactivar el sonido"
+            aria-pressed="true">Sonido: sí</button>
 
     <!-- Menú principal -->
     <section id="main-menu">
@@ -973,6 +978,7 @@
     <script src="js/systems/ChapterProgressManager.js"></script>
     <script src="js/systems/HUDManager.js"></script>
     <script src="js/systems/MentalHealthManager.js"></script>
+    <script src="js/systems/AudioManager.js"></script>
     <script src="js/systems/DialogManager.js"></script>
     <script src="js/systems/InteractionManager.js"></script>
     <script src="js/systems/ChapterJourneyManager.js"></script>
