@@ -167,6 +167,8 @@ class DolomitesController {
             return false;
         }
 
+        this.refreshPhotoInteractions();
+
         HUDManager.refresh();
 
         return true;
@@ -195,9 +197,16 @@ class DolomitesController {
 
     interactWithPhotoSpot(interaction) {
 
-        // Antes de comenzar la ruta debe
-        // consultar el panel informativo.
-        if (this.getStage() === "route") {
+        if (!this.isTripActive()) {
+            return;
+        }
+
+        const id = interaction.id;
+
+        const stage = this.getStage();
+
+        // Antes debe consultar el panel.
+        if (stage === "route") {
 
             this.scene.dialog.open({
 
@@ -209,9 +218,199 @@ class DolomitesController {
             return;
         }
 
-        // Las fotografías se implementarán
-        // durante el bloque 14.3.
-        this.scene.dialog.open(interaction);
+        // Evitar repetir fotografías.
+        if (this.getPhotos().includes(id)) {
+
+            this.scene.dialog.open({
+
+                speaker: "Amanda",
+
+                text: "Ya tengo una foto de este sitio."
+            });
+
+            return;
+        }
+
+        // Solo fotografiar durante esta misión.
+        if (stage !== "photos") {
+
+            this.scene.dialog.open(interaction);
+
+            return;
+        }
+
+        this.takePhoto(id);
+    }
+
+    // =====================================
+    // REALIZAR UNA FOTOGRAFÍA
+    // =====================================
+
+    takePhoto(id) {
+
+        if (
+            !this.isTripActive() ||
+            this.getStage() !== "photos" ||
+            !dolomitesPhotoSpots.includes(id)
+        ) {
+
+            return false;
+        }
+
+        const photos = this.getPhotos();
+
+        // Evitar registrar dos veces el mismo lugar.
+        if (photos.includes(id)) {
+
+            return false;
+        }
+
+        const photoDialogue =
+            dolomitesPhotoDialogues[id];
+
+        if (!photoDialogue) {
+
+            return false;
+        }
+
+        // Crear una copia del progreso.
+        const updatedPhotos = [
+            ...photos,
+            id
+        ];
+
+        // Comprobar si ha fotografiado
+        // todos los lugares de interés.
+        const completed =
+            dolomitesPhotoSpots.every(
+                spot => updatedPhotos.includes(spot)
+            );
+
+        // Guardar conjuntamente la fotografía
+        // y la nueva etapa del viaje.
+        const saved = this.scene.saveProgress({
+
+            chapter3_dolomites_photos:
+                updatedPhotos,
+
+            chapter3_dolomites_stage:
+                completed ? "meeting" : "photos"
+        });
+
+        if (!saved) {
+
+            alert(
+                "No se pudo guardar la fotografía."
+            );
+
+            return false;
+        }
+
+        // Detener el movimiento de Amanda.
+        this.scene.player.resetMovement();
+
+        // Efecto visual de cámara.
+        this.scene.cameras.main.flash(
+            160,
+            255,
+            255,
+            255
+        );
+
+        // Efecto sonoro.
+        AudioManager.instance?.playCameraShutter();
+
+        // Actualizar los indicadores.
+        this.refreshPhotoInteractions();
+
+        HUDManager.refresh();
+
+        // Preparar el diálogo de la fotografía.
+        const lines = [
+            ...photoDialogue.lines
+        ];
+
+        // Si ha completado la ruta, desbloquear
+        // automáticamente la siguiente misión.
+        if (completed) {
+
+            lines.push(
+                ...dolomitesPhotosCompleted
+            );
+        }
+
+        this.scene.dialog.open({
+            lines
+        });
+
+        return true;
+    }
+
+    // =====================================
+    // ACTUALIZAR INTERACCIONES FOTOGRÁFICAS
+    // =====================================
+
+    refreshPhotoInteractions() {
+
+        const manager =
+            this.scene.interactionManager;
+
+        if (!manager) {
+
+            return;
+        }
+
+        const photos = this.getPhotos();
+
+        const stage = this.getStage();
+
+        dolomitesPhotoSpots.forEach(id => {
+
+            const interaction =
+                manager.interactions.find(
+                    item => item.id === id
+                );
+
+            if (!interaction) {
+
+                return;
+            }
+
+            // Lugar ya fotografiado.
+            if (photos.includes(id)) {
+
+                interaction.label =
+                    `${interaction.name} ✓`;
+
+                interaction.action =
+                    "Examinar";
+
+                return;
+            }
+
+            // Fotografía pendiente.
+            if (stage === "photos") {
+
+                interaction.label =
+                    dolomitesPhotoDialogues[id].label;
+
+                interaction.action =
+                    "Fotografiar";
+
+                return;
+            }
+
+            // Antes de consultar la ruta.
+            interaction.label =
+                interaction.name;
+
+            interaction.action =
+                "Examinar";
+        });
+
+        // Regenerar el indicador en la
+        // siguiente actualización.
+        manager.reset(false);
     }
 
     // =====================================

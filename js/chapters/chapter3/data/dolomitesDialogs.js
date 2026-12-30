@@ -75,3 +75,66 @@ const dolomitesPhotoSpots = [
     "lake",
     "viewpoint"
 ];
+
+// =====================================
+// FOTOGRAFÍAS DE LOS DOLOMITAS
+// =====================================
+
+const dolomitesPhotoDialogues = {
+
+    bridge: {
+
+        label: "Fotografiar puente",
+
+        lines: [
+            {
+                speaker: "Amanda",
+
+                text: "Primera candidata para el álbum de los Dolomitas."
+            }
+        ]
+    },
+
+    lake: {
+
+        label: "Fotografiar lago",
+
+        lines: [
+            {
+                speaker: "Amanda",
+
+                text: "Qué bonito es esto. Seguro que queda genial en la postal."
+            }
+        ]
+    },
+
+    viewpoint: {
+
+        label: "Fotografiar mirador",
+
+        lines: [
+            {
+                speaker: "Amanda",
+
+                text: "Solo por estas vistas ya ha merecido la pena venir."
+            }
+        ]
+    }
+};
+
+// =====================================
+// RUTA FOTOGRÁFICA COMPLETADA
+// =====================================
+
+const dolomitesPhotosCompleted = [
+    {
+        speaker: "Amanda",
+
+        text: "¡Listo! Ya tengo las tres fotos."
+    },
+    {
+        speaker: "Amanda",
+
+        text: "Voy a reunirme con los demás en el refugio."
+    }
+];

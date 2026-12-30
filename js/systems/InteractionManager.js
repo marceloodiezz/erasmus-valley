@@ -72,7 +72,9 @@ class InteractionManager {
         ).matches;
 
         this.actionButton.replaceChildren(
-            document.createTextNode(interaction.name)
+            document.createTextNode(
+                interaction.label ?? interaction.name
+            )
         );
 
         if (!isTouchDevice) {

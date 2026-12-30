@@ -421,6 +421,110 @@ class AudioManager {
     }
 
     // =====================================
+    // EFECTO DE OBTURADOR DE CÁMARA
+    // =====================================
+
+    playCameraShutter() {
+
+        if (
+            !this.isReady() ||
+            !this.noise
+        ) {
+
+            return;
+        }
+
+        const context = this.context;
+
+        const now = context.currentTime;
+
+        // Dos pequeños sonidos mecánicos.
+        const pulses = [
+            {
+                delay: 0,
+
+                duration: 0.035,
+
+                frequency: 2200,
+
+                volume: 0.22
+            },
+            {
+                delay: 0.055,
+
+                duration: 0.045,
+
+                frequency: 1400,
+
+                volume: 0.15
+            }
+        ];
+
+        pulses.forEach(pulse => {
+
+            const start =
+                now + pulse.delay;
+
+            const end =
+                start + pulse.duration;
+
+            const source =
+                context.createBufferSource();
+
+            const filter =
+                context.createBiquadFilter();
+
+            const gain =
+                context.createGain();
+
+            source.buffer = this.noise;
+
+            filter.type = "bandpass";
+
+            filter.frequency.value =
+                pulse.frequency;
+
+            filter.Q.value = 0.8;
+
+            gain.gain.setValueAtTime(
+                0,
+                start
+            );
+
+            gain.gain.linearRampToValueAtTime(
+                pulse.volume,
+                start + 0.003
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                end
+            );
+
+            source.connect(filter);
+
+            filter.connect(gain);
+
+            gain.connect(this.effectsGain);
+
+            source.onended = () => {
+
+                source.disconnect();
+
+                filter.disconnect();
+
+                gain.disconnect();
+            };
+
+            source.start(
+                start,
+                0,
+                pulse.duration
+            );
+        });
+    }
+
+    // =====================================
     // VOCES DE LOS PERSONAJES
     // =====================================
 

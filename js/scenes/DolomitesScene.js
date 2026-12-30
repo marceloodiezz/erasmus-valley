@@ -149,6 +149,9 @@ class DolomitesScene extends Phaser.Scene {
                 this.dialog,
                 this.dolomitesController.getHandlers()
             );
+        
+        // Recuperar el estado de las fotografías.
+        this.dolomitesController.refreshPhotoInteractions();
 
         // =====================================
         // EVENTOS Y GUARDADO
