@@ -324,12 +324,27 @@ class Chapter4ApartmentController {
             });
         }
 
-        if (items.includes("amalfiSouvenir")) {
+        // =====================================
+        // RECUERDOS DE LOS VIAJES
+        // =====================================
 
+        const hasAmalfiSouvenir =
+            items.includes("amalfiSouvenir");
+
+        const hasDolomitesPostcard =
+            items.includes("dolomitesPostcard");
+
+        if (
+            hasAmalfiSouvenir ||
+            hasDolomitesPostcard
+        ) {
             lines.push({
                 speaker: "Amanda",
-
-                text: "Y llevo también un recuerdo de nuestro viaje a Amalfi."
+                text: hasAmalfiSouvenir && hasDolomitesPostcard
+                    ? "También me llevo los recuerdos de los viajes."
+                    : hasDolomitesPostcard
+                        ? "Y la postal de los Dolomitas."
+                        : "Y un recuerdo de Amalfi."
             });
         }
 

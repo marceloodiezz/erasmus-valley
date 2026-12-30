@@ -26,6 +26,10 @@ class SceneRegistry {
             sceneClass: AmalfiScene
         },
         {
+            key: "DolomitesScene",
+            sceneClass: DolomitesScene
+        },
+        {
             key: "ReturnAirportScene",
             sceneClass: ReturnAirportScene
         },

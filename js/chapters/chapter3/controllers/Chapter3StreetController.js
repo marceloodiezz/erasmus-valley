@@ -173,7 +173,11 @@ class Chapter3StreetController {
             id: destination.id,
             text: destination.name,
             speaker: "Amanda",
-            response: `¡Vamos a ${destination.name}!`
+            response: destination.id === "amalfi"
+                ? "¡Vamos a la Costa Amalfitana!"
+                : destination.id === "dolomites"
+                    ? "¡Vamos a los Dolomitas!"
+                    : `¡Vamos a ${destination.name}!`
         }));
 
         choices.push({
@@ -310,9 +314,11 @@ class Chapter3StreetController {
             },
             {
                 speaker: "Deva",
-                text: lastTrip
-                    ? `Me ha encantado el viaje a ${lastTrip.name}.`
-                    : "Me ha encantado el viaje."
+                text: lastTrip?.id === "amalfi"
+                    ? "Me ha encantado la Costa Amalfitana."
+                    : lastTrip?.id === "dolomites"
+                        ? "Me han encantado los Dolomitas."
+                        : "Me ha encantado el viaje."
             }
         ];
 
@@ -465,10 +471,15 @@ class Chapter3StreetController {
 
         const decisions = SaveManager.load()?.decisions ?? {};
 
+        const completedTrips =
+            TripManager.getCompleted();
+
         const lines = [
             {
                 speaker: "Miguel",
-                text: "Bueno, ¿qué? ¿Ha merecido la pena el viaje?"
+                text: completedTrips.length > 1
+                    ? "Menudas escapadas nos hemos pegado estos días."
+                    : "Bueno, ¿qué? ¿Ha merecido la pena el viaje?"
             },
             {
                 speaker: "Amanda",

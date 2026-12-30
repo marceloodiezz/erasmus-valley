@@ -878,6 +878,137 @@
 
     </section>
 
+    <!-- =====================================
+        MINIJUEGO: POSTAL DE LOS DOLOMITAS
+        ===================================== -->
+
+    <section
+        id="sliding-puzzle"
+        class="hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sliding-puzzle-title"
+    >
+
+        <div class="suitcase-window sliding-puzzle-window">
+
+            <!-- Cabecera -->
+
+            <header class="suitcase-header">
+
+                <div>
+
+                    <span class="suitcase-destination">
+                        EUROTRIP · DOLOMITAS
+                    </span>
+
+                    <h2 id="sliding-puzzle-title">
+                        Postal de los Dolomitas
+                    </h2>
+
+                </div>
+
+                <button
+                    id="sliding-puzzle-close"
+                    type="button"
+                    aria-label="Cerrar puzzle"
+                >
+                    ×
+                </button>
+
+            </header>
+
+            <!-- Contenido -->
+
+            <div class="sliding-puzzle-body">
+
+                <!-- Tablero -->
+
+                <div
+                    id="sliding-puzzle-board"
+                    role="group"
+                    aria-label="Tablero del puzzle"
+                ></div>
+
+                <!-- Controles -->
+
+                <aside class="sliding-puzzle-controls">
+
+                    <p class="sliding-puzzle-instructions">
+                        Desliza las piezas hacia el espacio
+                        vacío hasta completar la imagen.
+                    </p>
+
+                    <!-- Contador -->
+
+                    <div class="sliding-puzzle-stats">
+
+                        <span>Movimientos</span>
+
+                        <strong id="sliding-puzzle-moves">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <!-- Referencia -->
+
+                    <button
+                        id="sliding-puzzle-reference-button"
+                        class="game-button"
+                        type="button"
+                        aria-expanded="false"
+                    >
+                        Ver referencia
+                    </button>
+
+                    <div
+                        id="sliding-puzzle-reference"
+                        class="hidden"
+                    >
+
+                        <img
+                            id="sliding-puzzle-reference-image"
+                            alt="Postal original de los Dolomitas"
+                        >
+
+                    </div>
+
+                    <!-- Reiniciar -->
+
+                    <button
+                        id="sliding-puzzle-reset"
+                        class="game-button"
+                        type="button"
+                    >
+                        Reiniciar
+                    </button>
+
+                    <!-- Resultado -->
+
+                    <p
+                        id="sliding-puzzle-feedback"
+                        aria-live="polite"
+                    ></p>
+
+                    <!-- Continuar -->
+
+                    <button
+                        id="sliding-puzzle-continue"
+                        class="game-button hidden"
+                        type="button"
+                    >
+                        Continuar
+                    </button>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </section>
+
     <!-- Botón temporal para volver al menú -->
     <button id="back-menu" class="game-button hidden">
         Volver al menú
@@ -1034,6 +1165,10 @@
     <script src="js/chapters/chapter3/data/chapter3StreetInteractions.js"></script>
     <script src="js/chapters/chapter3/data/tripDestinations.js"></script>
     <script src="js/chapters/chapter3/data/amalfiInteractions.js"></script>
+    <script src="js/chapters/chapter3/data/dolomitesInteractions.js"></script>
+    <script src="js/chapters/chapter3/data/dolomitesDialogs.js"></script>
+    <script src="js/chapters/chapter3/data/dolomitesMeeting.js"></script>
+    <script src="js/chapters/chapter3/data/dolomitesPostcard.js"></script>
     <script src="js/chapters/chapter3/data/amalfiBudget.js"></script>
     <script src="js/chapters/chapter3/data/amalfiMiguelDialogue.js"></script>
     <script src="js/chapters/chapter3/data/amalfiPatrols.js"></script>
@@ -1043,10 +1178,12 @@
     <!-- Minijuegos del capítulo 3 -->
     <script src="js/chapters/chapter3/minigames/AmalfiBudgetManager.js"></script>
     <script src="js/chapters/chapter3/minigames/AmalfiReturnManager.js"></script>
+    <script src="js/chapters/chapter3/minigames/SlidingPuzzleManager.js"></script>
 
     <!-- Controladores del capítulo 3 -->
     <script src="js/chapters/chapter3/controllers/Chapter3StreetController.js"></script>
     <script src="js/chapters/chapter3/controllers/AmalfiController.js"></script>
+    <script src="js/chapters/chapter3/controllers/DolomitesController.js"></script>
     <script src="js/chapters/chapter3/controllers/Chapter3EndingController.js"></script>
 
     <!-- Manejadores del capítulo 3 -->
@@ -1087,6 +1224,7 @@
     <script src="js/scenes/StreetScene.js"></script>
     <script src="js/scenes/UniversityScene.js"></script>
     <script src="js/scenes/AmalfiScene.js"></script>
+    <script src="js/scenes/DolomitesScene.js"></script>
     <script src="js/scenes/ReturnAirportScene.js"></script>
     <script src="js/scenes/HomecomingScene.js"></script>
 

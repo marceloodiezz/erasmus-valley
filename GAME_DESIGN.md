@@ -35,7 +35,7 @@ El desarrollo es incremental: cada funcionalidad se implementa, prueba y ajusta 
 
 La prioridad es terminar una historia completa de principio a fin.
 
-La primera versión incluye un viaje completamente jugable a la Costa Amalfitana. El resto de destinos podrán incorporarse posteriormente sin modificar la estructura principal del capítulo 3.
+La versión actual incluye dos viajes completamente jugables: la Costa Amalfitana y los Dolomitas. Se pueden realizar en cualquier orden; los demás destinos podrán incorporarse sin modificar la estructura principal del capítulo 3.
 
 No se pretende implementar un mundo abierto, un sistema de combate, una simulación económica global ni un sistema complejo de relaciones.
 
@@ -325,7 +325,7 @@ Se muestra el resultado del capítulo y se desbloquea Eurotrip.
 
 **Estado: completado.**
 
-**Escenarios principales:** piso de Amanda, calles de Salerno y Costa Amalfitana.
+**Escenarios principales:** piso de Amanda, calles de Salerno, Costa Amalfitana y Dolomitas.
 
 **Objetivo:** disfrutar del Erasmus, viajar con los amigos y desarrollar la relación con Miguel.
 
@@ -346,7 +346,7 @@ El jugador puede seleccionar entre los destinos que estén disponibles y que tod
 | Destino | Identificador | Estado |
 | --- | --- | --- |
 | Costa Amalfitana | amalfi | Implementado |
-| Dolomitas | dolomites | Pendiente |
+| Dolomitas | dolomites | Implementado |
 | Albania | albania | Pendiente |
 | Budapest | budapest | Pendiente |
 | Bratislava | bratislava | Pendiente |
@@ -480,19 +480,35 @@ Si quedan destinos disponibles, Amanda puede decidir entre:
 - Organizar otro viaje.
 - Quedarse tranquilamente en Salerno.
 
-Actualmente, al existir únicamente un destino implementado, la historia continúa con la segunda opción.
+Si queda un destino disponible, ambos planes están disponibles; cuando los dos viajes se han completado, la historia continúa en Salerno.
 
 ### 6.9. Último encuentro con Miguel
 
 Amanda vuelve a reunirse con Miguel en Salerno.
 
-La conversación recupera el tono elegido en el mirador. El plan futuro se conserva para la despedida de Miguel en el capítulo 4.
+La conversación se adapta al número de viajes realizados. Si se visitó Amalfi, puede recuperar el tono elegido en el mirador; el plan futuro se conserva para la despedida de Miguel en el capítulo 4.
 
 ### 6.10. Final del capítulo
 
 Se registra la finalización de Eurotrip y se muestra la salud mental restante.
 
 El capítulo 4 queda desbloqueado y puede iniciarse desde la pantalla de capítulo completado.
+
+---
+
+### 6.11. Viaje a los Dolomitas
+
+**Escenario:** DolomitesScene (960 × 576).
+
+1. Consultar el panel de rutas.
+2. Fotografiar el puente, el lago y el mirador en cualquier orden. Las fotografías se guardan y no se pueden duplicar.
+3. Reunirse con Lara, Deva, Pablo y Miguel en el refugio. Los NPC recorren sus propias rutas y esperan a Amanda.
+4. Reconstruir la postal mediante un puzle deslizante de 3 × 3, con ocho piezas móviles, un hueco, referencia visual y contador de movimientos.
+5. Regresar a Salerno después de la conversación final.
+
+El tablero parte de una configuración resoluble generada mediante movimientos válidos. Se guarda el tablero inicial, el actual y el número de movimientos; reiniciar recupera la configuración inicial. Resolverlo concede una sola vez 5 puntos de salud mental (máximo 100) y añade dolomitesPostcard al inventario. No hay límite de tiempo.
+
+Las etapas son route, photos, meeting, postcard, return y completed. Se recupera el progreso guardado al recargar la página.
 
 ---
 
@@ -560,6 +576,7 @@ Se reutiliza SuitcaseManager con una configuración específica para el regreso 
 - Objetos opcionales: regalos, productos italianos y ropa comprada en Italia.
 - Pueden reaparecer objetos seleccionados en el capítulo 1.
 - El recuerdo de Amalfi está disponible si se adquirió durante el viaje.
+- La postal de Dolomitas es un objeto opcional de 0,1 kg con icono propio si se completó el viaje y se obtuvo la postal.
 
 Los intentos inválidos restan 5 puntos de salud mental; una misma combinación incorrecta no se penaliza dos veces durante la sesión de la prueba. El equipaje de regreso se almacena por separado para no modificar el inventario original.
 
@@ -670,9 +687,7 @@ TripManager mantiene un registro de destinos seleccionados y completados.
 
 Los destinos ya completados no vuelven a ofrecerse durante la misma partida.
 
-Cuando existan varios destinos disponibles, será posible realizar nuevas escapadas antes de finalizar Eurotrip.
-
-La ampliación prioritaria, una vez terminada la historia principal, será Dolomitas.
+Actualmente están disponibles Amalfi y Dolomitas. Tras completar el primero se puede elegir el segundo o quedarse en Salerno. Los viajes completados se excluyen de la selección y se conservan al avanzar al capítulo 4.
 
 ---
 
@@ -725,7 +740,7 @@ Clave de LocalStorage:
 erasmus-valley-checkpoint
 ```
 
-Permite recuperar una misión tras Erasmus Over sin reiniciar toda la aventura.
+Permite recuperar una misión tras Erasmus Over sin reiniciar toda la aventura. Ambos viajes crean su checkpoint al llegar al destino y comprueban su identidad al recargar, sin sustituir el punto de control inicial. El checkpoint del segundo viaje conserva el progreso del primero.
 
 ### 9.3. Decisiones relevantes
 
@@ -744,6 +759,12 @@ Permite recuperar una misión tras Erasmus Over sin reiniciar toda la aventura.
 | chapter3_miguel_future_plan | Plan futuro elegido |
 | chapter3_amalfi_return_progress | Progreso de la contrarreloj |
 | chapter3_amalfi_return_result | Resultado del regreso |
+| chapter3_dolomites_stage | Etapa del viaje a Dolomitas |
+| chapter3_dolomites_photos | Lugares fotografiados |
+| chapter3_dolomites_friends_arrived | Amigos reunidos en el refugio |
+| chapter3_dolomites_postcard_state | Tablero inicial, tablero actual y movimientos |
+| chapter3_dolomites_postcard_completed / chapter3_dolomites_postcard_moves | Resultado de la postal |
+| chapter3_dolomites_completed | Finalización del viaje |
 | chapter3_next_plan | Decisión de viajar o quedarse en Salerno |
 | chapter4_university_completed | Entregas universitarias completadas |
 | chapter4_university_attempts | Intentos de entrega |
@@ -785,6 +806,8 @@ Permite recuperar una misión tras Erasmus Over sin reiniciar toda la aventura.
 | Llevar libros de Física | Pista adicional en las últimas entregas universitarias |
 | Seleccionar objetos en la maleta inicial | Determinados objetos pueden incluirse en la maleta de vuelta |
 | Comprar un recuerdo de Amalfi | Objeto opcional en la maleta de vuelta |
+| Completar la postal de Dolomitas | +5 de salud mental y postal opcional en la maleta de vuelta |
+| Completar viajes | Los destinos visitados se mencionan en el diálogo final |
 | Elegir cómo despedirse de Miguel | Personaliza el mensaje al llegar a Asturias |
 
 Los capítulos posteriores consultan estas decisiones sin modificar los sistemas que las generaron.
@@ -824,6 +847,7 @@ El estado de cada misión debe permitir:
 | StreetScene | Calles de Salerno |
 | UniversityScene | Universidad |
 | AmalfiScene | Costa Amalfitana |
+| DolomitesScene | Dolomitas |
 | ReturnAirportScene | Aeropuerto de vuelta decorado de Navidad |
 | HomecomingScene | Habitación de Amanda en Asturias decorada de Navidad |
 
@@ -839,9 +863,9 @@ La compatibilidad definitiva con dispositivos móviles se comprobará durante la
 
 ### 10.4. Audio
 
-La incorporación de música y efectos de sonido se considera una mejora opcional.
+AudioManager gestiona Web Audio tras una interacción real del jugador. La música se reproduce en bucle y cambia según el escenario; su volumen baja durante los diálogos. Las pistas MP3 están en assets/audio/music/ (interiores, salerno, aeropuerto, navidad y dolomitas).
 
-No es un requisito para completar la historia principal.
+El juego incluye voces estilizadas mediante bancos de sílabas, pasos, clics, obturador de cámara y confirmación de la postal. El sonido de la pieza se reproduce solo cuando se guarda un movimiento válido. La preferencia de silencio se guarda de forma independiente de la partida.
 
 ---
 
@@ -864,6 +888,9 @@ El proyecto no requiere backend, base de datos ni proceso de compilación.
 ```text
 erasmus-valley/
 ├── assets/
+│   ├── audio/
+│   │   ├── music/
+│   │   └── voices/
 │   ├── items/
 │   ├── maps/
 │   │   ├── chapter1/
@@ -947,6 +974,7 @@ Contienen funcionalidades reutilizables e independientes de los capítulos.
 | ChapterCompleteManager | Pantallas de capítulo completado |
 | TouchControls | Controles táctiles |
 | SceneUtils | Utilidades comunes para escenarios |
+| AudioManager | Música, voces, efectos y preferencia de sonido |
 
 ### 11.5. Componentes de Eurotrip
 
@@ -957,6 +985,8 @@ Contienen funcionalidades reutilizables e independientes de los capítulos.
 | AmalfiController | Desarrollo del viaje a la Costa Amalfitana |
 | AmalfiBudgetManager | Minijuego de planificación económica |
 | AmalfiReturnManager | Contrarreloj y resultado del regreso |
+| DolomitesController | Ruta fotográfica, reunión, postal y regreso |
+| SlidingPuzzleManager | Puzle deslizante con estado persistente |
 | Chapter3EndingController | Finalización del capítulo 3 |
 
 ### 11.6. Componentes de Operación Navidad
@@ -1059,11 +1089,11 @@ Contienen funcionalidades reutilizables e independientes de los capítulos.
 
 ### Ampliaciones opcionales
 
-- [ ] Viaje a Dolomitas.
+- [x] Viaje a Dolomitas.
 - [ ] Viaje a Albania.
 - [ ] Viaje a Budapest.
 - [ ] Viaje a Bratislava.
-- [ ] Música y efectos de sonido.
+- [x] Música y base de efectos de sonido.
 - [ ] Mejoras visuales y narrativas adicionales.
 
 ---
@@ -1106,6 +1136,16 @@ Contienen funcionalidades reutilizables e independientes de los capítulos.
 - [x] Registro del viaje completado.
 - [x] Finalización del capítulo.
 
+### Dolomitas
+
+- [x] Selección y llegada al destino.
+- [x] Panel de rutas y fotografías.
+- [x] Desplazamiento de los amigos al refugio.
+- [x] Puzle deslizante, reinicio y guardado.
+- [x] Recompensa única y regreso a Salerno.
+- [x] Integración con la selección de viajes y la maleta de vuelta.
+- [ ] Verificación final de música, efectos y controles táctiles.
+
 ### Operación Navidad
 
 - [x] Introducción y acceso a la universidad.
@@ -1145,7 +1185,9 @@ Las comprobaciones marcadas como completadas corresponden a las funcionalidades 
 - feature/chapter-1: desarrollo del capítulo 1.
 - feature/chapter-2: desarrollo del capítulo 2.
 - feature/chapter-3: desarrollo del capítulo 3.
-- feature/chapter-4: desarrollo del capítulo 4, completado y pendiente de integración en main.
+- feature/chapter-4: desarrollo del capítulo 4, integrado en main.
+- feature/audio: música y efectos de sonido, integrada en main.
+- feature/dolomites: ampliación de Eurotrip, pendiente de integración en main.
 
 Cada rama de desarrollo se integra en main una vez completadas y comprobadas sus funcionalidades.
 
@@ -1165,6 +1207,8 @@ El capítulo 4 incorpora:
 - assets/items/pasaporte_64x64.png
 - Cuatro sprites de Amanda con equipaje en assets/sprites/luggage/.
 
+Dolomitas incorpora assets/maps/chapter3/dolomitas.png, assets/items/dolomites_postcard.png (768 × 768) y assets/items/dolomites_postcard_64x64.png (icono).
+
 Los recursos son PNG. Los fotogramas de las animaciones de Amanda y las imágenes de los objetos son de 64 × 64 píxeles.
 
 En caso de incorporar recursos externos, se comprobarán sus licencias y se documentará su atribución cuando corresponda.
@@ -1180,14 +1224,17 @@ En caso de incorporar recursos externos, se comprobarán sus licencias y se docu
 | Capítulo 2 — Supervivencia: Primeros días | Completado |
 | Capítulo 3 — Eurotrip | Completado |
 | Costa Amalfitana | Completada |
-| Destinos adicionales | Pendientes |
+| Dolomitas | Completada |
+| Albania, Budapest y Bratislava | Pendientes |
+| Música y efectos de sonido | Implementados |
 | Capítulo 4 — Operación Navidad | Completado |
 | Final narrativo y pantalla de finalización | Implementados |
 | Revisión narrativa de los cuatro capítulos | Completada |
-| Integración de feature/chapter-4 en main | Pendiente |
+| Integración de feature/chapter-4 y feature/audio en main | Completada |
+| Integración de feature/dolomites en main | Pendiente |
 | Pruebas finales | Pendientes |
 | Publicación definitiva | Pendiente |
 
-La historia principal de Erasmus Valley está implementada de principio a fin en la rama feature/chapter-4. La prioridad actual es realizar una partida completa, comprobar la estabilidad de la versión final e integrarla en main para su publicación definitiva.
+La historia principal y el sistema de sonido están integrados en main. La ampliación de Dolomitas se encuentra en feature/dolomites, a falta de las pruebas finales de audio y de su integración en main.
 
 Los viajes adicionales y otras ampliaciones se desarrollarán posteriormente, siempre que quede tiempo disponible.

@@ -8,7 +8,7 @@ class AudioManager {
         UniversityScene: "interiores",
         StreetScene: "salerno",
         AmalfiScene: "salerno",
-        DolomitesScene: "salerno",
+        DolomitesScene: "dolomitas",
         AirportScene: "aeropuerto",
         ReturnAirportScene: "aeropuerto",
         HomecomingScene: "navidad"
@@ -81,7 +81,8 @@ class AudioManager {
                 !button.disabled &&
                 button.id !== "audio-toggle" &&
                 button.id !== "dialog-close" &&
-                !button.classList.contains("dialog-choice")
+                !button.classList.contains("dialog-choice") &&
+                !button.classList.contains("sliding-puzzle-piece")
             ) {
                 this.playClick();
             }
@@ -418,6 +419,119 @@ class AudioManager {
             "sine",
             250
         );
+    }
+
+    playPuzzleComplete() {
+        if (!this.isReady()) return;
+
+        const now = this.context.currentTime;
+
+        this.tone(now, 520, 0.12, 0.055, "sine");
+        this.tone(now + 0.095, 780, 0.19, 0.055, "sine");
+    }
+
+    // =====================================
+    // EFECTO DE OBTURADOR DE CÁMARA
+    // =====================================
+
+    playCameraShutter() {
+
+        if (
+            !this.isReady() ||
+            !this.noise
+        ) {
+
+            return;
+        }
+
+        const context = this.context;
+
+        const now = context.currentTime;
+
+        // Dos pequeños sonidos mecánicos.
+        const pulses = [
+            {
+                delay: 0,
+
+                duration: 0.035,
+
+                frequency: 2200,
+
+                volume: 0.22
+            },
+            {
+                delay: 0.055,
+
+                duration: 0.045,
+
+                frequency: 1400,
+
+                volume: 0.15
+            }
+        ];
+
+        pulses.forEach(pulse => {
+
+            const start =
+                now + pulse.delay;
+
+            const end =
+                start + pulse.duration;
+
+            const source =
+                context.createBufferSource();
+
+            const filter =
+                context.createBiquadFilter();
+
+            const gain =
+                context.createGain();
+
+            source.buffer = this.noise;
+
+            filter.type = "bandpass";
+
+            filter.frequency.value =
+                pulse.frequency;
+
+            filter.Q.value = 0.8;
+
+            gain.gain.setValueAtTime(
+                0,
+                start
+            );
+
+            gain.gain.linearRampToValueAtTime(
+                pulse.volume,
+                start + 0.003
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                end
+            );
+
+            source.connect(filter);
+
+            filter.connect(gain);
+
+            gain.connect(this.effectsGain);
+
+            source.onended = () => {
+
+                source.disconnect();
+
+                filter.disconnect();
+
+                gain.disconnect();
+            };
+
+            source.start(
+                start,
+                0,
+                pulse.duration
+            );
+        });
     }
 
     // =====================================

@@ -360,18 +360,26 @@ class AmalfiScene extends Phaser.Scene {
     // =====================================
 
     createTripCheckpoint() {
-        const decisions = SaveManager.load()?.decisions ?? {};
 
-        // Evitar sustituir el checkpoint al recargar.
-        if (decisions.chapter3_amalfi_checkpoint_created) {
-            return;
+        const checkpoint =
+            CheckpointManager.load();
+
+        // No sustituir el checkpoint al recargar.
+        if (
+            checkpoint?.chapter === 3 &&
+
+            checkpoint.scene === "AmalfiScene" &&
+
+            checkpoint.objective === "completeTrip" &&
+
+            checkpoint.decisions?.chapter3_selected_trip
+                === "amalfi"
+        ) {
+
+            return true;
         }
 
-        if (CheckpointManager.capture()) {
-            this.saveProgress({
-                chapter3_amalfi_checkpoint_created: true
-            });
-        }
+        return CheckpointManager.capture();
     }
 
     // =====================================

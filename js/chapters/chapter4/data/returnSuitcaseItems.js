@@ -142,6 +142,7 @@ function createReturnSuitcaseData(saveData) {
     const completedTrips =
         decisions.chapter3_completed_trips ?? [];
 
+    // Souvenir de Amalfi.
     if (
         completedTrips.includes("amalfi") &&
         budget?.choices?.extra === "souvenir"
@@ -159,6 +160,34 @@ function createReturnSuitcaseData(saveData) {
 
             comment:
                 "Amanda: Esto sí que me lo llevo a Asturias."
+        });
+    }
+
+    // Postal de los Dolomitas.
+    if (
+        completedTrips.includes("dolomites") &&
+
+        inventory.includes("dolomitesPostcard")
+    ) {
+
+        items.push({
+
+            id: "dolomitesPostcard",
+
+            name: "Postal de los Dolomitas",
+
+            image:
+                "assets/items/dolomites_postcard_64x64.png",
+
+            weight: 0.1,
+
+            required: false,
+
+            description:
+                "Una postal del viaje a los Dolomitas.",
+
+            comment:
+                "Amanda: Un buen recuerdo del viaje."
         });
     }
 
