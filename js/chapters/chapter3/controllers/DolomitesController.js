@@ -1015,7 +1015,9 @@ class DolomitesController {
 
             {
 
-                chapter3_dolomites_completed: true
+                chapter3_dolomites_completed: true,
+
+                chapter3_dolomites_stage: "completed"
             }
         );
 

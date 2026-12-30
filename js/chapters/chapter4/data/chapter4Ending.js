@@ -205,18 +205,43 @@ function createChapter4EndingDialogue(
 
     const destinations = completedTrips
 
-        .map(id =>
-            TripManager.getDestination(id)?.name
-        )
+        .map(id => {
+
+            const destination =
+                TripManager.getDestination(id);
+
+            if (!destination) {
+                return null;
+            }
+
+            switch (id) {
+
+                case "amalfi":
+                    return "la Costa Amalfitana";
+
+                case "dolomites":
+                    return "los Dolomitas";
+
+                default:
+                    return destination.name;
+            }
+        })
 
         .filter(Boolean);
 
     if (destinations.length > 0) {
+        const destinationNames =
+            new Intl.ListFormat("es", {
+
+                style: "long",
+                type: "conjunction"
+
+            }).format(destinations);
 
         lines.push(
             {
                 speaker: "Marcelo",
-                text: `Y también has tenido tiempo de viajar: ${destinations.join(", ")}.`
+                text: `Y también has tenido tiempo de conocer ${destinationNames}.`
             },
             {
                 speaker: "Amanda",
