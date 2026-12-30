@@ -1,5 +1,8 @@
 const airportBoardingData = {
 
+    airportName: "AEROPUERTO DE ASTURIAS",
+    hint: "Busca tu vuelo con destino Salerno",
+
     flightNumber: "ER2026",
     correctGate: "A2",
 
@@ -19,22 +22,22 @@ const airportBoardingData = {
     boardIntro: [
         {
             speaker: "Amanda",
-            text: "Vale, ya he pasado seguridad. Ahora tengo que encontrar la puerta."
+            text: "Ahora tengo que encontrar mi puerta de embarque."
         },
         {
             speaker: "Marcelo",
-            text: "Busca el vuelo ER2026 con destino Salerno. Y fíjate bien, que te conozco."
+            text: "Busca el vuelo ER2026 con destino Salerno."
         }
     ],
 
     boardComplete: [
         {
             speaker: "Amanda",
-            text: "¡Ahí está! ER2026, destino Salerno, puerta A2."
+            text: "¡Ahí está mi vuelo!"
         },
         {
             speaker: "Marcelo",
-            text: "Perfecto. Ahora toca encontrar la A2 sin acabar en otro país."
+            text: "Pues venga, busca tu puerta."
         }
     ],
 
@@ -45,7 +48,7 @@ const airportBoardingData = {
 
     boardAlreadyChecked: {
         speaker: "Amanda",
-        text: "Mi vuelo es el ER2026. Sale de la puerta A2."
+        text: "Mi vuelo es el ER2026, con destino Salerno."
     },
 
     checkBoardFirst: {
@@ -84,11 +87,7 @@ const airportBoardingData = {
         },
         {
             speaker: "Marcelo",
-            text: "Enhorabuena. Has conseguido llegar hasta la puerta de embarque correcta."
-        },
-        {
-            speaker: "Amanda",
-            text: "Bueno, pues ahora solo queda subirme al avión."
+            text: "Ahora sí que te vas a Italia."
         }
     ],
 
@@ -110,7 +109,7 @@ const airportBoardingData = {
     boardingFarewell: [
         {
             speaker: "Marcelo",
-            text: "Learning Agreement aprobado, maleta facturada, seguridad superada y puerta encontrada. Contra todo pronóstico, lo has conseguido."
+            text: "Contra todo pronóstico, lo has conseguido."
         },
         {
             speaker: "Amanda",
@@ -118,7 +117,7 @@ const airportBoardingData = {
         },
         {
             speaker: "Marcelo",
-            text: "Pues nada. Despídete de Asturias, que nos vemos en Italia."
+            text: "Nos vemos en Italia."
         },
         {
             speaker: "Amanda",

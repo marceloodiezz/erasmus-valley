@@ -482,6 +482,29 @@ body {
     background: #f4d79d;
 }
 
+/* IMÁGENES DE OBJETOS EN LOS DIÁLOGOS */
+
+#dialog-item-image {
+    display: block;
+
+    width: 72px;
+    height: 72px;
+
+    margin: 0 auto 12px;
+
+    object-fit: contain;
+
+    image-rendering: pixelated;
+}
+
+/* Representación de un objeto perdido. */
+
+#dialog-item-image.missing {
+    opacity: 0.4;
+
+    filter: grayscale(100%);
+}
+
 /* ETIQUETAS DE INTERACCIÓN */
 
 #interaction-panel {
@@ -3289,4 +3312,420 @@ body {
 #amalfi-return-friends {
     font-size: 12px;
     margin: 8px 0 0;
+}
+
+/* =====================================
+   CAPÍTULO 4: ÚLTIMAS ENTREGAS
+   ===================================== */
+
+#university-tasks {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 16px;
+
+    background: rgba(10, 22, 25, 0.85);
+}
+
+#university-tasks.hidden {
+    display: none;
+}
+
+#university-tasks-close {
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    border: 2px solid #745635;
+    border-radius: 4px;
+
+    background: #ead7b1;
+    color: #493b2b;
+
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#university-tasks-form {
+    padding: 16px 22px;
+}
+
+.university-tasks-instructions {
+    margin: 0 0 16px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.university-task {
+    margin-bottom: 12px;
+    padding: 12px;
+
+    background: #eadcc0;
+
+    border: 2px solid #cbb895;
+    border-radius: 4px;
+}
+
+.university-task h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+}
+
+.university-task p {
+    margin: 0 0 10px;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.university-task select {
+    box-sizing: border-box;
+    width: 100%;
+
+    padding: 10px;
+
+    background: #f7eedb;
+    color: #493b2b;
+
+    border: 2px solid #9a805c;
+    border-radius: 4px;
+
+    font: inherit;
+    font-size: 12px;
+}
+
+#university-tasks-hint {
+    margin: 0 0 16px;
+    padding: 10px;
+
+    background: #dce5ce;
+    color: #385e40;
+
+    border: 2px solid #aebd9b;
+    border-radius: 4px;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#university-tasks-hint.hidden {
+    display: none;
+}
+
+#university-tasks-feedback {
+    min-height: 20px;
+    font-size: 13px;
+}
+
+#university-tasks-feedback.error {
+    color: #a63d36;
+}
+
+#university-tasks-feedback.success {
+    color: #385e40;
+}
+
+#university-tasks-confirm {
+    width: 100%;
+    padding: 12px;
+
+    background: #527345;
+    color: white;
+
+    border: 2px solid #375331;
+    border-radius: 4px;
+
+    font: inherit;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#university-tasks-confirm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    #university-tasks {
+        padding: 8px;
+    }
+
+    #university-tasks-form {
+        padding: 12px;
+    }
+
+    .university-task {
+        padding: 8px;
+    }
+}
+
+/* =====================================
+   MINIJUEGO: INCIDENTE DE LA CARTERA
+   ===================================== */
+
+#wallet-challenge {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 16px;
+
+    background: rgba(10, 22, 25, 0.85);
+}
+
+#wallet-challenge.hidden {
+    display: none;
+}
+
+#wallet-challenge-close {
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    background: #e5bd79;
+    color: #49321e;
+
+    border: 2px solid #745635;
+    border-radius: 4px;
+
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.wallet-challenge-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 18px 22px;
+}
+
+.wallet-instructions {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* DOCUMENTACIÓN */
+
+.wallet-documents {
+    display: flex;
+    gap: 12px;
+
+    padding: 10px;
+
+    background: #e6d5b3;
+    border: 1px solid #cbb895;
+    border-radius: 5px;
+}
+
+.wallet-document {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    flex: 1;
+
+    color: #385e40;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.wallet-document img {
+    width: 48px;
+    height: 48px;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.wallet-document.lost {
+    color: #a63d36;
+}
+
+.wallet-document.lost img {
+    opacity: 0.4;
+    filter: grayscale(100%);
+}
+
+/* TIEMPO DISPONIBLE */
+
+.wallet-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.wallet-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.wallet-stats span {
+    font-size: 12px;
+    color: #80542f;
+}
+
+.wallet-stats strong {
+    font-size: 22px;
+}
+
+.wallet-time-track {
+    height: 12px;
+
+    overflow: hidden;
+
+    background: #d7c6a5;
+    border-radius: 6px;
+}
+
+#wallet-time-fill {
+    height: 100%;
+    width: 100%;
+
+    background: #78966b;
+
+    transition: width 0.2s ease;
+}
+
+#wallet-time-fill.warning {
+    background: #c49343;
+}
+
+#wallet-time-fill.danger {
+    background: #b95748;
+}
+
+/* ACCIONES */
+
+#wallet-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.wallet-action {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 10px;
+
+    background: #f9eed3;
+    color: #49321e;
+
+    border: 2px solid #c2aa81;
+    border-radius: 5px;
+
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.wallet-action strong {
+    font-size: 13px;
+}
+
+.wallet-action small {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.wallet-action-cost {
+    margin-top: 4px;
+
+    font-weight: bold;
+    font-size: 12px;
+    color: #80542f;
+}
+
+.wallet-action:not(:disabled):hover {
+    background: #f6dfad;
+    border-color: #9c794d;
+}
+
+.wallet-action:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.wallet-action.completed {
+    background: #dce5c5;
+    border-color: #78966b;
+
+    opacity: 1;
+}
+
+#wallet-feedback {
+    min-height: 18px;
+
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.4;
+    color: #49321e;
+}
+
+#wallet-feedback.error {
+    color: #a63d36;
+}
+
+/* ADAPTACIÓN A MÓVILES EN HORIZONTAL */
+
+@media (max-height: 450px) {
+
+    #wallet-challenge {
+        padding: 8px;
+    }
+
+    .wallet-challenge-body {
+        gap: 8px;
+        padding: 10px 14px;
+    }
+
+    .wallet-documents {
+        padding: 5px;
+    }
+
+    .wallet-document img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .wallet-action {
+        padding: 7px;
+    }
+
+    .wallet-stats strong {
+        font-size: 18px;
+    }
+
+    .wallet-instructions {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    #wallet-actions {
+        grid-template-columns: 1fr;
+    }
 }

@@ -27,8 +27,10 @@ class ApartmentScene extends Phaser.Scene {
     // =====================================
 
     create() {
+        this.chapter = SaveManager.load()?.chapter ?? 2;
+
         const friendsAtStreet =
-            SaveManager.load()?.chapter === 3 ||
+            [3, 4].includes(this.chapter) ||
             [
                 "firstPlan",
                 "chapter2Completed"
@@ -119,24 +121,48 @@ class ApartmentScene extends Phaser.Scene {
         // CONTROLADORES DE MISIONES
         // =====================================
 
-        this.apartmentController = new ApartmentController(this);
+        if (this.chapter === 4) {
 
-        this.apartmentController.checkPreparation();
+            this.apartmentController =
+                new Chapter4ApartmentController(this);
+
+            this.modalManagers = [
+                this.apartmentController.suitcase
+            ];
+
+        } else {
+
+            this.apartmentController =
+                new ApartmentController(this);
+
+            this.apartmentController.checkPreparation();
+        }
 
         // =====================================
         // INTERACCIONES
         // =====================================
 
-        this.interactionManager = new InteractionManager(
-            this,
-            this.player,
+        let interactions;
 
-            friendsAtStreet
+        if (this.chapter === 4) {
+
+            interactions = chapter4ApartmentInteractions;
+
+        } else {
+
+            interactions = friendsAtStreet
+
                 ? apartmentInteractions.filter(
                     interaction => interaction.id !== "lara"
                 )
-                : apartmentInteractions,
 
+                : apartmentInteractions;
+        }
+
+        this.interactionManager = new InteractionManager(
+            this,
+            this.player,
+            interactions,
             this.dialog,
             this.apartmentController.getHandlers()
         );
@@ -186,6 +212,7 @@ class ApartmentScene extends Phaser.Scene {
                 this.handlePageHide
             );
 
+            this.apartmentController?.destroy?.();
             this.interactionManager.destroy();
             this.dialog.destroy();
         });
@@ -196,18 +223,31 @@ class ApartmentScene extends Phaser.Scene {
 
         const saveData = SaveManager.load();
 
-        if (
-            saveData?.chapter === 2 &&
-            !saveData.decisions.chapter2_intro_seen
-        ) {
-            this.showIntroduction();
-        }
+        switch (this.chapter) {
 
-        if (
-            saveData?.chapter === 3 &&
-            !saveData.decisions.chapter3_intro_seen
-        ) {
-            this.showChapter3Introduction();
+            case 2:
+
+                if (!saveData?.decisions.chapter2_intro_seen) {
+                    this.showIntroduction();
+                }
+
+                break;
+
+            case 3:
+
+                if (!saveData?.decisions.chapter3_intro_seen) {
+                    this.showChapter3Introduction();
+                }
+
+                break;
+
+            case 4:
+
+                if (!saveData?.decisions.chapter4_intro_seen) {
+                    this.showChapter4Introduction();
+                }
+
+                break;
         }
     }
 
@@ -240,6 +280,31 @@ class ApartmentScene extends Phaser.Scene {
             this.saveProgress({
                 chapter3_intro_seen: true
             });
+        });
+    }
+
+    // =====================================
+    // INTRODUCCIÓN DEL CAPÍTULO 4
+    // =====================================
+
+    showChapter4Introduction() {
+
+        this.player.resetMovement();
+
+        this.dialog.open({
+            lines: chapter4Intro.lines
+
+        }, () => {
+
+            const saved = this.saveProgress({
+                chapter4_intro_seen: true
+            });
+
+            if (!saved) {
+                alert(
+                    "No se pudo guardar la introducción del capítulo 4."
+                );
+            }
         });
     }
 
@@ -318,6 +383,7 @@ class ApartmentScene extends Phaser.Scene {
 
     handlePause() {
         this.player.resetMovement();
+        this.apartmentController?.suitcase?.close(false);
         this.interactionManager.reset(false);
     }
 

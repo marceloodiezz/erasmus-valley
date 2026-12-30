@@ -14,15 +14,7 @@ const chapter3Intro = {
         },
         {
             speaker: "Marcelo",
-            text: "Ya tiene su grupo de amigos, conoce la ciudad y ha conseguido sobrevivir a unas cuantas clases de Física."
-        },
-        {
-            speaker: "Amanda",
-            text: "Bueno, tampoco he venido aquí solo a estudiar."
-        },
-        {
-            speaker: "Marcelo",
-            text: "Eso parece. Cada vez hay más planes, más viajes y nuevos españoles en el grupo."
+            text: "Entre clases, viajes y nuevos amigos, empieza a sentirse como en casa."
         },
         {
             speaker: "Amanda",
@@ -30,7 +22,7 @@ const chapter3Intro = {
         },
         {
             speaker: "Marcelo",
-            text: "A ver qué aventura toca esta vez."
+            text: "A ver qué plan tenéis hoy."
         }
     ]
 };

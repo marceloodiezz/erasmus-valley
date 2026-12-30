@@ -6,6 +6,7 @@ class DialogManager {
         this.textElement = document.getElementById("dialog-text");
         this.choicesElement = document.getElementById("dialog-choices");
         this.closeButton = document.getElementById("dialog-close");
+        this.imageElement = document.getElementById("dialog-item-image");
 
         this.onChoice = onChoice;
         this.onFinished = null;
@@ -53,6 +54,7 @@ class DialogManager {
 
         this.speakerElement.textContent = line.speaker;
         this.textElement.textContent = line.text;
+        this.showImage(line.image);
 
         // Limpiar las opciones anteriores.
         this.choicesElement.replaceChildren();
@@ -71,6 +73,38 @@ class DialogManager {
             isLastLine ? "Cerrar" : "Continuar";
 
         this.closeButton.classList.remove("hidden");
+    }
+
+    // =====================================
+    // MOSTRAR IMAGEN DE UN OBJETO
+    // =====================================
+
+    showImage(item) {
+
+        if (!item?.src) {
+
+            this.imageElement.classList.add("hidden");
+
+            this.imageElement.classList.remove("missing");
+
+            this.imageElement.removeAttribute("src");
+
+            this.imageElement.alt = "";
+
+            return;
+        }
+
+        this.imageElement.src = item.src;
+
+        this.imageElement.alt = item.alt ?? "";
+
+        this.imageElement.classList.toggle(
+            "missing",
+
+            item.missing === true
+        );
+
+        this.imageElement.classList.remove("hidden");
     }
 
     // Mostrar las respuestas disponibles.
@@ -179,6 +213,7 @@ class DialogManager {
         this.lines = [];
         this.currentLine = 0;
         this.onFinished = null;
+        this.showImage(null);
 
         this.choicesElement.replaceChildren();
         this.choicesElement.classList.add("hidden");

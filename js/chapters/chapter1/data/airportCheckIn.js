@@ -93,7 +93,7 @@ const airportCheckInData = {
                 },
                 {
                     speaker: "Amanda",
-                    text: "Menos mal. Por un momento pensé que lo había perdido."
+                    text: "A ver qué dice la báscula..."
                 }
             ]
         },
@@ -156,11 +156,7 @@ const airportCheckInData = {
         },
         {
             speaker: "Amanda",
-            text: "Perfecto. Una cosa menos de la que preocuparme."
-        },
-        {
-            speaker: "Marcelo",
-            text: "Amanda ha conseguido facturar sin perder la maleta. De momento, todo un éxito."
+            text: "¡Muchas gracias!"
         }
     ],
 

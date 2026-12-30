@@ -187,16 +187,8 @@ class Chapter3StreetController {
         this.scene.dialog.open({
             lines: [
                 {
-                    speaker: "Pablo",
-                    text: "Bueno, tenemos que decidir adónde nos vamos."
-                },
-                {
-                    speaker: "Deva",
-                    text: "¿Qué destino os apetece?"
-                },
-                {
                     speaker: "Amanda",
-                    text: "¿Dónde nos vamos de viaje?",
+                    text: "Bueno, ¿adónde nos vamos?",
 
                     decisionId: "chapter3_trip_choice",
 
@@ -324,7 +316,7 @@ class Chapter3StreetController {
             }
         ];
 
-        // Recordar las consecuencias del regreso de Amalfi.
+        // Recordar el dinero prestado durante el regreso.
         if (lastTrip?.id === "amalfi") {
 
             const result =
@@ -335,27 +327,13 @@ class Chapter3StreetController {
                 lines.push(
                     {
                         speaker: "Lara",
-                        text: `Por cierto, Amanda, acuérdate de los ${result.borrowed} euros.`
+                        text: `Por cierto, Amanda, acuérdate del Bizum de ${result.borrowed} euros.`
                     },
                     {
                         speaker: "Amanda",
                         text: "Sí, sí. No me olvido."
                     }
                 );
-
-            } else if (result?.mode === "alternative") {
-
-                lines.push({
-                    speaker: "Pablo",
-                    text: "La próxima vez miramos los horarios del autobús antes de hacer cualquier otra cosa."
-                });
-
-            } else if (result?.mode === "bus") {
-
-                lines.push({
-                    speaker: "Pablo",
-                    text: "Todavía no sé cómo conseguimos coger aquel autobús."
-                });
             }
         }
 
@@ -406,15 +384,11 @@ class Chapter3StreetController {
         lines.push(
             {
                 speaker: "Amanda",
-                text: "Creo que por unos días me voy a quedar tranquilamente en Salerno."
+                text: "Creo que voy a quedarme unos días en Salerno."
             },
             {
                 speaker: "Deva",
-                text: "Tampoco estaría mal acordarnos de que hemos venido a estudiar."
-            },
-            {
-                speaker: "Amanda",
-                text: "Bueno, tampoco vamos a exagerar."
+                text: "Pues habrá que organizar algún plan por aquí."
             }
         );
 
@@ -509,7 +483,7 @@ class Chapter3StreetController {
 
                 lines.push({
                     speaker: "Miguel",
-                    text: "Al final va a ser verdad que somos buena compañía."
+                    text: "Pues habrá que repetir."
                 });
 
                 break;
@@ -518,7 +492,7 @@ class Chapter3StreetController {
 
                 lines.push({
                     speaker: "Miguel",
-                    text: "Y eso que según tú tampoco era tan buena compañía."
+                    text: "Y eso que has tenido que aguantarme todo el día."
                 });
 
                 break;
@@ -527,38 +501,7 @@ class Chapter3StreetController {
 
                 lines.push({
                     speaker: "Miguel",
-                    text: "La verdad es que hemos hecho un grupo bastante bueno."
-                });
-
-                break;
-        }
-
-        // Recuperar el futuro plan elegido en el mirador.
-        switch (decisions.chapter3_miguel_future_plan) {
-
-            case "dinner":
-
-                lines.push({
-                    speaker: "Miguel",
-                    text: "Que no se te olvide que tenemos una cena pendiente."
-                });
-
-                break;
-
-            case "trip":
-
-                lines.push({
-                    speaker: "Miguel",
-                    text: "Todavía tenemos pendiente organizar otro viaje."
-                });
-
-                break;
-
-            case "movie":
-
-                lines.push({
-                    speaker: "Miguel",
-                    text: "Cuando quieras hacemos ese plan de peli que dijimos."
+                    text: "Hemos hecho un buen grupo, la verdad."
                 });
 
                 break;
@@ -567,15 +510,11 @@ class Chapter3StreetController {
         lines.push(
             {
                 speaker: "Amanda",
-                text: "Anda, sí. Luego hablamos."
+                text: "Bueno, nos vemos estos días."
             },
             {
                 speaker: "Miguel",
-                text: "Venga, nos vemos."
-            },
-            {
-                speaker: "Marcelo",
-                text: "En fin. Cosas de amigos."
+                text: "¡Claro!"
             }
         );
 

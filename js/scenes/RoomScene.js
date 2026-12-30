@@ -206,11 +206,11 @@ class RoomScene extends Phaser.Scene {
             lines: [
                 {
                     speaker: "Amanda",
-                    text: "Vale, creo que ya lo tengo todo. El Learning Agreement, la maleta, los documentos..."
+                    text: "Bueno, creo que ya está todo."
                 },
                 {
                     speaker: "Marcelo",
-                    text: "Quién nos iba a decir que llegaríamos a este momento. Amanda preparada para irse de Erasmus."
+                    text: "¿Lista para irte de Erasmus?"
                 },
                 {
                     speaker: "Amanda",
@@ -218,7 +218,7 @@ class RoomScene extends Phaser.Scene {
                 },
                 {
                     speaker: "Marcelo",
-                    text: "Primera parada: el Aeropuerto de Asturias. Y todavía no hemos pasado por seguridad..."
+                    text: "Primera parada: el Aeropuerto de Asturias."
                 }
             ]
         }, () => {

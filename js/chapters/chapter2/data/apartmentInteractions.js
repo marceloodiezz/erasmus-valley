@@ -28,10 +28,6 @@ const apartmentInteractions = [
         action: "Consultar horario",
         lines: [
             {
-                speaker: "Marcelo",
-                text: "Amanda abre el portátil para consultar su horario."
-            },
-            {
                 speaker: "Amanda",
                 text: "A ver... Física. Hoy es mi primera clase."
             },
@@ -57,8 +53,8 @@ const apartmentInteractions = [
             height: 61
         },
         action: "Examinar",
-        speaker: "Marcelo",
-        text: "La famosa maleta que consiguió sobrevivir al aeropuerto."
+        speaker: "Amanda",
+        text: "Todavía tengo que terminar de deshacer la maleta."
     },
     {
         id: "fridge",

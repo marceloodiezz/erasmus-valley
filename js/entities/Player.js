@@ -1,7 +1,6 @@
 class Player {
 
     static preload(scene) {
-        const path = "assets/sprites/";
 
         const sprites = {
             down: "Amanda_walk_Forward_64x64.png",
@@ -10,22 +9,49 @@ class Player {
             right: "Amanda_walk_Right_64x64.png"
         };
 
-        for (const [direction, filename] of Object.entries(sprites)) {
-            const key = `amy-${direction}`;
-
-            // Evitar cargar una textura que ya existe.
-            if (scene.textures.exists(key)) {
-                continue;
+        // Variantes del personaje.
+        const variants = [
+            {
+                prefix: "amy",
+                path: "assets/sprites/"
             }
+        ];
 
-            scene.load.spritesheet(
-                key,
-                path + filename,
-                {
-                    frameWidth: 64,
-                    frameHeight: 64
+        // La variante con maleta solo se necesita
+        // durante el capítulo 4.
+        if (SaveManager.load()?.chapter === 4) {
+            variants.push({
+                prefix: "amy-luggage",
+                path: "assets/sprites/luggage/"
+            });
+        }
+
+        for (const variant of variants) {
+
+            for (
+                const [direction, filename]
+                of Object.entries(sprites)
+            ) {
+
+                const key =
+                    `${variant.prefix}-${direction}`;
+
+                if (scene.textures.exists(key)) {
+                    continue;
                 }
-            );
+
+                scene.load.spritesheet(
+                    key,
+
+                    variant.path + filename,
+
+                    {
+                        frameWidth: 64,
+
+                        frameHeight: 64
+                    }
+                );
+            }
         }
     }
 
@@ -36,8 +62,10 @@ class Player {
         this.wasMoving = false;
         this.touchDirection = { x: 0, y: 0 };
 
+        this.texturePrefix = "amy";
+
         // Crear el personaje.
-        this.sprite = scene.physics.add.sprite(x, y, "amy-down", 0);
+        this.sprite = scene.physics.add.sprite(x, y, `${this.texturePrefix}-down`, 0);
         this.sprite.setScale(1.45);
 
         this.sprite.setDepth(10);
@@ -101,7 +129,7 @@ class Player {
             this.sprite.setVelocity(0, 0);
             this.sprite.anims.stop();
             this.wasMoving = false;
-            this.sprite.setTexture("amy-" + this.facing, 0);
+            this.sprite.setTexture(`${this.texturePrefix}-${this.facing}`, 0);
         };
 
         window.addEventListener("keydown", this.handleKeyDown, true);
@@ -113,15 +141,31 @@ class Player {
             window.removeEventListener("keyup", this.handleKeyUp, true);
             window.removeEventListener("blur", this.resetMovement);
         });
+
+        // Recuperar el estado de la maleta al cargar
+        // una partida o cambiar de escenario.
+        const saveData = SaveManager.load();
+
+        if (
+            saveData?.chapter === 4 &&
+            saveData.decisions.chapter4_carrying_luggage
+        ) {
+            this.setLuggage(true);
+        }
     }
 
     createAnimations() {
-        const directions = ["down", "up", "left", "right"];
+        const directions = [
+            "down",
+            "up",
+            "left",
+            "right"
+        ];
 
         for (const direction of directions) {
-            const animationKey = "amy-walk-" + direction;
+            const animationKey =
+                `${this.texturePrefix}-walk-${direction}`;
 
-            // Evitar duplicar animaciones al reiniciar la escena.
             if (this.scene.anims.exists(animationKey)) {
                 continue;
             }
@@ -129,13 +173,61 @@ class Player {
             this.scene.anims.create({
                 key: animationKey,
                 frames: this.scene.anims.generateFrameNumbers(
-                    "amy-" + direction,
-                    { start: 0, end: 3 }
+                    `${this.texturePrefix}-${direction}`,
+                    {
+                        start: 0,
+                        end: 3
+                    }
                 ),
                 frameRate: 12,
                 repeat: -1
             });
         }
+    }
+
+    // =====================================
+    // CAMBIAR VARIANTE DEL PERSONAJE
+    // =====================================
+
+    setLuggage(active) {
+
+        const prefix = active
+            ? "amy-luggage"
+            : "amy";
+
+        const directions = [
+            "down",
+            "up",
+            "left",
+            "right"
+        ];
+
+        // Comprobar que todas las texturas existen.
+        const available = directions.every(
+            direction =>
+                this.scene.textures.exists(
+                    `${prefix}-${direction}`
+                )
+        );
+
+        if (!available) {
+            console.warn(
+                "No están disponibles todas las texturas de:",
+                prefix
+            );
+
+            return false;
+        }
+
+        this.sprite.anims.stop();
+
+        this.texturePrefix = prefix;
+
+        this.createAnimations();
+
+        this.resetMovement();
+
+        return true;
     }
 
     setTouchDirection(x, y) {
@@ -182,14 +274,14 @@ class Player {
 
             // Reproducir la animación sin reiniciarla continuamente.
             this.sprite.anims.play(
-                "amy-walk-" + this.facing,
+                `${this.texturePrefix}-walk-${this.facing}`,
                 true
             );
 
         } else if (this.wasMoving) {
             // Cambiar a reposo solo cuando Amy deja de caminar.
             this.sprite.anims.stop();
-            this.sprite.setTexture("amy-" + this.facing, 0);
+            this.sprite.setTexture(`${this.texturePrefix}-${this.facing}`, 0);
         }
 
         this.sprite.setVelocity(direction.x, direction.y);

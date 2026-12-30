@@ -164,9 +164,9 @@ const suitcaseData = {
             "Todo listo. La maleta está cerrada y Amanda puede empezar su viaje.",
 
         narrator:
-            "Después de varias decisiones difíciles y alguna crisis con la báscula, Amanda consigue cerrar la maleta.",
+            "Increíblemente, todo ha entrado en veinte kilos.",
 
         amanda:
-            "Vale, creo que ya lo tengo todo. Espero no haberme olvidado nada."
+            "Vale, creo que ya lo tengo todo."
     }
 };

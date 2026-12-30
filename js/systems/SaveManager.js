@@ -158,7 +158,7 @@ class SaveManager {
 
             Number.isInteger(data.chapter) &&
             data.chapter >= 1 &&
-            data.chapter <= 5 &&
+            data.chapter <= 4 &&
 
             typeof data.objective === "string" &&
             data.objective.length > 0 &&
@@ -188,7 +188,7 @@ class SaveManager {
                 chapter =>
                     Number.isInteger(chapter) &&
                     chapter >= 1 &&
-                    chapter <= 5
+                    chapter <= 4
             )
         );
     }

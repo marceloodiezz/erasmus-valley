@@ -30,8 +30,10 @@ class UniversityScene extends Phaser.Scene {
     // =====================================
 
     create() {
+        this.chapter = SaveManager.load()?.chapter ?? 2;
+
         const friendsAtStreet =
-            SaveManager.load()?.chapter === 3 ||
+            [3, 4].includes(this.chapter) ||
             [
                 "firstPlan",
                 "chapter2Completed"
@@ -146,29 +148,45 @@ class UniversityScene extends Phaser.Scene {
         // CONTROLADORES DE MISIONES
         // =====================================
 
-        this.universityController = new UniversityController(this);
+        if (this.chapter === 4) {
+            this.universityController =
+                new Chapter4UniversityController(this);
 
-        // Recuperar el progreso de las misiones.
-        this.universityController.checkClassroom();
-        this.universityController.checkPhysicsClass();
-        this.universityController.checkFriends();
+            this.modalManagers = [
+                this.universityController.tasks
+            ];
+        } else {
+            this.universityController =
+                new UniversityController(this);
+
+            this.universityController.checkClassroom();
+            this.universityController.checkPhysicsClass();
+            this.universityController.checkFriends();
+        }
 
         // =====================================
         // INTERACCIONES
         // =====================================
 
-        this.interactionManager = new InteractionManager(
-            this,
-            this.player,
+        let interactions;
+        if (this.chapter === 4) {
+            interactions = chapter4UniversityInteractions;
+        } else {
+            interactions = friendsAtStreet
 
-            friendsAtStreet
                 ? universityInteractions.filter(
                     interaction =>
                         interaction.id !== "deva" &&
                         interaction.id !== "pablo"
                 )
-                : universityInteractions,
 
+                : universityInteractions;
+        }
+
+        this.interactionManager = new InteractionManager(
+            this,
+            this.player,
+            interactions,
             this.dialog,
             this.universityController.getHandlers()
         );
@@ -219,6 +237,7 @@ class UniversityScene extends Phaser.Scene {
                 this.handlePageHide
             );
 
+            this.universityController.destroy?.();
             this.interactionManager.destroy();
             this.dialog.destroy();
         });
@@ -315,6 +334,7 @@ class UniversityScene extends Phaser.Scene {
 
     handlePause() {
         this.player.resetMovement();
+        this.universityController?.tasks?.close();
         this.interactionManager.reset(false);
     }
 

@@ -15,19 +15,11 @@ function createAmalfiMiguelDialogue(decisions = {}) {
         },
         {
             speaker: "Marcelo",
-            text: "Todo el mundo sabe que son amigos. Amigos, naturalmente."
+            text: "Amigos, naturalmente."
         },
         {
             speaker: "Miguel",
-            text: "Está bastante bonito esto, ¿no?"
-        },
-        {
-            speaker: "Amanda",
-            text: "La verdad es que sí."
-        },
-        {
-            speaker: "Miguel",
-            text: "Aunque tampoco está mal la compañía.",
+            text: "Bonitas vistas, ¿eh? Aunque tampoco está mal la compañía.",
 
             decisionId: "chapter3_miguel_mirador_response",
 
@@ -62,7 +54,7 @@ function createAmalfiMiguelDialogue(decisions = {}) {
         lines.push(
             {
                 speaker: "Amanda",
-                text: "Entre que me está yendo bien en Física y estos viajes, no me puedo quejar."
+                text: "Y encima me está yendo bien en Física."
             },
             {
                 speaker: "Miguel",
@@ -81,11 +73,7 @@ function createAmalfiMiguelDialogue(decisions = {}) {
             },
             {
                 speaker: "Amanda",
-                text: "Prefiero no hablar de Física durante mis vacaciones."
-            },
-            {
-                speaker: "Miguel",
-                text: "Vale, tema prohibido. Entendido."
+                text: "Hoy no me hables de Física."
             }
         );
     }
@@ -98,7 +86,7 @@ function createAmalfiMiguelDialogue(decisions = {}) {
         lines.push(
             {
                 speaker: "Amanda",
-                text: "Además, todavía tengo pendiente hacer prácticas de Termodinámica del Aperol Spritz."
+                text: "Todavía tengo pendientes las prácticas de Termodinámica del Aperol Spritz."
             },
             {
                 speaker: "Miguel",
@@ -121,7 +109,7 @@ function createAmalfiMiguelDialogue(decisions = {}) {
             },
             {
                 speaker: "Amanda",
-                text: "Sí. Habrá que acordarse de estos días cuando volvamos a casa."
+                text: "Sí, me hacía ilusión."
             }
         );
 
@@ -145,15 +133,7 @@ function createAmalfiMiguelDialogue(decisions = {}) {
     lines.push(
         {
             speaker: "Miguel",
-            text: "Oye, tendremos que hacer algún otro plan antes de que acabe el Erasmus."
-        },
-        {
-            speaker: "Amanda",
-            text: "¿Qué clase de plan?"
-        },
-        {
-            speaker: "Miguel",
-            text: "No sé, tú dirás.",
+            text: "Oye, tenemos que hacer algún otro plan los dos. ¿Qué te apetece?",
 
             decisionId: "chapter3_miguel_future_plan",
 
@@ -168,19 +148,19 @@ function createAmalfiMiguelDialogue(decisions = {}) {
                     id: "trip",
                     text: "Tenemos que hacer otro viaje.",
                     speaker: "Miguel",
-                    response: "Contigo es peligroso organizar viajes. Siempre acabamos en algún sitio."
+                    response: "Venga, ¿cuál será nuestro próximo destino?"
                 },
                 {
                     id: "movie",
                     text: "Una peli y una tarde tranquila.",
                     speaker: "Miguel",
-                    response: "Me parece un planazo. A ver si conseguimos ver la película entera."
+                    response: "A ver si conseguimos ver la película entera."
                 }
             ]
         },
         {
             speaker: "Marcelo",
-            text: "Amanda y Miguel siguen hablando mientras pasa la tarde."
+            text: "Entre una cosa y otra, se les pasa la tarde."
         },
         {
             speaker: "Miguel",
@@ -188,15 +168,7 @@ function createAmalfiMiguelDialogue(decisions = {}) {
         },
         {
             speaker: "Amanda",
-            text: "¿No teníamos que coger un autobús para volver?"
-        },
-        {
-            speaker: "Miguel",
-            text: "Sí. Y como lo perdamos, nos veo durmiendo aquí."
-        },
-        {
-            speaker: "Amanda",
-            text: "Mierda. Voy a mirar a qué hora sale."
+            text: "¡El autobús! Voy a mirar a qué hora sale el último."
         }
     );
 

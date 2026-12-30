@@ -92,6 +92,37 @@ class ObjectiveManager {
                 id: "chapter3Completed",
                 text: "Sigue disfrutando de tu Erasmus"
             }
+        ],
+
+        4: [
+            {
+                id: "finishUniversityTasks",
+                text: "Resuelve tus últimos asuntos en la universidad"
+            },
+            {
+                id: "sayGoodbyeToFriends",
+                text: "Despídete de tus amigos"
+            },
+            {
+                id: "packReturnSuitcase",
+                text: "Prepara tu maleta para volver a Asturias"
+            },
+            {
+                id: "meetMiguelForAirport",
+                text: "Reúnete con Miguel para ir al aeropuerto"
+            },
+            {
+                id: "resolveWalletIncident",
+                text: "Resuelve el imprevisto de la cartera"
+            },
+            {
+                id: "returnToAsturias",
+                text: "Despídete de Miguel y coge tu vuelo"
+            },
+            {
+                id: "chapter4Completed",
+                text: "Disfruta de la Navidad en casa"
+            }
         ]
     };
 
@@ -134,6 +165,102 @@ class ObjectiveManager {
 
             if (tripObjective) {
                 return tripObjective;
+            }
+        }
+
+        // =====================================
+        // OBJETIVOS ESPECÍFICOS DEL CAPÍTULO 4
+        // =====================================
+
+        if (saveData.chapter === 4) {
+
+            const decisions =
+                saveData.decisions ?? {};
+
+            // Acompañamiento hasta la parada.
+            if (
+                saveData.objective === "meetMiguelForAirport" &&
+                decisions.chapter4_escort_started &&
+                !decisions.chapter4_escort_completed
+            ) {
+
+                return "Acompaña a Miguel hasta la parada de autobús";
+            }
+
+            // Pérdida de la cartera.
+            if (
+                saveData.objective === "resolveWalletIncident"
+            ) {
+
+                if (!decisions.chapter4_wallet_lost) {
+
+                    return "Dirígete a los mostradores de facturación";
+                }
+
+                return "Resuelve el imprevisto de la cartera";
+            }
+
+            // =====================================
+            // REGRESO A ASTURIAS
+            // =====================================
+
+            if (
+                saveData.objective === "returnToAsturias"
+            ) {
+
+                // Despedirse de Miguel.
+                if (
+                    !decisions.chapter4_miguel_goodbye_completed
+                ) {
+
+                    return "Despídete de Miguel";
+                }
+
+                // Pasar seguridad.
+                if (
+                    !decisions.chapter4_return_security_completed
+                ) {
+
+                    return "Pasa el control de seguridad";
+                }
+
+                // Consultar el vuelo.
+                if (
+                    !decisions.chapter4_return_flight_checked
+                ) {
+
+                    return "Consulta el panel de vuelos";
+                }
+
+                // Encontrar la puerta.
+                return "Encuentra tu puerta de embarque";
+            }
+
+            // =====================================
+            // FINAL DEL VIDEOJUEGO
+            // =====================================
+
+            if (
+                saveData.objective === "chapter4Completed"
+            ) {
+
+                if (
+                    decisions.game_completed
+                ) {
+
+                    return "Erasmus completado";
+                }
+
+                // Avisar a Miguel de la llegada.
+                if (
+                    !decisions.chapter4_home_message_sent
+                ) {
+
+                    return "Avisa a Miguel desde el portátil";
+                }
+
+                // Abrir el regalo de Navidad.
+                return "Abre el regalo de Navidad";
             }
         }
 

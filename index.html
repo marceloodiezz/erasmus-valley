@@ -419,7 +419,7 @@
 
                     <div class="suitcase-weight-value">
                         <strong id="suitcase-weight">0</strong>
-                        <span>/ 20 kg</span>
+                        <span id="suitcase-max-weight">/ 20 kg</span>
                     </div>
                 </div>
 
@@ -699,6 +699,180 @@
 
     </section>
 
+    <!-- =====================================
+        CAPÍTULO 4: ÚLTIMAS ENTREGAS
+        ===================================== -->
+
+    <section id="university-tasks"
+            class="hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="university-tasks-title">
+
+        <div class="suitcase-window">
+
+            <header class="suitcase-header">
+
+                <div>
+                    <span class="suitcase-destination">
+                        UNIVERSITÀ DI SALERNO
+                    </span>
+
+                    <h2 id="university-tasks-title">
+                        Últimas entregas
+                    </h2>
+                </div>
+
+                <button id="university-tasks-close"
+                        type="button"
+                        aria-label="Cerrar">
+                    ×
+                </button>
+
+            </header>
+
+            <form id="university-tasks-form">
+
+                <p class="university-tasks-instructions">
+                    Selecciona el archivo correcto para
+                    cada asignatura antes de enviar
+                    tus trabajos.
+                </p>
+
+                <p id="university-tasks-hint"
+                class="hidden">
+                </p>
+
+                <div id="university-tasks-assignments"></div>
+
+                <p id="university-tasks-feedback"
+                aria-live="polite">
+                </p>
+
+                <button id="university-tasks-confirm"
+                        type="submit">
+                    Confirmar entregas
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Minijuego: Resolución del incidente de la cartera -->
+
+    <section
+        id="wallet-challenge"
+        class="hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wallet-challenge-title"
+    >
+
+        <div class="suitcase-window">
+
+            <header class="suitcase-header">
+
+                <div>
+                    <span class="suitcase-destination">
+                        OPERACIÓN NAVIDAD · AEROPUERTO
+                    </span>
+
+                    <h2 id="wallet-challenge-title">
+                        Salva tu vuelo
+                    </h2>
+                </div>
+
+                <button
+                    id="wallet-challenge-close"
+                    type="button"
+                    aria-label="Cerrar"
+                >
+                    ×
+                </button>
+
+            </header>
+
+            <div class="wallet-challenge-body">
+
+                <p class="wallet-instructions">
+                    Tienes poco tiempo. Prioriza las acciones
+                    necesarias para continuar tu viaje.
+                    Cada acción consume minutos.
+                </p>
+
+                <!-- Estado de las pertenencias -->
+
+                <div class="wallet-documents">
+
+                    <div class="wallet-document lost">
+
+                        <img
+                            src="assets/items/cartera_64x64.png"
+                            alt="Cartera perdida"
+                        >
+
+                        <span>Cartera perdida</span>
+
+                    </div>
+
+                    <div class="wallet-document">
+
+                        <img
+                            src="assets/items/pasaporte_64x64.png"
+                            alt="Pasaporte"
+                        >
+
+                        <span>Pasaporte disponible</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Tiempo y progreso -->
+
+                <div class="wallet-stats">
+
+                    <div>
+                        <span>Tiempo disponible</span>
+
+                        <strong id="wallet-time">
+                            12 min
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Tareas necesarias</span>
+
+                        <strong id="wallet-progress">
+                            0 / 3
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="wallet-time-track">
+
+                    <div id="wallet-time-fill"></div>
+
+                </div>
+
+                <!-- Acciones generadas dinámicamente -->
+
+                <div id="wallet-actions"></div>
+
+                <p
+                    id="wallet-feedback"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
     <!-- Botón temporal para volver al menú -->
     <button id="back-menu" class="game-button hidden">
         Volver al menú
@@ -762,6 +936,11 @@
     <div id="dialog-overlay" class="hidden">
         <div class="dialog-box">
             <h3 id="dialog-speaker">Narrador</h3>
+            <img
+                id="dialog-item-image"
+                class="hidden"
+                alt=""
+            >
             <p id="dialog-text"></p>
 
             <!-- Opciones de respuesta -->
@@ -867,6 +1046,34 @@
     <!-- Manejadores del capítulo 3 -->
     <script src="js/chapters/chapter3/managers/TripManager.js"></script>
 
+    <!-- Datos del capítulo 4 -->
+    <script src="js/chapters/chapter4/data/chapter4Intro.js"></script>
+    <script src="js/chapters/chapter4/data/chapter4ApartmentInteractions.js"></script>
+    <script src="js/chapters/chapter4/data/chapter4StreetInteractions.js"></script>
+    <script src="js/chapters/chapter4/data/chapter4UniversityInteractions.js"></script>
+    <script src="js/chapters/chapter4/data/finalUniversityTasks.js"></script>
+    <script src="js/chapters/chapter4/data/chapter4FriendsGoodbye.js"></script>
+    <script src="js/chapters/chapter4/data/returnSuitcaseItems.js"></script>
+    <script src="js/chapters/chapter4/data/chapter4AirportJourney.js"></script>
+    <script src="js/chapters/chapter4/data/returnAirportInteractions.js"></script>
+    <script src="js/chapters/chapter4/data/chapter4WalletIncident.js"></script>
+    <script src="js/chapters/chapter4/data/walletChallenge.js"></script>
+    <script src="js/chapters/chapter4/data/chapter4AirportDeparture.js"></script>
+    <script src="js/chapters/chapter4/data/chapter4Ending.js"></script>
+
+    <!-- Minijuegos del capítulo 4 -->
+    <script src="js/chapters/chapter4/minigames/UniversityTasksManager.js"></script>
+    <script src="js/chapters/chapter4/minigames/WalletChallengeManager.js"></script>
+
+    <!-- Controladores del capítulo 4 -->
+    <script src="js/chapters/chapter4/controllers/Chapter4ApartmentController.js"></script>
+    <script src="js/chapters/chapter4/controllers/Chapter4StreetController.js"></script>
+    <script src="js/chapters/chapter4/controllers/Chapter4UniversityController.js"></script>
+    <script src="js/chapters/chapter4/controllers/ReturnAirportController.js"></script>
+    <script src="js/chapters/chapter4/controllers/Chapter4EndingController.js"></script>
+
+    <!-- Manejadores del capítulo 4 -->
+
     <!-- Escenarios -->
     <script src="js/scenes/RoomScene.js"></script>
     <script src="js/scenes/AirportScene.js"></script>
@@ -874,6 +1081,8 @@
     <script src="js/scenes/StreetScene.js"></script>
     <script src="js/scenes/UniversityScene.js"></script>
     <script src="js/scenes/AmalfiScene.js"></script>
+    <script src="js/scenes/ReturnAirportScene.js"></script>
+    <script src="js/scenes/HomecomingScene.js"></script>
 
     <!-- Navegación y gestores globales -->
     <script src="js/systems/SceneRegistry.js"></script>

@@ -11,7 +11,7 @@ const chapter2Ending = {
     lines: [
         {
             speaker: "Marcelo",
-            text: "Primer día de universidad superado. Amanda ya tiene piso, amigos y nuevos planes."
+            text: "No ha estado mal para ser tu primer día."
         },
         {
             speaker: "Amanda",
@@ -19,19 +19,11 @@ const chapter2Ending = {
         },
         {
             speaker: "Marcelo",
-            text: "¿Y las clases de Física?"
+            text: "Y esto solo acaba de empezar."
         },
         {
             speaker: "Amanda",
-            text: "Bueno, tampoco vamos a hablar ahora de cosas desagradables."
-        },
-        {
-            speaker: "Marcelo",
-            text: "Esto solo acaba de empezar. Todavía quedan muchos sitios que visitar y personas por conocer."
-        },
-        {
-            speaker: "Amanda",
-            text: "A ver qué aventuras nos esperan."
+            text: "Ya tengo ganas de empezar a viajar."
         }
     ],
 
@@ -40,14 +32,14 @@ const chapter2Ending = {
     // =====================================
 
     completion: {
+
         heading: "CAPÍTULO 2 COMPLETADO",
 
         title: "Supervivencia: Primeros días",
 
         description:
-            "Amanda ha sobrevivido a su primer día de universidad, " +
-            "ha conocido a nuevos amigos y empieza a disfrutar " +
-            "de su Erasmus en Salerno.",
+            "Salerno empieza a sentirse como en casa. " +
+            "Ahora toca descubrir qué ofrece Italia.",
 
         healthLabel: "Salud mental restante",
 
@@ -59,6 +51,7 @@ const chapter2Ending = {
     // =====================================
 
     nextChapter: {
+
         chapter: 3,
 
         title: "Eurotrip",

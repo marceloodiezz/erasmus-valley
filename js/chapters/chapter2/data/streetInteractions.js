@@ -136,11 +136,7 @@ const streetFriendsDialogue = [
     },
     {
         speaker: "Amanda",
-        text: "He sobrevivido a Física. Ya es bastante."
-    },
-    {
-        speaker: "Deva",
-        text: "Bueno, ahora toca desconectar un poco."
+        text: "Bueno, ya te contaré."
     },
     {
         speaker: "Amanda",
@@ -159,10 +155,6 @@ const streetFriendsDialogue = [
         text: "Bueno, ¿qué vamos a tomar?"
     },
     {
-        speaker: "Amanda",
-        text: "Lo que sea, pero tenemos que celebrar que hemos llegado hasta aquí."
-    },
-    {
         speaker: "Deva",
         text: "Tenemos que empezar a organizar algún viaje también."
     },
@@ -173,10 +165,6 @@ const streetFriendsDialogue = [
     {
         speaker: "Amanda",
         text: "Para eso hemos venido, ¿no?"
-    },
-    {
-        speaker: "Marcelo",
-        text: "Entre risas, conversaciones y futuros planes, Amanda empieza a sentirse como en casa."
     }
 ];
 

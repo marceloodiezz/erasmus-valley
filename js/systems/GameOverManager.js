@@ -29,6 +29,21 @@ class GameOverManager {
         completeTrip: {
             comment: "Lo que iba a ser una escapada tranquila ha terminado en otra crisis Erasmus.",
             checkpoint: "Inicio del viaje"
+        },
+
+        finishUniversityTasks: {
+            comment: "Amanda ha agotado sus últimas neuronas intentando entregar los trabajos antes de Navidad.",
+            checkpoint: "Últimas entregas universitarias"
+        },
+
+        packReturnSuitcase: {
+            comment: "Amanda ha conseguido convertir las vacaciones de Navidad en una mudanza internacional.",
+            checkpoint: "Preparar la maleta de vuelta"
+        },
+
+        resolveWalletIncident: {
+            comment: "Amanda ha perdido dos carteras de Tromsø y la última neurona que le quedaba.",
+            checkpoint: "Incidente de la cartera"
         }
     };
 

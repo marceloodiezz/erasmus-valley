@@ -77,7 +77,7 @@ class StreetScene extends Phaser.Scene {
         // =====================================
 
         this.friendsPresent =
-            this.chapter === 3 ||
+            [3, 4].includes(this.chapter) ||
             [
                 "firstPlan",
                 "chapter2Completed"
@@ -86,7 +86,7 @@ class StreetScene extends Phaser.Scene {
         if (this.friendsPresent) {
             this.createFriends();
 
-            if (this.chapter === 3) {
+            if ([3, 4].includes(this.chapter)) {
                 this.createMiguel();
             }
         } else {
@@ -149,7 +149,10 @@ class StreetScene extends Phaser.Scene {
         // CONTROLADORES DE MISIONES
         // =====================================
 
-        if (this.chapter === 3) {
+        if (this.chapter === 4) {
+            this.streetController =
+                new Chapter4StreetController(this);
+        } else if (this.chapter === 3) {
             this.streetController =
                 new Chapter3StreetController(this);
 
@@ -166,11 +169,21 @@ class StreetScene extends Phaser.Scene {
         // INTERACCIONES
         // =====================================
 
-        // Seleccionar las interacciones según
-        // el capítulo y el progreso de la partida.
         let interactions;
 
-        if (this.chapter === 3) {
+        if (this.chapter === 4) {
+            interactions = chapter4StreetInteractions.map(
+                interaction => ({
+                    ...interaction,
+
+                    hitbox: interaction.hitbox
+
+                        ? { ...interaction.hitbox }
+
+                        : null
+                })
+            );
+        } else if (this.chapter === 3) {
             interactions = chapter3StreetInteractions;
         } else if (this.friendsPresent) {
             interactions = [
@@ -190,6 +203,11 @@ class StreetScene extends Phaser.Scene {
             this.dialog,
             this.streetController.getHandlers()
         );
+
+        // Recuperar el movimiento de Miguel.
+        if (this.chapter === 4) {
+            this.streetController.resumeEscort();
+        }
 
         // =====================================
         // EVENTOS Y GUARDADO
@@ -239,6 +257,7 @@ class StreetScene extends Phaser.Scene {
                 this.handlePageHide
             );
 
+            this.streetController?.destroy?.();
             this.endingController?.destroy();
             this.interactionManager.destroy();
             this.dialog.destroy();
@@ -322,15 +341,37 @@ class StreetScene extends Phaser.Scene {
     // =====================================
 
     createMiguel() {
+
+        const saveData = SaveManager.load();
+
+        const decisions =
+            saveData?.decisions ?? {};
+
+        // Recuperar su posición durante el viaje.
+        const savedPosition =
+
+            this.chapter === 4 &&
+            ObjectiveManager.isCurrent(
+                "meetMiguelForAirport"
+            ) &&
+            decisions.chapter4_escort_started
+
+                ? decisions.chapter4_escort_position
+
+                : null;
+
         this.miguel = new NPC(
             this,
             "Miguel",
-            590,
-            220,
+
+            savedPosition?.x ?? 590,
+
+            savedPosition?.y ?? 220,
+
             "left"
         );
 
-        this.physics.add.collider(
+        this.miguelCollider = this.physics.add.collider(
             this.player.sprite,
             this.miguel.sprite
         );
@@ -391,6 +432,10 @@ class StreetScene extends Phaser.Scene {
     // =====================================
 
     saveProgress(decisions = {}) {
+        const escortProgress =
+            this.streetController?.getEscortProgress?.()
+            ?? {};
+
         return SaveManager.save({
             scene: "StreetScene",
 
@@ -399,7 +444,10 @@ class StreetScene extends Phaser.Scene {
                 y: this.player.sprite.y
             },
 
-            decisions
+            decisions: {
+                ...escortProgress,
+                ...decisions
+            }
         });
     }
 
@@ -409,6 +457,7 @@ class StreetScene extends Phaser.Scene {
 
     handlePause() {
         this.player.resetMovement();
+        this.streetController?.pause?.();
         this.interactionManager.reset(false);
     }
 
@@ -455,7 +504,12 @@ class StreetScene extends Phaser.Scene {
     // ACTUALIZACIÓN
     // =====================================
 
-    update() {
+    update(time, delta) {
+        // Gestionar el acompañamiento de Miguel.
+        if (this.chapter === 4) {
+            this.streetController.updateEscort(delta);
+        }
+
         if (SceneUtils.isGameplayBlocked(this)) {
             this.player.resetMovement();
             return;

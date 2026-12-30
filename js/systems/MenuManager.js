@@ -40,7 +40,25 @@ class MenuManager {
     // =====================================
 
     refreshContinueButton() {
-        this.continueGameButton.disabled = !SaveManager.hasSave();
+
+        const saveData = SaveManager.load();
+
+        this.continueGameButton.disabled =
+            !SaveManager.hasSave();
+
+        const gameCompleted =
+
+            saveData?.chapter === 4 &&
+
+            saveData.decisions?.game_completed === true;
+
+        this.continueGameButton.textContent =
+
+            gameCompleted
+
+                ? "Ver final"
+
+                : "Continuar partida";
     }
 
     // =====================================

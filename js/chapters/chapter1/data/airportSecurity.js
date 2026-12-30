@@ -111,11 +111,7 @@ const airportSecurityData = {
         },
         {
             speaker: "Amanda",
-            text: "Uf, por fin. Un obstáculo menos."
-        },
-        {
-            speaker: "Marcelo",
-            text: "Amanda ha conseguido pasar el control sin que le confisquen media maleta. Milagroso."
+            text: "Uf, por fin."
         }
     ],
 
