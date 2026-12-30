@@ -6,23 +6,15 @@ const amalfiIntro = {
     lines: [
         {
             speaker: "Marcelo",
-            text: "Después de organizar el viaje, Amanda y sus amigos llegan a la Costa Amalfitana."
+            text: "Amanda y sus amigos llegan a la Costa Amalfitana."
         },
         {
             speaker: "Amanda",
-            text: "Vale, esto sí que es un buen plan."
-        },
-        {
-            speaker: "Marcelo",
-            text: "Sol, playa, pizza y absolutamente ninguna intención de estudiar Física."
+            text: "Qué bonito es esto."
         },
         {
             speaker: "Amanda",
-            text: "Por fin."
-        },
-        {
-            speaker: "Marcelo",
-            text: "Antes de empezar a gastar dinero, el grupo tendrá que ponerse de acuerdo sobre qué hacer durante el día."
+            text: "Voy a hablar con los demás para organizar el día."
         }
     ]
 };

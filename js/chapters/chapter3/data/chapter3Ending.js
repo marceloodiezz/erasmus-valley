@@ -11,23 +11,15 @@ const chapter3Ending = {
     lines: [
         {
             speaker: "Marcelo",
-            text: "Entre viajes, nuevos amigos y alguna que otra distracción, Amanda empieza a entender de qué va realmente esto del Erasmus."
+            text: "Entre viajes y nuevos amigos, los días en Salerno pasan volando."
         },
         {
             speaker: "Amanda",
-            text: "Pues creo que me estoy acostumbrando bastante bien a esta vida."
+            text: "La verdad es que estoy muy a gusto aquí."
         },
         {
             speaker: "Marcelo",
-            text: "Aunque lo de aprobar Física sigue estando pendiente."
-        },
-        {
-            speaker: "Amanda",
-            text: "Ya estás otra vez."
-        },
-        {
-            speaker: "Marcelo",
-            text: "Los días pasan, los viajes se acumulan y, casi sin darse cuenta, empieza a acercarse la Navidad."
+            text: "Y sin darte cuenta, ya casi es Navidad."
         },
         {
             speaker: "Amanda",
@@ -40,14 +32,14 @@ const chapter3Ending = {
     // =====================================
 
     completion: {
+
         heading: "CAPÍTULO 3 COMPLETADO",
 
         title: "Eurotrip",
 
         description:
-            "Amanda ha descubierto nuevos lugares, " +
-            "compartido aventuras con sus amigos y acumulado " +
-            "recuerdos que se llevará consigo.",
+            "Nuevos destinos, buenas compañías " +
+            "y muchos planes pendientes.",
 
         healthLabel: "Salud mental restante",
 
@@ -59,13 +51,14 @@ const chapter3Ending = {
     // =====================================
 
     nextChapter: {
+
         chapter: 4,
 
         title: "Operación Navidad",
 
         message:
-            "Últimos asuntos pendientes, despedidas " +
-            "y una vuelta a Asturias que no será tan fácil.",
+            "Últimas entregas, despedidas " +
+            "y vuelta a Asturias por Navidad.",
 
         available: true
     }

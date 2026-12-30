@@ -509,15 +509,11 @@ class AmalfiReturnManager {
                     },
                     {
                         speaker: "Pablo",
-                        text: "El próximo viaje lo organizamos con un poco más de tiempo."
+                        text: "El próximo viaje miramos los horarios antes."
                     },
                     {
                         speaker: "Miguel",
                         text: "Anda, que si no es por ti nos quedamos aquí."
-                    },
-                    {
-                        speaker: "Marcelo",
-                        text: "Contra todo pronóstico, Amanda y sus amigos han conseguido coger el último autobús."
                     }
                 );
 
@@ -537,10 +533,6 @@ class AmalfiReturnManager {
                     {
                         speaker: "Amanda",
                         text: "Menos mal que guardé algo de dinero."
-                    },
-                    {
-                        speaker: "Marcelo",
-                        text: "Por una vez, administrar bien el presupuesto ha servido para algo."
                     }
                 );
 
@@ -560,10 +552,6 @@ class AmalfiReturnManager {
                     {
                         speaker: "Amanda",
                         text: `Os debo ${result.borrowed} euros. Luego os hago un Bizum.`
-                    },
-                    {
-                        speaker: "Marcelo",
-                        text: "Otro viaje Erasmus que termina haciendo cuentas."
                     }
                 );
 

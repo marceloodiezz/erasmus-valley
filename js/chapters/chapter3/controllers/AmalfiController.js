@@ -149,7 +149,7 @@ class AmalfiController {
         const lines = [
             {
                 speaker: "Lara",
-                text: "Bueno, ¿qué hacemos hoy? Yo quiero pasar un rato en la playa."
+                text: "Yo quiero pasar un rato en la playa."
             },
             {
                 speaker: "Deva",
@@ -160,43 +160,29 @@ class AmalfiController {
                 text: "A mí, con que comamos bien, me vale."
             },
             {
-                speaker: "Lara",
-                text: "Tampoco hace falta que nos dejemos aquí toda la beca, ¿no?"
-            },
-            {
                 speaker: "Amanda",
-                text: "Vale, tengo treinta euros para hoy. Y necesito guardar algo para volver."
+                text: "Tengo treinta euros para hoy, pero necesito guardar dinero para el autobús."
             }
         ];
 
         // Recuperar una decisión de la maleta.
         if (inventory.includes("asturianFood")) {
-            lines.push(
-                {
-                    speaker: "Amanda",
-                    text: "También me queda comida de Asturias. Podemos aprovecharla y ahorrar algo."
-                },
-                {
-                    speaker: "Marcelo",
-                    text: "Resulta que traer media despensa de Asturias no era tan mala idea."
-                }
-            );
+
+            lines.push({
+                speaker: "Amanda",
+                text: "También me queda comida de Asturias. Podemos aprovecharla y ahorrar algo."
+            });
         }
 
-        lines.push(
-            {
-                speaker: "Pablo",
-                text: "Bueno, vamos a decidir qué hacemos y cuánto nos queremos gastar."
-            },
-            {
-                speaker: "Marcelo",
-                text: "Primera lección del turismo Erasmus: intentar pasárselo bien sin quedarse sin dinero."
-            }
-        );
+        lines.push({
+            speaker: "Pablo",
+            text: "Venga, vamos a hacer cuentas."
+        });
 
         this.scene.dialog.open({
             lines
         }, () => {
+
             const saved = this.scene.saveProgress({
                 chapter3_amalfi_stage: "budget"
             });
@@ -350,8 +336,8 @@ class AmalfiController {
 
             case "picnic":
                 lines.push({
-                    speaker: "Marcelo",
-                    text: "La comida asturiana vuelve a salvar el Erasmus de Amanda."
+                    speaker: "Pablo",
+                    text: "Menos mal que trajiste comida de Asturias."
                 });
                 break;
         }
@@ -384,14 +370,14 @@ class AmalfiController {
         // Consecuencias económicas.
         if (result.remaining >= 6) {
             lines.push({
-                speaker: "Marcelo",
-                text: `Después de organizar el día, Amanda todavía tiene ${result.remaining} euros para cualquier imprevisto.`
+                speaker: "Amanda",
+                text: `Y todavía me quedan ${result.remaining} euros por si acaso.`
             });
 
         } else {
             lines.push({
-                speaker: "Marcelo",
-                text: `Amanda ha disfrutado del día, aunque solo le quedan ${result.remaining} euros aparte del dinero del autobús.`
+                speaker: "Amanda",
+                text: `Solo me quedan ${result.remaining} euros aparte del dinero del autobús.`
             });
         }
 
@@ -402,12 +388,8 @@ class AmalfiController {
                 text: "Por cierto, Miguel está en el mirador."
             },
             {
-                speaker: "Lara",
-                text: "Anda, vete a hacerle compañía. Nosotras estaremos por aquí."
-            },
-            {
                 speaker: "Amanda",
-                text: "Bueno, voy a ver qué hace."
+                text: "Voy a ver qué hace."
             }
         );
 

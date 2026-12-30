@@ -5,11 +5,7 @@
 const chapter3MeetingDialogue = [
     {
         speaker: "Lara",
-        text: "Amanda! Por fin llegas."
-    },
-    {
-        speaker: "Amanda",
-        text: "Bueno, tampoco he tardado tanto."
+        text: "¡Amanda! Por fin llegas."
     },
     {
         speaker: "Deva",
@@ -17,15 +13,15 @@ const chapter3MeetingDialogue = [
     },
     {
         speaker: "Miguel",
-        text: "Buenas, encantado!"
+        text: "¡Buenas, encantado!"
     },
     {
         speaker: "Amanda",
-        text: "Igualmente! De dónde eres?"
+        text: "¡Igualmente! ¿De dónde eres?"
     },
     {
         speaker: "Miguel",
-        text: "De Sevilla. Y tú?"
+        text: "De Sevilla. ¿Y tú?"
     },
     {
         speaker: "Amanda",
@@ -33,27 +29,15 @@ const chapter3MeetingDialogue = [
     },
     {
         speaker: "Marcelo",
-        text: "Una asturiana y un sevillano. Esto promete."
+        text: "Una asturiana y un sevillano. Y si no, siempre queda el amigo asturiano..."
     },
     {
         speaker: "Amanda",
-        text: "Marcelo, por favor."
-    },
-    {
-        speaker: "Marcelo",
-        text: "Sino también puede ser su amigo el asturiano, barriendo un poco más cerca de casa..."
-    },
-    {
-        speaker: "Amanda",
-        text: "Déjate de tonterías. A mi me interesa encontrar si eso algún italiano."
+        text: "Déjate de tonterías. A mí, si acaso, me interesa conocer a algún italiano."
     },
     {
         speaker: "Pablo",
         text: "Oye, ¿y si organizamos algún viaje entre todos?"
-    },
-    {
-        speaker: "Lara",
-        text: "Después de tantas clases, nos vendría bien una escapada."
     },
     {
         speaker: "Miguel",
