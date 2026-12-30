@@ -3,6 +3,13 @@ class ReturnAirportController {
     constructor(scene) {
 
         this.scene = scene;
+
+        this.walletChallenge =
+            new WalletChallengeManager(
+
+                actionId =>
+                    this.performWalletAction(actionId)
+            );
     }
 
     // =====================================
@@ -95,11 +102,7 @@ class ReturnAirportController {
             )
         ) {
 
-            this.scene.dialog.open({
-
-                lines:
-                    chapter4WalletIncident.pendingLines
-            });
+            this.openWalletChallenge();
 
             return;
         }
@@ -159,24 +162,8 @@ class ReturnAirportController {
                 return;
             }
 
-            // Garantizar que existe el checkpoint.
-            if (!this.createCheckpoint()) {
-
-                alert(
-                    "No se pudo crear el punto de control."
-                );
-
-                return;
-            }
-
-            // La resolución se implementará
-            // durante el bloque 13.7.
-            this.scene.dialog.open({
-
-                speaker: "Amanda",
-
-                text: "Tengo que solucionar lo de la documentación antes de continuar."
-            });
+            // Recuperar el minijuego pendiente.
+            this.openWalletChallenge();
 
             return;
         }
@@ -186,6 +173,405 @@ class ReturnAirportController {
             speaker: "Personal de facturación",
 
             text: "Buon viaggio!"
+        });
+    }
+
+    // =====================================
+    // ABRIR MINIJUEGO DE LA CARTERA
+    // =====================================
+
+    openWalletChallenge() {
+
+        const saveData = SaveManager.load();
+
+        if (
+            saveData?.chapter !== 4 ||
+
+            saveData.mentalHealth <= 0 ||
+
+            !saveData.decisions.chapter4_wallet_lost ||
+
+            saveData.decisions.chapter4_wallet_incident_resolved ||
+
+            !ObjectiveManager.isCurrent(
+                "resolveWalletIncident"
+            )
+        ) {
+
+            return false;
+        }
+
+        if (!this.createCheckpoint()) {
+
+            alert(
+                "No se pudo crear el punto de control."
+            );
+
+            return false;
+        }
+
+        this.scene.player.resetMovement();
+
+        this.scene.miguel.stop();
+
+        this.scene.interactionManager.reset(false);
+
+        this.walletChallenge.open();
+
+        return true;
+    }
+
+    // =====================================
+    // REALIZAR UNA ACCIÓN
+    // =====================================
+
+    performWalletAction(actionId) {
+
+        const saveData = SaveManager.load();
+
+        if (
+            saveData?.chapter !== 4 ||
+
+            saveData.mentalHealth <= 0 ||
+
+            !saveData.decisions.chapter4_wallet_lost ||
+
+            !ObjectiveManager.isCurrent(
+                "resolveWalletIncident"
+            )
+        ) {
+
+            return false;
+        }
+
+        const decisions = saveData.decisions;
+
+        const state =
+            getWalletChallengeState(decisions);
+
+        const action =
+            walletChallenge.actions.find(
+                item => item.id === actionId
+            );
+
+        // Validar la acción seleccionada.
+        if (
+            !action ||
+
+            state.actions.includes(actionId) ||
+
+            state.remaining < action.cost ||
+
+            state.success ||
+
+            state.failed
+        ) {
+
+            return false;
+        }
+
+        const updatedProgress = {
+
+            actions: [
+                ...state.actions,
+                actionId
+            ]
+        };
+
+        // Calcular el nuevo estado sin modificar
+        // todavía la partida guardada.
+        const updatedDecisions = {
+
+            ...decisions,
+
+            chapter4_wallet_resolution_progress:
+                updatedProgress
+        };
+
+        const updatedState =
+            getWalletChallengeState(updatedDecisions);
+
+        // Se han completado todas las tareas.
+        if (updatedState.success) {
+
+            return this.completeWalletChallenge(
+                updatedState,
+                true
+            );
+        }
+
+        // Ya no queda tiempo suficiente.
+        if (updatedState.failed) {
+
+            return this.completeWalletChallenge(
+                updatedState,
+                false
+            );
+        }
+
+        // Guardar el progreso de cada acción.
+        const saved = this.scene.saveProgress({
+
+            chapter4_wallet_resolution_progress:
+                updatedProgress
+        });
+
+        return saved;
+    }
+
+    // =====================================
+    // COMPLETAR INCIDENTE DE LA CARTERA
+    // =====================================
+
+    completeWalletChallenge(state, success) {
+
+        const saveData = SaveManager.load();
+
+        if (
+            !saveData ||
+
+            saveData.chapter !== 4 ||
+
+            saveData.mentalHealth <= 0 ||
+
+            !ObjectiveManager.isCurrent(
+                "resolveWalletIncident"
+            )
+        ) {
+
+            return false;
+        }
+
+        const healthChange = success
+
+            ? walletChallenge.reward
+
+            : -walletChallenge.penalty;
+
+        const newHealth =
+            MentalHealthManager.clamp(
+
+                saveData.mentalHealth +
+                healthChange
+            );
+
+        const result = {
+
+            mode: success
+                ? "success"
+                : "assisted",
+
+            actions: [...state.actions],
+
+            spentTime: state.spent,
+
+            remainingTime: state.remaining,
+
+            completedRequired:
+                state.completedRequired,
+
+            healthChange:
+                newHealth - saveData.mentalHealth
+        };
+
+        // =====================================
+        // ERASMUS OVER
+        // =====================================
+
+        if (newHealth <= 0) {
+
+            const health =
+                MentalHealthManager.change(
+
+                    healthChange,
+
+                    {
+                        chapter4_wallet_resolution_progress: {
+
+                            actions: [...state.actions]
+                        },
+
+                        chapter4_wallet_attempt_failed: true
+                    }
+                );
+
+            if (health === null) {
+
+                return false;
+            }
+
+            this.walletChallenge.close();
+
+            return true;
+        }
+
+        // =====================================
+        // REGISTRAR RESULTADO Y AVANZAR
+        // =====================================
+
+        const completed = ObjectiveManager.complete(
+
+            "resolveWalletIncident",
+
+            {
+                mentalHealth: newHealth,
+
+                scene: "ReturnAirportScene",
+
+                player: {
+                    x: this.scene.player.sprite.x,
+
+                    y: this.scene.player.sprite.y
+                },
+
+                decisions: {
+
+                    chapter4_wallet_resolution_progress: {
+
+                        actions: [...state.actions]
+                    },
+
+                    chapter4_wallet_result: result,
+
+                    chapter4_wallet_incident_resolved: true,
+
+                    chapter4_wallet_lost: true,
+
+                    chapter4_passport_available: true,
+
+                    chapter4_checkin_completed: true
+                }
+            }
+        );
+
+        if (!completed) {
+
+            return false;
+        }
+
+        this.walletChallenge.close();
+
+        HUDManager.refresh();
+
+        this.showWalletResolution(result);
+
+        return true;
+    }
+
+    // =====================================
+    // CONVERSACIÓN FINAL DEL INCIDENTE
+    // =====================================
+
+    showWalletResolution(result) {
+
+        const lines = [];
+
+        if (result.mode === "success") {
+
+            lines.push(
+                {
+                    speaker: "Marcelo",
+
+                    text: `Amanda ha conseguido organizarse y todavía le quedan ${result.remainingTime} minutos.`
+                },
+                {
+                    speaker: "Amanda",
+
+                    text: "Bueno, parece que al final voy a poder coger el vuelo."
+                },
+                {
+                    speaker: "Miguel",
+
+                    text: "¿Ves? No iba a ser para tanto."
+                },
+                {
+                    speaker: "Marcelo",
+
+                    text: "La cartera sigue desaparecida, pero Amanda ha evitado una crisis Erasmus mayor."
+                }
+            );
+
+        } else {
+
+            lines.push(
+                {
+                    speaker: "Amanda",
+
+                    text: "Joder. Estoy perdiendo demasiado tiempo y sigo sin encontrar la cartera."
+                },
+                {
+                    speaker: "Miguel",
+
+                    text: "Eh, tranquila. Vamos a centrarnos en lo que podemos solucionar ahora."
+                },
+                {
+                    speaker: "Marcelo",
+
+                    text: "Con la ayuda de Miguel, Amanda consigue organizar la documentación y continuar con la facturación."
+                },
+                {
+                    speaker: "Amanda",
+
+                    text: "No sé qué habría hecho sin ti."
+                },
+                {
+                    speaker: "Miguel",
+
+                    text: "Pues probablemente seguir buscando la cartera."
+                }
+            );
+        }
+
+        lines.push(
+            {
+                speaker: "Personal de facturación",
+
+                text: "Va bene. Buon viaggio e buon Natale!"
+            },
+            {
+                speaker: "Amanda",
+
+                text: "Grazie mille!"
+            },
+            {
+                speaker: "Miguel",
+
+                text: "Bueno, pues ya está. Lo has conseguido."
+            },
+            {
+                speaker: "Amanda",
+
+                text: "Y acuérdate de que mis padres no saben nada."
+            },
+            {
+                speaker: "Miguel",
+
+                text: "Tranquila, no voy a decir nada."
+            },
+            {
+                speaker: "Marcelo",
+
+                text: "Segunda cartera perdida. Un pasaporte salvador. Y otro motivo más para darle puntos a Miguel en el Contador."
+            },
+            {
+                speaker: "Amanda",
+
+                text: "No te voy a decir que no."
+            },
+            {
+                speaker: "Marcelo",
+
+                text: "Ahora solo queda despedirse de Miguel y coger el vuelo de vuelta a Asturias."
+            }
+        );
+
+        this.scene.miguel.facePlayer(
+            this.scene.player
+        );
+
+        this.scene.dialog.open({
+
+            lines
         });
     }
 
@@ -304,7 +690,8 @@ class ReturnAirportController {
             return false;
         }
 
-        return true;
+        // Comenzar automáticamente el minijuego.
+        return this.openWalletChallenge();
     }
 
     // =====================================
@@ -703,5 +1090,14 @@ class ReturnAirportController {
                 this.interactWithEntrance();
             }
         };
+    }
+
+    // =====================================
+    // LIMPIEZA
+    // =====================================
+
+    destroy() {
+
+        this.walletChallenge.destroy();
     }
 }

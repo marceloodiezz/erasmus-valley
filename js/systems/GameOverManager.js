@@ -37,11 +37,13 @@ class GameOverManager {
         },
 
         packReturnSuitcase: {
-            comment:
-                "Amanda ha conseguido convertir las vacaciones de Navidad en una mudanza internacional.",
+            comment: "Amanda ha conseguido convertir las vacaciones de Navidad en una mudanza internacional.",
+            checkpoint: "Preparar la maleta de vuelta"
+        },
 
-            checkpoint:
-                "Preparar la maleta de vuelta"
+        resolveWalletIncident: {
+            comment: "Amanda ha perdido dos carteras de Tromsø y la última neurona que le quedaba.",
+            checkpoint: "Incidente de la cartera"
         }
     };
 

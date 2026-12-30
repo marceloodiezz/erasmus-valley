@@ -3468,3 +3468,264 @@ body {
         padding: 8px;
     }
 }
+
+/* =====================================
+   MINIJUEGO: INCIDENTE DE LA CARTERA
+   ===================================== */
+
+#wallet-challenge {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 16px;
+
+    background: rgba(10, 22, 25, 0.85);
+}
+
+#wallet-challenge.hidden {
+    display: none;
+}
+
+#wallet-challenge-close {
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    background: #e5bd79;
+    color: #49321e;
+
+    border: 2px solid #745635;
+    border-radius: 4px;
+
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.wallet-challenge-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 18px 22px;
+}
+
+.wallet-instructions {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* DOCUMENTACIÓN */
+
+.wallet-documents {
+    display: flex;
+    gap: 12px;
+
+    padding: 10px;
+
+    background: #e6d5b3;
+    border: 1px solid #cbb895;
+    border-radius: 5px;
+}
+
+.wallet-document {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    flex: 1;
+
+    color: #385e40;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.wallet-document img {
+    width: 48px;
+    height: 48px;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.wallet-document.lost {
+    color: #a63d36;
+}
+
+.wallet-document.lost img {
+    opacity: 0.4;
+    filter: grayscale(100%);
+}
+
+/* TIEMPO DISPONIBLE */
+
+.wallet-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.wallet-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.wallet-stats span {
+    font-size: 12px;
+    color: #80542f;
+}
+
+.wallet-stats strong {
+    font-size: 22px;
+}
+
+.wallet-time-track {
+    height: 12px;
+
+    overflow: hidden;
+
+    background: #d7c6a5;
+    border-radius: 6px;
+}
+
+#wallet-time-fill {
+    height: 100%;
+    width: 100%;
+
+    background: #78966b;
+
+    transition: width 0.2s ease;
+}
+
+#wallet-time-fill.warning {
+    background: #c49343;
+}
+
+#wallet-time-fill.danger {
+    background: #b95748;
+}
+
+/* ACCIONES */
+
+#wallet-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.wallet-action {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 10px;
+
+    background: #f9eed3;
+    color: #49321e;
+
+    border: 2px solid #c2aa81;
+    border-radius: 5px;
+
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.wallet-action strong {
+    font-size: 13px;
+}
+
+.wallet-action small {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.wallet-action-cost {
+    margin-top: 4px;
+
+    font-weight: bold;
+    font-size: 12px;
+    color: #80542f;
+}
+
+.wallet-action:not(:disabled):hover {
+    background: #f6dfad;
+    border-color: #9c794d;
+}
+
+.wallet-action:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.wallet-action.completed {
+    background: #dce5c5;
+    border-color: #78966b;
+
+    opacity: 1;
+}
+
+#wallet-feedback {
+    min-height: 18px;
+
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.4;
+    color: #49321e;
+}
+
+#wallet-feedback.error {
+    color: #a63d36;
+}
+
+/* ADAPTACIÓN A MÓVILES EN HORIZONTAL */
+
+@media (max-height: 450px) {
+
+    #wallet-challenge {
+        padding: 8px;
+    }
+
+    .wallet-challenge-body {
+        gap: 8px;
+        padding: 10px 14px;
+    }
+
+    .wallet-documents {
+        padding: 5px;
+    }
+
+    .wallet-document img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .wallet-action {
+        padding: 7px;
+    }
+
+    .wallet-stats strong {
+        font-size: 18px;
+    }
+
+    .wallet-instructions {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    #wallet-actions {
+        grid-template-columns: 1fr;
+    }
+}

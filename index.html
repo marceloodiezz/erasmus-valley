@@ -760,6 +760,119 @@
 
     </section>
 
+    <!-- Minijuego: Resolución del incidente de la cartera -->
+
+    <section
+        id="wallet-challenge"
+        class="hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wallet-challenge-title"
+    >
+
+        <div class="suitcase-window">
+
+            <header class="suitcase-header">
+
+                <div>
+                    <span class="suitcase-destination">
+                        OPERACIÓN NAVIDAD · AEROPUERTO
+                    </span>
+
+                    <h2 id="wallet-challenge-title">
+                        Salva tu vuelo
+                    </h2>
+                </div>
+
+                <button
+                    id="wallet-challenge-close"
+                    type="button"
+                    aria-label="Cerrar"
+                >
+                    ×
+                </button>
+
+            </header>
+
+            <div class="wallet-challenge-body">
+
+                <p class="wallet-instructions">
+                    Tienes poco tiempo. Prioriza las acciones
+                    necesarias para continuar tu viaje.
+                    Cada acción consume minutos.
+                </p>
+
+                <!-- Estado de las pertenencias -->
+
+                <div class="wallet-documents">
+
+                    <div class="wallet-document lost">
+
+                        <img
+                            src="assets/items/cartera_64x64.png"
+                            alt="Cartera perdida"
+                        >
+
+                        <span>Cartera perdida</span>
+
+                    </div>
+
+                    <div class="wallet-document">
+
+                        <img
+                            src="assets/items/pasaporte_64x64.png"
+                            alt="Pasaporte"
+                        >
+
+                        <span>Pasaporte disponible</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Tiempo y progreso -->
+
+                <div class="wallet-stats">
+
+                    <div>
+                        <span>Tiempo disponible</span>
+
+                        <strong id="wallet-time">
+                            12 min
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Tareas necesarias</span>
+
+                        <strong id="wallet-progress">
+                            0 / 3
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="wallet-time-track">
+
+                    <div id="wallet-time-fill"></div>
+
+                </div>
+
+                <!-- Acciones generadas dinámicamente -->
+
+                <div id="wallet-actions"></div>
+
+                <p
+                    id="wallet-feedback"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
     <!-- Botón temporal para volver al menú -->
     <button id="back-menu" class="game-button hidden">
         Volver al menú
@@ -944,9 +1057,11 @@
     <script src="js/chapters/chapter4/data/chapter4AirportJourney.js"></script>
     <script src="js/chapters/chapter4/data/returnAirportInteractions.js"></script>
     <script src="js/chapters/chapter4/data/chapter4WalletIncident.js"></script>
+    <script src="js/chapters/chapter4/data/walletChallenge.js"></script>
 
     <!-- Minijuegos del capítulo 4 -->
-     <script src="js/chapters/chapter4/minigames/UniversityTasksManager.js"></script>
+    <script src="js/chapters/chapter4/minigames/UniversityTasksManager.js"></script>
+    <script src="js/chapters/chapter4/minigames/WalletChallengeManager.js"></script>
 
     <!-- Controladores del capítulo 4 -->
     <script src="js/chapters/chapter4/controllers/Chapter4ApartmentController.js"></script>
