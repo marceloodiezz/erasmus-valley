@@ -633,24 +633,12 @@ class ReturnAirportController {
 
             lines.push(
                 {
-                    speaker: "Marcelo",
-
-                    text: `Amanda ha conseguido organizarse y todavía le quedan ${result.remainingTime} minutos.`
-                },
-                {
                     speaker: "Amanda",
-
-                    text: "Bueno, parece que al final voy a poder coger el vuelo."
+                    text: `Bueno, solucionado. Todavía me quedan ${result.remainingTime} minutos.`
                 },
                 {
                     speaker: "Miguel",
-
-                    text: "¿Ves? No iba a ser para tanto."
-                },
-                {
-                    speaker: "Marcelo",
-
-                    text: "La cartera sigue desaparecida, pero Amanda ha evitado una crisis Erasmus mayor."
+                    text: "¿Ves? Al final lo has arreglado."
                 }
             );
 
@@ -659,28 +647,19 @@ class ReturnAirportController {
             lines.push(
                 {
                     speaker: "Amanda",
-
-                    text: "Joder. Estoy perdiendo demasiado tiempo y sigo sin encontrar la cartera."
+                    text: "Joder. Estoy perdiendo demasiado tiempo."
                 },
                 {
                     speaker: "Miguel",
-
-                    text: "Eh, tranquila. Vamos a centrarnos en lo que podemos solucionar ahora."
+                    text: "Venga, yo te ayudo. Vamos a organizar lo que queda."
                 },
                 {
                     speaker: "Marcelo",
-
-                    text: "Con la ayuda de Miguel, Amanda consigue organizar la documentación y continuar con la facturación."
+                    text: "Con la ayuda de Miguel, Amanda consigue terminar la facturación."
                 },
                 {
                     speaker: "Amanda",
-
-                    text: "No sé qué habría hecho sin ti."
-                },
-                {
-                    speaker: "Miguel",
-
-                    text: "Pues probablemente seguir buscando la cartera."
+                    text: "Muchísimas gracias."
                 }
             );
         }
@@ -688,43 +667,15 @@ class ReturnAirportController {
         lines.push(
             {
                 speaker: "Personal de facturación",
-
                 text: "Va bene. Buon viaggio e buon Natale!"
             },
             {
                 speaker: "Amanda",
-
                 text: "Grazie mille!"
             },
             {
                 speaker: "Miguel",
-
-                text: "Bueno, pues ya está. Lo has conseguido."
-            },
-            {
-                speaker: "Amanda",
-
-                text: "Y acuérdate de que mis padres no saben nada."
-            },
-            {
-                speaker: "Miguel",
-
-                text: "Tranquila, no voy a decir nada."
-            },
-            {
-                speaker: "Marcelo",
-
-                text: "Segunda cartera perdida. Un pasaporte salvador. Y otro motivo más para darle puntos a Miguel en el Contador."
-            },
-            {
-                speaker: "Amanda",
-
-                text: "No te voy a decir que no."
-            },
-            {
-                speaker: "Marcelo",
-
-                text: "Ahora solo queda despedirse de Miguel y coger el vuelo de vuelta a Asturias."
+                text: "Bueno, parece que ya está todo."
             }
         );
 
@@ -733,7 +684,6 @@ class ReturnAirportController {
         );
 
         this.scene.dialog.open({
-
             lines
         });
     }

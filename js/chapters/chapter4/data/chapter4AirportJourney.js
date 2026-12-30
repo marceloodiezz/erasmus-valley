@@ -82,7 +82,7 @@ function createChapter4AirportJourneyDialogue(
         },
         {
             speaker: "Amanda",
-            text: "Sí. Me ha costado, pero he conseguido cerrar la maleta."
+            text: "Sí. Milagrosamente he conseguido cerrar la maleta."
         },
         {
             speaker: "Miguel",
@@ -91,14 +91,6 @@ function createChapter4AirportJourneyDialogue(
         {
             speaker: "Amanda",
             text: "Creo que no. Tengo todo controlado."
-        },
-        {
-            speaker: "Marcelo",
-            text: "La confianza de Amanda siempre ha sido admirable."
-        },
-        {
-            speaker: "Amanda",
-            text: "No empieces."
         }
     ];
 
@@ -115,15 +107,11 @@ function createChapter4AirportJourneyDialogue(
             lines.push(
                 {
                     speaker: "Amanda",
-                    text: "Gracias por acompañarme. Así se hace un poco menos aburrido el viaje."
+                    text: "Gracias por acompañarme. Así se hace bastante más entretenido el viaje."
                 },
                 {
                     speaker: "Miguel",
-                    text: "¿Solo un poco?"
-                },
-                {
-                    speaker: "Amanda",
-                    text: "Bueno, bastante."
+                    text: "¡Para eso estamos!"
                 }
             );
 
@@ -139,10 +127,6 @@ function createChapter4AirportJourneyDialogue(
                 {
                     speaker: "Amanda",
                     text: "Tampoco te vengas arriba."
-                },
-                {
-                    speaker: "Miguel",
-                    text: "Qué mala eres."
                 }
             );
 
@@ -153,7 +137,7 @@ function createChapter4AirportJourneyDialogue(
             lines.push(
                 {
                     speaker: "Amanda",
-                    text: "Muchas gracias por acompañarme hasta el aeropuerto."
+                    text: "Muchas gracias por acompañarme."
                 },
                 {
                     speaker: "Miguel",
@@ -162,72 +146,10 @@ function createChapter4AirportJourneyDialogue(
             );
     }
 
-    // =====================================
-    // RECORDAR LOS PLANES PENDIENTES
-    // =====================================
-
-    switch (decisions.chapter3_miguel_future_plan) {
-
-        case "dinner":
-
-            lines.push(
-                {
-                    speaker: "Miguel",
-                    text: "Que sepas que todavía tenemos una cena pendiente."
-                },
-                {
-                    speaker: "Amanda",
-                    text: "Para cuando vuelva."
-                }
-            );
-
-            break;
-
-        case "trip":
-
-            lines.push(
-                {
-                    speaker: "Miguel",
-                    text: "En enero tendremos que organizar ese viaje pendiente."
-                },
-                {
-                    speaker: "Amanda",
-                    text: "Eso seguro."
-                }
-            );
-
-            break;
-
-        case "movie":
-
-            lines.push(
-                {
-                    speaker: "Miguel",
-                    text: "Nos queda alguna película pendiente, ¿no?"
-                },
-                {
-                    speaker: "Amanda",
-                    text: "Unas cuantas."
-                },
-                {
-                    speaker: "Marcelo",
-                    text: "A ver si la próxima consiguen verla entera."
-                }
-            );
-
-            break;
-    }
-
-    lines.push(
-        {
-            speaker: "Miguel",
-            text: "Venga, vamos tirando."
-        },
-        {
-            speaker: "Amanda",
-            text: "Vamos."
-        }
-    );
+    lines.push({
+        speaker: "Miguel",
+        text: "Venga, vamos tirando hacia la parada."
+    });
 
     return lines;
 }

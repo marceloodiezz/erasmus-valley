@@ -119,7 +119,6 @@ class Chapter4ApartmentController {
     showSuitcaseIntroduction() {
 
         this.scene.dialog.open({
-
             lines: [
                 {
                     speaker: "Amanda",
@@ -127,39 +126,19 @@ class Chapter4ApartmentController {
                 },
                 {
                     speaker: "Marcelo",
-                    text: "Veinte kilos. Exactamente el mismo problema que cuando empezó tu Erasmus."
+                    text: "Veinte kilos, igual que en el viaje de ida."
                 },
                 {
                     speaker: "Amanda",
-                    text: "Pero ahora tengo muchas más cosas."
+                    text: "La diferencia es que ahora tengo muchas más cosas."
                 },
                 {
                     speaker: "Marcelo",
-                    text: "Lo primero, comprueba que tienes toda la documentación."
+                    text: "Acuérdate de llevar la documentación contigo."
                 },
                 {
                     speaker: "Amanda",
-                    text: "Sí. Tengo el pasaporte y la cartera."
-                },
-                {
-                    speaker: "Marcelo",
-                    text: "¿La cartera de Tromsø?"
-                },
-                {
-                    speaker: "Amanda",
-                    text: "Sí, la que me compré igual a la que me robaron en Valencia."
-                },
-                {
-                    speaker: "Marcelo",
-                    text: "Dos carteras idénticas compradas en Tromsø. Te gustaba bastante el modelo, por lo que veo."
-                },
-                {
-                    speaker: "Amanda",
-                    text: "Mucho."
-                },
-                {
-                    speaker: "Marcelo",
-                    text: "Lleva la cartera y el pasaporte contigo. El resto, a ver cómo lo metes en veinte kilos."
+                    text: "Sí, tengo la cartera y el pasaporte."
                 }
             ]
 
@@ -326,16 +305,6 @@ class Chapter4ApartmentController {
                 text: this.suitcaseConfig.completion.amanda
             }
         ];
-
-        // Comentarios según el equipaje elegido.
-        if (items.includes("physicsBooks")) {
-
-            lines.push({
-                speaker: "Marcelo",
-
-                text: "Y también los libros de Física. Mucha confianza en tus ganas de estudiar durante las vacaciones."
-            });
-        }
 
         if (items.includes("italianFood")) {
 

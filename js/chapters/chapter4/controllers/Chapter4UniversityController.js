@@ -55,91 +55,36 @@ class Chapter4UniversityController {
             {
                 speaker: "Amanda",
                 text: "Prontissima!"
-            },
-            {
-                speaker: "Profesor",
-                text: "Allora ci mancano soltanto le ultime consegne."
             }
         ];
 
-        // =====================================
-        // RECUERDOS DEL CAPÍTULO 2
-        // =====================================
-
+        // Recordar el resultado de la primera clase.
         const score =
             decisions.chapter2_physics_score;
 
         if (score === 3) {
 
-            lines.push(
-                {
-                    speaker: "Profesor",
-                    text: "Hai iniziato molto bene il semestre. Continua così!"
-                },
-                {
-                    speaker: "Marcelo",
-                    text: "El profesor todavía recuerda aquel impecable tres de tres."
-                }
-            );
+            lines.push({
+                speaker: "Profesor",
+                text: "Hai iniziato molto bene il semestre. Continua così!"
+            });
 
         } else if (Number.isInteger(score)) {
 
-            lines.push(
-                {
-                    speaker: "Profesor",
-                    text: "All'inizio eri un po' distratta, ma sei migliorata."
-                },
-                {
-                    speaker: "Amanda",
-                    text: "Bueno, algo habré aprendido estos meses."
-                }
-            );
-        }
-
-        // =====================================
-        // RECUERDOS DEL LEARNING AGREEMENT
-        // =====================================
-
-        if (
-            decisions.erasmus_spritz === "accepted"
-        ) {
-
-            lines.push(
-                {
-                    speaker: "Marcelo",
-                    text: "Por cierto, ¿qué tal las prácticas de Termodinámica del Aperol Spritz?"
-                },
-                {
-                    speaker: "Amanda",
-                    text: "Esa asignatura la llevo fenomenal."
-                }
-            );
-        }
-
-        if (
-            decisions.erasmus_awakening === "accepted"
-        ) {
-
-            lines.push(
-                {
-                    speaker: "Marcelo",
-                    text: "¿Y Mecánica de llegar a clase después de salir?"
-                },
-                {
-                    speaker: "Amanda",
-                    text: "Esa requiere bastante más esfuerzo."
-                }
-            );
+            lines.push({
+                speaker: "Profesor",
+                text: "Sei migliorata molto dall'inizio del semestre."
+            });
         }
 
         lines.push(
             {
                 speaker: "Profesor",
-                text: "Controlla bene i file prima di inviarli. Niente versioni incomplete!"
+                text: "Mancano soltanto le ultime consegne. Controlla bene i file prima di inviarli!"
             },
             {
                 speaker: "Amanda",
-                text: "Vale, solo tengo que comprobar que estoy entregando los archivos correctos."
+                text: "Vale, tengo que entregar las versiones correctas de los trabajos."
             }
         );
 
@@ -345,10 +290,6 @@ class Chapter4UniversityController {
                 {
                     speaker: "Amanda",
                     text: "Grazie, professore. Buon Natale!"
-                },
-                {
-                    speaker: "Marcelo",
-                    text: "Contra todo pronóstico, Amanda ha conseguido llegar a Navidad sin abandonar la carrera."
                 },
                 {
                     speaker: "Amanda",

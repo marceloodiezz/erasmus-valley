@@ -124,11 +124,6 @@ const chapter4AirportDeparture = {
             text: "A ver, tengo que encontrar mi vuelo de vuelta a Asturias."
         },
         {
-            speaker: "Marcelo",
-
-            text: "Busca el vuelo ER2027 en el panel de salidas."
-        },
-        {
             speaker: "Amanda",
 
             text: "Por favor, que no haya ningún cambio de última hora."
@@ -141,11 +136,6 @@ const chapter4AirportDeparture = {
 
             text: "¡Ahí está! Parece que el vuelo sale a tiempo."
         },
-        {
-            speaker: "Marcelo",
-
-            text: "Pues ahora solo queda encontrar la puerta correcta."
-        }
     ],
 
     boardNotReady: {
@@ -174,14 +164,6 @@ const chapter4AirportDeparture = {
 
     securityLines: [
         {
-            speaker: "Marcelo",
-            text: "Después de todo lo ocurrido, Amanda llega finalmente al control de seguridad."
-        },
-        {
-            speaker: "Amanda",
-            text: "Por favor, que no haya ningún problema más."
-        },
-        {
             speaker: "Personal de seguridad",
             text: "Il passaporto, per favore."
         },
@@ -191,7 +173,6 @@ const chapter4AirportDeparture = {
 
             image: {
                 src: chapter4WalletIncident.assets.passport,
-
                 alt: "Pasaporte de Amanda"
             }
         },
@@ -200,12 +181,8 @@ const chapter4AirportDeparture = {
             text: "Perfetto. Buon viaggio!"
         },
         {
-            speaker: "Marcelo",
-            text: "Sorprendentemente, Amanda ha conseguido pasar el control de seguridad sin protagonizar otro incidente."
-        },
-        {
             speaker: "Amanda",
-            text: "No sabes cuánto agradezco tener este pasaporte."
+            text: "¡Listo! Ahora a buscar mi vuelo."
         }
     ],
 
@@ -220,11 +197,10 @@ const chapter4AirportDeparture = {
         },
         {
             speaker: "Amanda",
-            text: "Aquí tienes.",
+            text: "Ecco qua.",
 
             image: {
                 src: chapter4WalletIncident.assets.passport,
-
                 alt: "Pasaporte de Amanda"
             }
         },
@@ -238,22 +214,14 @@ const chapter4AirportDeparture = {
         },
         {
             speaker: "Marcelo",
-            text: "Después de varios meses en Italia, ha llegado el momento de volver a Asturias."
-        },
-        {
-            speaker: "Marcelo",
-            text: "Amanda vuelve con nuevos amigos, muchas historias que contar y alguna que otra que será mejor no contar."
-        },
-        {
-            speaker: "Amanda",
-            text: "Sobre todo lo de la cartera."
-        },
-        {
-            speaker: "Marcelo",
-            text: "Y así termina la primera parte de su aventura Erasmus."
+            text: "Después de varios meses en Italia, toca volver a casa."
         }
     ]
 };
+
+// =====================================
+// DESPEDIDA DE MIGUEL
+// =====================================
 
 // =====================================
 // DESPEDIDA DE MIGUEL
@@ -270,46 +238,13 @@ function createChapter4MiguelGoodbye(
         },
         {
             speaker: "Amanda",
-            text: "Sí. Después de todo el espectáculo de la cartera, por fin."
+            text: "Muchas gracias por acompañarme hasta aquí. Y por todo."
         },
         {
             speaker: "Miguel",
-            text: "Al menos tienes una buena historia para contar."
-        },
-        {
-            speaker: "Amanda",
-            text: "Una historia que no va a salir de este aeropuerto."
-        },
-        {
-            speaker: "Miguel",
-            text: "Prometido."
-        },
-        {
-            speaker: "Amanda",
-            text: "Muchas gracias por acompañarme hasta aquí. Y por ayudarme con todo."
+            text: "No hay de qué, mujer."
         }
     ];
-
-    // =====================================
-    // RESULTADO DEL INCIDENTE
-    // =====================================
-
-    if (
-        decisions.chapter4_wallet_result?.mode ===
-        "assisted"
-    ) {
-
-        lines.push(
-            {
-                speaker: "Miguel",
-                text: "Para eso estamos. Tampoco iba a dejar que perdieras el avión."
-            },
-            {
-                speaker: "Amanda",
-                text: "Menos mal que viniste conmigo."
-            }
-        );
-    }
 
     // =====================================
     // RECORDAR LA CONVERSACIÓN DE AMALFI
@@ -329,10 +264,6 @@ function createChapter4MiguelGoodbye(
                 {
                     speaker: "Amanda",
                     text: "Bueno, tampoco voy a estar fuera tanto tiempo."
-                },
-                {
-                    speaker: "Miguel",
-                    text: "Ya, pero no es lo mismo."
                 }
             );
 
@@ -343,15 +274,11 @@ function createChapter4MiguelGoodbye(
             lines.push(
                 {
                     speaker: "Miguel",
-                    text: "Bueno, ¿y ahora quién me va a aguantar hasta enero?"
+                    text: "¿Y ahora quién me va a aguantar hasta enero?"
                 },
                 {
                     speaker: "Amanda",
-                    text: "No sé. Aprovecha para descansar de mí."
-                },
-                {
-                    speaker: "Miguel",
-                    text: "Tampoco hace falta exagerar."
+                    text: "Aprovecha para descansar de mí."
                 }
             );
 
@@ -359,16 +286,10 @@ function createChapter4MiguelGoodbye(
 
         default:
 
-            lines.push(
-                {
-                    speaker: "Miguel",
-                    text: "Ya verás como pasan rápido las vacaciones."
-                },
-                {
-                    speaker: "Amanda",
-                    text: "Sí. En nada estamos otra vez en Salerno."
-                }
-            );
+            lines.push({
+                speaker: "Miguel",
+                text: "En nada estamos todos otra vez en Salerno."
+            });
     }
 
     // =====================================
@@ -392,7 +313,7 @@ function createChapter4MiguelGoodbye(
 
             lines.push({
                 speaker: "Miguel",
-                text: "No te olvides de que tenemos un viaje que organizar en enero."
+                text: "No te olvides del viaje que tenemos que organizar en enero."
             });
 
             break;
@@ -426,48 +347,31 @@ function createChapter4MiguelGoodbye(
             choices: [
                 {
                     id: "affectionate",
-
                     text: "Te voy a echar de menos.",
-
                     speaker: "Miguel",
-
                     response: "Yo también. Nos vemos muy pronto."
                 },
                 {
                     id: "tease",
-
                     text: "No te acostumbres a estar sin mí.",
-
                     speaker: "Miguel",
-
                     response: "Tranquila, no creo que me dé tiempo."
                 },
                 {
                     id: "friendly",
-
                     text: "Cuídate mucho y disfruta de las vacaciones.",
-
                     speaker: "Miguel",
-
                     response: "Igualmente. Que pases una buena Navidad."
                 }
             ]
         },
         {
             speaker: "Marcelo",
-            text: "Y pensar que Amanda empezó este Erasmus sin imaginar todo lo que iba a pasar."
-        },
-        {
-            speaker: "Marcelo",
-            text: "El Contador ha dado completamente la vuelta. Miguel termina el año con una cantidad considerable de puntos a su favor."
+            text: "Vuelves habiéndole dado la vuelta al Contador. Muchos puntos ganados gracias a Miguel."
         },
         {
             speaker: "Amanda",
-            text: "Bueno, tampoco hace falta llevar la cuenta de todo."
-        },
-        {
-            speaker: "Marcelo",
-            text: "Eso es discutible."
+            text: "Jajajaja. No voy a comentar nada."
         },
         {
             speaker: "Miguel",

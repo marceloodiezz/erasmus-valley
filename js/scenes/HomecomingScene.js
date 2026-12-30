@@ -285,33 +285,15 @@ class HomecomingScene extends Phaser.Scene {
             lines: [
                 {
                     speaker: "Marcelo",
-
-                    text: "Unas horas después, Amanda llega finalmente a Asturias."
+                    text: "Unas horas después, Amanda llega a Asturias."
                 },
                 {
                     speaker: "Amanda",
-
                     text: "Por fin en casa."
                 },
                 {
-                    speaker: "Marcelo",
-
-                    text: "La misma habitación de la que salió hace unos meses. Aunque ahora está decorada de Navidad."
-                },
-                {
                     speaker: "Amanda",
-
-                    text: "Parece que ha pasado muchísimo tiempo."
-                },
-                {
-                    speaker: "Marcelo",
-
-                    text: "Y todavía quedan muchas cosas por contar."
-                },
-                {
-                    speaker: "Amanda",
-
-                    text: "Será mejor que avise a Miguel de que ya he llegado."
+                    text: "Voy a avisar a Miguel de que ya he llegado."
                 }
             ]
 

@@ -15,9 +15,8 @@ const chapter4Ending = {
         title: "Operación Navidad",
 
         description:
-            "Cuatro capítulos completados. " +
-            "Nuevos amigos, unos cuantos viajes, " +
-            "una cartera menos y muchas historias por contar. " +
+            "Cuatro capítulos completados y todavía " +
+            "muchas aventuras por vivir. " +
             "¡Feliz Navidad, Amanda!",
 
         healthLabel: "Salud mental restante",
@@ -36,26 +35,39 @@ function createChapter4HomeMessage(
 
     const lines = [
         {
-            speaker: "Amanda",
-
-            text: "Tengo que avisar a Miguel de que ya he llegado."
-        },
-        {
             speaker: "Amanda (mensaje)",
-
             text: "¡Ya estoy en casa!"
         },
         {
             speaker: "Miguel (mensaje)",
-
             text: "¡Bien! ¿Todo bien con el vuelo?"
         },
         {
             speaker: "Amanda (mensaje)",
-
-            text: "Sí. Por suerte, no ha pasado nada más."
+            text: "Sí, todo bien."
         }
     ];
+
+    // =====================================
+    // EL SECRETO DE LA CARTERA
+    // =====================================
+
+    if (
+        decisions.chapter4_wallet_lost &&
+        decisions.chapter4_wallet_secret
+    ) {
+
+        lines.push(
+            {
+                speaker: "Amanda (mensaje)",
+                text: "Y mis padres no se han enterado de nada jajajaja."
+            },
+            {
+                speaker: "Miguel (mensaje)",
+                text: "Jajajajaja. Perfecto."
+            }
+        );
+    }
 
     // =====================================
     // RECORDAR LA DESPEDIDA
@@ -70,12 +82,10 @@ function createChapter4HomeMessage(
             lines.push(
                 {
                     speaker: "Miguel (mensaje)",
-
-                    text: "Bueno, ahora a disfrutar de las vacaciones. Ya queda un día menos para volver a vernos."
+                    text: "Disfruta mucho. Ya queda un día menos para vernos."
                 },
                 {
                     speaker: "Amanda (mensaje)",
-
                     text: "Eso es."
                 }
             );
@@ -87,12 +97,10 @@ function createChapter4HomeMessage(
             lines.push(
                 {
                     speaker: "Miguel (mensaje)",
-
                     text: "¿Ya me echas de menos?"
                 },
                 {
                     speaker: "Amanda (mensaje)",
-
                     text: "Pero si acabo de llegar."
                 }
             );
@@ -103,69 +111,18 @@ function createChapter4HomeMessage(
 
             lines.push({
                 speaker: "Miguel (mensaje)",
-
-                text: "Me alegro. Disfruta mucho de estos días en casa."
+                text: "Me alegro. Disfruta mucho de las vacaciones."
             });
-    }
-
-    // =====================================
-    // EL SECRETO DE LA CARTERA
-    // =====================================
-
-    if (
-        decisions.chapter4_wallet_lost &&
-        decisions.chapter4_wallet_secret
-    ) {
-
-        lines.push(
-            {
-                speaker: "Miguel (mensaje)",
-
-                text: "Por cierto, ¿qué tal lo de la cartera?"
-            },
-            {
-                speaker: "Amanda (mensaje)",
-
-                text: "Mis padres no saben nada."
-            },
-            {
-                speaker: "Miguel (mensaje)",
-
-                text: "Jajajaja. Vale, sigue siendo nuestro secreto."
-            },
-            {
-                speaker: "Amanda (mensaje)",
-
-                text: "Exactamente."
-            }
-        );
     }
 
     lines.push(
         {
             speaker: "Miguel (mensaje)",
-
             text: "¡Feliz Navidad!"
         },
         {
             speaker: "Amanda (mensaje)",
-
             text: "¡Feliz Navidad, Miguel!"
-        },
-        {
-            speaker: "Amanda",
-
-            text: "Bueno, ahora sí que estoy oficialmente de vacaciones."
-        },
-        {
-            speaker: "Marcelo",
-
-            text: "Algo tendrás que estudiar, que en Italia mucho mucho no hiciste..."
-        },
-        {
-            speaker: "Amanda",
-
-            text: "Déjame disfrutar un poco de las vacaciones, anda."
         }
     );
 
@@ -182,9 +139,12 @@ function createChapter4EndingDialogue(
 
     const decisions = saveData.decisions ?? {};
 
-    const inventory = saveData.inventory ?? [];
-
-    const lines = [];
+    const lines = [
+        {
+            speaker: "Marcelo",
+            text: "Y aquí estamos otra vez, en la misma habitación donde empezaba esta historia."
+        }
+    ];
 
     // =====================================
     // CAPÍTULO 1 — RUMBO A SALERNO
@@ -196,8 +156,7 @@ function createChapter4EndingDialogue(
 
             lines.push({
                 speaker: "Marcelo",
-
-                text: "Todo empezó aquí, intentando organizar las asignaturas del Learning Agreement."
+                text: "Todo empezó intentando organizar las asignaturas del Learning Agreement."
             });
 
             break;
@@ -206,8 +165,7 @@ function createChapter4EndingDialogue(
 
             lines.push({
                 speaker: "Marcelo",
-
-                text: "Todo empezó aquí, cuando tenías que preparar el Learning Agreement y acabaste mirando viajes."
+                text: "Todo empezó preparando el Learning Agreement. Aunque acabaste mirando viajes."
             });
 
             break;
@@ -216,81 +174,22 @@ function createChapter4EndingDialogue(
 
             lines.push({
                 speaker: "Marcelo",
-
-                text: "Todo empezó con una maleta, un Learning Agreement y un vuelo rumbo a Italia."
+                text: "Todo empezó con una maleta y un vuelo rumbo a Italia."
             });
-    }
-
-    // Recuerdo de la comida asturiana.
-    if (inventory.includes("asturianFood")) {
-
-        lines.push(
-            {
-                speaker: "Marcelo",
-
-                text: "Y aquellos cinco kilos de comida asturiana que intentaste meter en la maleta."
-            },
-            {
-                speaker: "Amanda",
-
-                text: "Pues bien que me sirvieron."
-            }
-        );
     }
 
     // =====================================
     // CAPÍTULO 2 — PRIMEROS DÍAS
     // =====================================
 
-    const physicsScore =
-        decisions.chapter2_physics_score;
-
-    if (physicsScore === 3) {
-
-        lines.push(
-            {
-                speaker: "Marcelo",
-
-                text: "También conseguiste un tres de tres en tu primera clase de Física."
-            },
-            {
-                speaker: "Amanda",
-
-                text: "Para que luego digas que no estudio."
-            }
-        );
-
-    } else if (Number.isInteger(physicsScore)) {
-
-        lines.push(
-            {
-                speaker: "Marcelo",
-
-                text: "Y sobreviviste a tu primera clase de Física. Los resultados podrían haber sido mejores, pero sobreviviste."
-            },
-            {
-                speaker: "Amanda",
-
-                text: "Lo importante es participar."
-            }
-        );
-    }
-
     lines.push(
         {
             speaker: "Marcelo",
-
-            text: "Poco a poco, Salerno dejó de ser un sitio desconocido."
+            text: "Al principio no conocías la ciudad y ahora tienes tu propio grupo de amigos en Salerno."
         },
         {
             speaker: "Amanda",
-
-            text: "Y conocí a gente increíble."
-        },
-        {
-            speaker: "Marcelo",
-
-            text: "Lara, Deva, Pablo, Miguel... y mucha más gente que estará con ganas de volver otra vez."
+            text: "La verdad es que he tenido mucha suerte."
         }
     );
 
@@ -317,153 +216,39 @@ function createChapter4EndingDialogue(
         lines.push(
             {
                 speaker: "Marcelo",
-
-                text: `También hubo tiempo para viajar: ${destinations.join(", ")}.`
+                text: `Y también has tenido tiempo de viajar: ${destinations.join(", ")}.`
             },
             {
                 speaker: "Amanda",
-
                 text: "Y todavía me quedan un montón de sitios pendientes."
             }
         );
     }
 
-    // Recuerdos de Amalfi.
-    if (completedTrips.includes("amalfi")) {
-
-        const returnResult =
-            decisions.chapter3_amalfi_return_result;
-
-        switch (returnResult?.mode) {
-
-            case "bus":
-
-                lines.push({
-                    speaker: "Marcelo",
-
-                    text: "Afortunadamente, aquella vez en Amalfi conseguisteis llegar al último autobús."
-                });
-
-                break;
-
-            case "alternative":
-
-                lines.push({
-                    speaker: "Marcelo",
-
-                    text: "Aunque la próxima vez en Amalfi estaría bien no perder el autobús de vuelta."
-                });
-
-                break;
-
-            case "borrowed":
-
-                lines.push({
-                    speaker: "Marcelo",
-
-                    text: "Espero que te acuerdes de aquel dinero que te prestaron en Amalfi."
-                });
-
-                break;
-        }
-    }
-
     // =====================================
-    // CAPÍTULO 4 — OPERACIÓN NAVIDAD
-    // =====================================
-
-    if (decisions.chapter4_university_completed) {
-
-        lines.push({
-            speaker: "Marcelo",
-
-            text: "Y, contra todo pronóstico, llegaste a Navidad con todas las entregas universitarias resueltas."
-        });
-    }
-
-    if (decisions.chapter4_wallet_lost) {
-
-        lines.push(
-            {
-                speaker: "Marcelo",
-
-                text: "Eso sí, vuelves a Asturias con una cartera menos."
-            },
-            {
-                speaker: "Amanda",
-
-                text: "No me lo recuerdes."
-            },
-            {
-                speaker: "Marcelo",
-
-                text: "Dos carteras compradas en Tromsø. Una desapareció en Valencia y la otra se quedó en Italia."
-            },
-            {
-                speaker: "Amanda",
-
-                text: "No me vuelvo a comprar otra igual."
-            }
-        );
-
-        if (decisions.chapter4_wallet_secret) {
-
-            lines.push(
-                {
-                    speaker: "Marcelo",
-
-                    text: "Y tus padres siguen sin saber absolutamente nada de todo esto."
-                },
-                {
-                    speaker: "Amanda",
-
-                    text: "Y así tiene que seguir siendo."
-                }
-            );
-        }
-    }
-
-    // =====================================
-    // EL CONTADOR
-    // =====================================
-
-    if (
-        decisions.chapter4_miguel_goodbye_completed
-    ) {
-
-        lines.push(
-            {
-                speaker: "Marcelo",
-
-                text: "En cuanto al Contador, creo que podemos darlo por bastante recuperado."
-            },
-            {
-                speaker: "Amanda",
-
-                text: "No voy a comentar nada al respecto."
-            }
-        );
-    }
-
-    // =====================================
-    // REFLEXIÓN FINAL
+    // FINAL DE LA HISTORIA
     // =====================================
 
     lines.push(
         {
             speaker: "Marcelo",
-
-            text: "Amanda vuelve a su habitación después de vivir unos meses llenos de historias, aventuras y nuevas experiencias."
+            text: "Bueno, después de todo esto, parece que te mereces unas vacaciones."
         },
         {
             speaker: "Amanda",
-
-            text: "Y pensar que todavía me queda mucho Erasmus por delante."
+            text: "¡Por fin dices algo sensato!"
         },
         {
             speaker: "Marcelo",
-
-            text: "Exactamente. El erasmus no acaba aquí, aunque el juego sí (o puede que tampoco)."
+            text: "Disfruta mucho de lo que te queda de Erasmus."
+        },
+        {
+            speaker: "Marcelo",
+            text: "El Erasmus no acaba aquí, aunque el juego sí. O puede que tampoco..."
+        },
+        {
+            speaker: "Marcelo",
+            text: "¡Feliz Navidad, Amy!"
         }
     );
 

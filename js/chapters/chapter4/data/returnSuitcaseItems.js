@@ -35,7 +35,7 @@ function createReturnSuitcaseData(saveData) {
                 "La cartera de Tromsø, con el DNI y las tarjetas.",
 
             comment:
-                "Amanda: Mi cartera de Tromsø. Igualita a la anterior."
+                "Amanda: El DNI y las tarjetas van aquí."
         },
         {
             id: "clothes",
