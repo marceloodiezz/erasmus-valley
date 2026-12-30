@@ -56,6 +56,8 @@ class DialogManager {
         this.textElement.textContent = line.text;
         this.showImage(line.image);
 
+        AudioManager.instance?.playDialogue(line.speaker, line.text);
+
         // Limpiar las opciones anteriores.
         this.choicesElement.replaceChildren();
         this.choicesElement.classList.add("hidden");
@@ -195,6 +197,7 @@ class DialogManager {
         if (!this.opened) return;
 
         this.suspended = true;
+        AudioManager.instance?.stopDialogue();
         this.overlay.classList.add("hidden");
     }
 
@@ -208,6 +211,7 @@ class DialogManager {
 
     // Cerrar la conversación.
     close() {
+        AudioManager.instance?.stopDialogue();
         this.opened = false;
         this.suspended = false;
         this.lines = [];
