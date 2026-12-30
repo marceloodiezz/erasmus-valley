@@ -235,6 +235,33 @@ class ObjectiveManager {
                 // Encontrar la puerta.
                 return "Encuentra tu puerta de embarque";
             }
+
+            // =====================================
+            // FINAL DEL VIDEOJUEGO
+            // =====================================
+
+            if (
+                saveData.objective === "chapter4Completed"
+            ) {
+
+                if (
+                    decisions.game_completed
+                ) {
+
+                    return "Erasmus completado";
+                }
+
+                // Avisar a Miguel de la llegada.
+                if (
+                    !decisions.chapter4_home_message_sent
+                ) {
+
+                    return "Avisa a Miguel desde el portátil";
+                }
+
+                // Abrir el regalo de Navidad.
+                return "Abre el regalo de Navidad";
+            }
         }
 
         // Objetivos generales del capítulo.

@@ -36,7 +36,8 @@ class ChapterProgressManager {
     // REGISTRAR UN CAPÍTULO COMPLETADO
     // =====================================
 
-    static complete(chapter) {
+    static complete(chapter, decisions = {}) {
+
         const saveData = SaveManager.load();
 
         if (!saveData) {
@@ -48,20 +49,29 @@ class ChapterProgressManager {
             return false;
         }
 
-        // Evitar registros duplicados.
         const completed = this.getCompleted();
 
-        if (completed.includes(chapter)) {
-            // Sincronizar también partidas antiguas.
-            if (saveData.completedChapters.includes(chapter)) {
-                return true;
-            }
-        } else {
+        // Evitar registros duplicados.
+        if (!completed.includes(chapter)) {
             completed.push(chapter);
         }
 
+        // Evitar escrituras innecesarias cuando
+        // no hay información nueva que registrar.
+        if (
+            saveData.completedChapters.includes(chapter) &&
+            Object.keys(decisions).length === 0
+        ) {
+            return true;
+        }
+
+        // Guardar conjuntamente el progreso
+        // y las decisiones adicionales.
         return SaveManager.save({
-            completedChapters: completed.sort((a, b) => a - b)
+            completedChapters:
+                completed.sort((a, b) => a - b),
+
+            decisions
         });
     }
 

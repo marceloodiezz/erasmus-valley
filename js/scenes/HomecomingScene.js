@@ -126,7 +126,22 @@ class HomecomingScene extends Phaser.Scene {
             }
         );
 
-        this.modalManagers = [];
+        // =====================================
+        // CONTROLADOR DEL FINAL
+        // =====================================
+
+        this.endingActive = false;
+
+        this.endingController =
+            new Chapter4EndingController(this);
+
+        this.chapterComplete =
+            this.endingController.completion;
+
+        this.modalManagers = [
+
+            this.chapterComplete
+        ];
 
         // =====================================
         // INTERACCIONES
@@ -143,7 +158,7 @@ class HomecomingScene extends Phaser.Scene {
 
                 this.dialog,
 
-                {}
+                this.endingController.getHandlers()
             );
 
         // =====================================
@@ -215,16 +230,36 @@ class HomecomingScene extends Phaser.Scene {
                 this.handlePageHide
             );
 
+            this.endingController.destroy();
+
             this.interactionManager.destroy();
 
             this.dialog.destroy();
         });
 
         // =====================================
-        // LLEGADA A CASA
+        // LLEGADA A CASA Y RECUPERACIÓN
+        // DEL FINAL DEL VIDEOJUEGO
         // =====================================
 
-        this.showArrival();
+        this.time.delayedCall(0, () => {
+
+            if (!this.scene.isActive()) {
+
+                return;
+            }
+
+            // Comprobar si existe un final pendiente
+            // o una partida ya completada.
+            if (
+                this.endingController.resume()
+            ) {
+
+                return;
+            }
+
+            this.showArrival();
+        });
     }
 
     // =====================================
@@ -272,6 +307,11 @@ class HomecomingScene extends Phaser.Scene {
                     speaker: "Marcelo",
 
                     text: "Y todavía quedan muchas cosas por contar."
+                },
+                {
+                    speaker: "Amanda",
+
+                    text: "Será mejor que avise a Miguel de que ya he llegado."
                 }
             ]
 
@@ -351,7 +391,7 @@ class HomecomingScene extends Phaser.Scene {
             {
                 id: "desk",
 
-                name: "Escritorio",
+                name: "Portátil",
 
                 x: 680,
 
@@ -368,16 +408,12 @@ class HomecomingScene extends Phaser.Scene {
                     height: 75
                 },
 
-                action: "Examinar",
-
-                speaker: "Marcelo",
-
-                text: "Aquí empezó todo, con aquel interminable Learning Agreement."
+                action: "Consultar mensajes"
             },
             {
                 id: "christmasTree",
 
-                name: "Árbol de Navidad",
+                name: "Regalos de Navidad",
 
                 x: 443,
 
@@ -388,17 +424,17 @@ class HomecomingScene extends Phaser.Scene {
                 promptY: 90,
 
                 hitbox: {
+
                     x: 443,
+
                     y: 140,
+
                     width: 75,
+
                     height: 100
                 },
 
-                action: "Examinar",
-
-                speaker: "Amanda",
-
-                text: "Ahora sí que parece Navidad."
+                action: "Abrir regalo"
             },
             {
                 id: "wardrobe",
@@ -569,6 +605,15 @@ class HomecomingScene extends Phaser.Scene {
         this.player.resetMovement();
 
         this.interactionManager.reset(false);
+    }
+
+    // =====================================
+    // REANUDAR DESDE EL MENÚ
+    // =====================================
+
+    resumeAfterMenu() {
+
+        this.endingController.resume();
     }
 
     // =====================================
