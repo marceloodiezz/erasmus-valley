@@ -8,7 +8,7 @@ class AudioManager {
         UniversityScene: "interiores",
         StreetScene: "salerno",
         AmalfiScene: "salerno",
-        DolomitesScene: "salerno",
+        DolomitesScene: "dolomitas",
         AirportScene: "aeropuerto",
         ReturnAirportScene: "aeropuerto",
         HomecomingScene: "navidad"
@@ -81,7 +81,8 @@ class AudioManager {
                 !button.disabled &&
                 button.id !== "audio-toggle" &&
                 button.id !== "dialog-close" &&
-                !button.classList.contains("dialog-choice")
+                !button.classList.contains("dialog-choice") &&
+                !button.classList.contains("sliding-puzzle-piece")
             ) {
                 this.playClick();
             }
@@ -418,6 +419,15 @@ class AudioManager {
             "sine",
             250
         );
+    }
+
+    playPuzzleComplete() {
+        if (!this.isReady()) return;
+
+        const now = this.context.currentTime;
+
+        this.tone(now, 520, 0.12, 0.055, "sine");
+        this.tone(now + 0.095, 780, 0.19, 0.055, "sine");
     }
 
     // =====================================

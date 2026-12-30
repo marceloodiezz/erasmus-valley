@@ -656,9 +656,16 @@ class SlidingPuzzleManager {
 
         this.render();
 
+        // Notificar únicamente movimientos guardados.
         if (this.isSolved(tiles)) {
 
+            AudioManager.instance?.playPuzzleComplete();
+
             this.continueButton.focus();
+
+        } else {
+
+            AudioManager.instance?.playClick();
         }
 
         return true;

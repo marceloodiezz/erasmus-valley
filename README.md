@@ -51,14 +51,16 @@ El tercer capítulo permite organizar escapadas con los amigos de Amanda.
 | Destino | Estado |
 | --- | --- |
 | 🇮🇹 Costa Amalfitana | ✅ Disponible |
-| 🏔️ Dolomitas | 🔜 Pendiente |
+| 🏔️ Dolomitas | ✅ Disponible |
 | 🇦🇱 Albania | 🔜 Pendiente |
 | 🇭🇺 Budapest | 🔜 Pendiente |
 | 🇸🇰 Bratislava | 🔜 Pendiente |
 
 El sistema de viajes está preparado para incorporar nuevos destinos de forma progresiva.
 
-Cuando haya varios destinos disponibles, Amanda podrá elegir dónde viajar y decidir, al regresar a Salerno, si quiere organizar otra escapada o quedarse descansando.
+Amanda puede viajar a la Costa Amalfitana o a los Dolomitas, en cualquier orden. Al regresar a Salerno puede organizar otra escapada si queda algún destino disponible o quedarse descansando.
+
+En Dolomitas, el grupo realiza una ruta fotográfica por el puente, el lago y el mirador, se reúne en el refugio y reconstruye una postal mediante un puzle deslizante de 3 × 3. La postal puede incluirse en la maleta de vuelta del capítulo 4.
 
 ## 🦋 Tus decisiones dejan huella
 
@@ -117,6 +119,10 @@ En dispositivos móviles y tablets está diseñado para jugarse en horizontal.
 
 **Actualmente se recomienda jugar desde un ordenador con teclado.**
 
+## 🔊 Sonido
+
+El juego incluye música ambiental según el escenario, sonidos de pasos, voces estilizadas de los personajes y efectos de interacción, fotografía y puzle. El botón «Sonido» permite activarlo o silenciarlo; la preferencia se conserva en el navegador.
+
 ## 🛠️ Sobre el proyecto
 
 Erasmus Valley es un proyecto personal desarrollado con:
@@ -143,10 +149,12 @@ Para consultar la historia, las mecánicas, la arquitectura y el plan de impleme
 - [x] Guardado automático y checkpoints.
 - [x] Organización modular del proyecto.
 - [x] Controles táctiles.
+- [x] Música ambiental y efectos de sonido.
 - [x] Capítulo 1: Rumbo a Salerno.
 - [x] Capítulo 2: Supervivencia — Primeros días.
 - [x] Capítulo 3: Eurotrip.
   - [x] Viaje a la Costa Amalfitana.
+  - [x] Viaje a los Dolomitas.
 - [x] Capítulo 4: Operación Navidad.
 
 
