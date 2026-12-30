@@ -154,7 +154,8 @@ class ReturnAirportScene extends Phaser.Scene {
             new ReturnAirportController(this);
 
         this.modalManagers = [
-            this.airportController.walletChallenge
+            this.airportController.walletChallenge,
+            this.airportController.board
         ];
 
         // =====================================
@@ -377,6 +378,7 @@ class ReturnAirportScene extends Phaser.Scene {
         this.player.resetMovement();
         this.miguel.stop();
         this.airportController.walletChallenge.close();
+        this.airportController.board.close(false);
         this.interactionManager.reset(false);
     }
 

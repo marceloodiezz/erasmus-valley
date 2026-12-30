@@ -1,5 +1,8 @@
 const airportBoardingData = {
 
+    airportName: "AEROPUERTO DE ASTURIAS",
+    hint: "Busca tu vuelo con destino Salerno",
+
     flightNumber: "ER2026",
     correctGate: "A2",
 

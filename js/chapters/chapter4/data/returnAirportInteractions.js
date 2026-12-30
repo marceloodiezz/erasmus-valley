@@ -24,15 +24,21 @@ const returnAirportTexts = {
     },
 
     gateA1: {
-        action: "Examinar"
+        action: "Embarcar",
+
+        y: 185
     },
 
     gateA2: {
-        action: "Examinar"
+        action: "Embarcar",
+
+        y: 185
     },
 
     gateA3: {
-        action: "Examinar"
+        action: "Embarcar",
+
+        y: 185
     },
 
     entrance: {

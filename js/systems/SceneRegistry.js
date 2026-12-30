@@ -28,6 +28,10 @@ class SceneRegistry {
         {
             key: "ReturnAirportScene",
             sceneClass: ReturnAirportScene
+        },
+        {
+            key: "HomecomingScene",
+            sceneClass: HomecomingScene
         }
     ];
 

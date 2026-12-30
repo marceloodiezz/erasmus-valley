@@ -177,6 +177,7 @@ class ObjectiveManager {
             const decisions =
                 saveData.decisions ?? {};
 
+            // Acompañamiento hasta la parada.
             if (
                 saveData.objective === "meetMiguelForAirport" &&
                 decisions.chapter4_escort_started &&
@@ -186,15 +187,53 @@ class ObjectiveManager {
                 return "Acompaña a Miguel hasta la parada de autobús";
             }
 
+            // Pérdida de la cartera.
             if (
                 saveData.objective === "resolveWalletIncident"
             ) {
 
                 if (!decisions.chapter4_wallet_lost) {
+
                     return "Dirígete a los mostradores de facturación";
                 }
 
                 return "Resuelve el imprevisto de la cartera";
+            }
+
+            // =====================================
+            // REGRESO A ASTURIAS
+            // =====================================
+
+            if (
+                saveData.objective === "returnToAsturias"
+            ) {
+
+                // Despedirse de Miguel.
+                if (
+                    !decisions.chapter4_miguel_goodbye_completed
+                ) {
+
+                    return "Despídete de Miguel";
+                }
+
+                // Pasar seguridad.
+                if (
+                    !decisions.chapter4_return_security_completed
+                ) {
+
+                    return "Pasa el control de seguridad";
+                }
+
+                // Consultar el vuelo.
+                if (
+                    !decisions.chapter4_return_flight_checked
+                ) {
+
+                    return "Consulta el panel de vuelos";
+                }
+
+                // Encontrar la puerta.
+                return "Encuentra tu puerta de embarque";
             }
         }
 

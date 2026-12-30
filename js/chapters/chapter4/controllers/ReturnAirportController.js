@@ -4,12 +4,25 @@ class ReturnAirportController {
 
         this.scene = scene;
 
+        // Minijuego de la cartera.
         this.walletChallenge =
             new WalletChallengeManager(
 
                 actionId =>
                     this.performWalletAction(actionId)
             );
+
+        // Panel de vuelos del aeropuerto de vuelta.
+        this.board =
+            new AirportBoardManager({
+
+                data: chapter4AirportDeparture,
+
+                onClose: () => {
+
+                    this.handleBoardClose();
+                }
+            });
     }
 
     // =====================================
@@ -95,7 +108,7 @@ class ReturnAirportController {
             return;
         }
 
-        // La cartera ha desaparecido.
+        // Resolver el incidente de la cartera.
         if (
             ObjectiveManager.isCurrent(
                 "resolveWalletIncident"
@@ -107,13 +120,91 @@ class ReturnAirportController {
             return;
         }
 
-        // Conversación provisional para
-        // bloques posteriores.
+        // Despedida antes del vuelo.
+        if (
+            ObjectiveManager.isCurrent(
+                "returnToAsturias"
+            )
+        ) {
+
+            if (
+                !decisions.chapter4_miguel_goodbye_completed
+            ) {
+
+                this.showMiguelGoodbye();
+
+                return;
+            }
+
+            this.scene.dialog.open({
+
+                speaker: "Miguel",
+
+                text: "Venga, tira, que todavía vas a perder el vuelo. ¡Avísame cuando llegues!"
+            });
+
+            return;
+        }
+
         this.scene.dialog.open({
 
             speaker: "Miguel",
 
-            text: "Bueno, poco a poco vamos solucionando todo."
+            text: "¡Buen viaje, Amanda!"
+        });
+    }
+
+    // =====================================
+    // DESPEDIDA DE MIGUEL
+    // =====================================
+
+    showMiguelGoodbye() {
+
+        const decisions = this.getDecisions();
+
+        if (
+            decisions.chapter4_miguel_goodbye_completed ||
+
+            !ObjectiveManager.isCurrent(
+                "returnToAsturias"
+            )
+        ) {
+
+            return;
+        }
+
+        this.scene.player.resetMovement();
+
+        this.scene.miguel.stop();
+
+        this.scene.miguel.facePlayer(
+            this.scene.player
+        );
+
+        const lines =
+            createChapter4MiguelGoodbye(decisions);
+
+        this.scene.dialog.open({
+
+            lines
+
+        }, () => {
+
+            const saved = this.scene.saveProgress({
+
+                chapter4_miguel_goodbye_completed: true
+            });
+
+            if (!saved) {
+
+                alert(
+                    "No se pudo guardar la despedida."
+                );
+
+                return;
+            }
+
+            HUDManager.refresh();
         });
     }
 
@@ -123,20 +214,92 @@ class ReturnAirportController {
 
     interactWithFlightBoard() {
 
+        if (
+            !ObjectiveManager.isCurrent(
+                "returnToAsturias"
+            )
+        ) {
+
+            this.scene.dialog.open(
+
+                chapter4AirportDeparture.boardNotReady
+            );
+
+            return;
+        }
+
+        const decisions = this.getDecisions();
+
+        this.scene.player.resetMovement();
+
+        // Si ya ha consultado el panel,
+        // mostrarlo directamente.
+        if (
+            decisions.chapter4_return_flight_checked
+        ) {
+
+            this.board.open();
+
+            return;
+        }
+
+        // Primera consulta del panel.
         this.scene.dialog.open({
 
-            lines: [
-                {
-                    speaker: "Amanda",
+            lines:
+                chapter4AirportDeparture.boardIntro
 
-                    text: "A ver... Mi vuelo de vuelta a España."
-                },
-                {
-                    speaker: "Marcelo",
+        }, () => {
 
-                    text: "Ha llegado el momento de volver a casa por Navidad."
-                }
-            ]
+            this.board.open();
+        });
+    }
+
+    // =====================================
+    // CERRAR PANEL DE VUELOS
+    // =====================================
+
+    handleBoardClose() {
+
+        if (
+            !ObjectiveManager.isCurrent(
+                "returnToAsturias"
+            )
+        ) {
+
+            return;
+        }
+
+        const decisions = this.getDecisions();
+
+        // Registrar la consulta una sola vez.
+        if (
+            decisions.chapter4_return_flight_checked
+        ) {
+
+            return;
+        }
+
+        const saved = this.scene.saveProgress({
+
+            chapter4_return_flight_checked: true
+        });
+
+        if (!saved) {
+
+            alert(
+                "No se pudo guardar la consulta del panel."
+            );
+
+            return;
+        }
+
+        HUDManager.refresh();
+
+        this.scene.dialog.open({
+
+            lines:
+                chapter4AirportDeparture.boardComplete
         });
     }
 
@@ -744,6 +907,8 @@ class ReturnAirportController {
 
     interactWithSecurity() {
 
+        const decisions = this.getDecisions();
+
         if (
             ObjectiveManager.isCurrent(
                 "resolveWalletIncident"
@@ -760,11 +925,69 @@ class ReturnAirportController {
             return;
         }
 
+        if (
+            !ObjectiveManager.isCurrent(
+                "returnToAsturias"
+            )
+        ) {
+
+            return;
+        }
+
+        // Antes debe despedirse de Miguel.
+        if (
+            !decisions.chapter4_miguel_goodbye_completed
+        ) {
+
+            this.scene.dialog.open({
+
+                speaker: "Amanda",
+
+                text: "Antes de pasar seguridad tengo que despedirme de Miguel."
+            });
+
+            return;
+        }
+
+        // Evitar repetir el control.
+        if (
+            decisions.chapter4_return_security_completed
+        ) {
+
+            this.scene.dialog.open({
+
+                speaker: "Amanda",
+
+                text: "Ya he pasado el control de seguridad."
+            });
+
+            return;
+        }
+
+        this.scene.player.resetMovement();
+
         this.scene.dialog.open({
 
-            speaker: "Amanda",
+            lines:
+                chapter4AirportDeparture.securityLines
 
-            text: "Ya casi puedo continuar hacia el embarque."
+        }, () => {
+
+            const saved = this.scene.saveProgress({
+
+                chapter4_return_security_completed: true
+            });
+
+            if (!saved) {
+
+                alert(
+                    "No se pudo guardar el control de seguridad."
+                );
+
+                return;
+            }
+
+            HUDManager.refresh();
         });
     }
 
@@ -774,13 +997,198 @@ class ReturnAirportController {
 
     interactWithGate(interaction) {
 
+        const decisions = this.getDecisions();
+
+        if (
+            !ObjectiveManager.isCurrent(
+                "returnToAsturias"
+            )
+        ) {
+
+            this.scene.dialog.open({
+
+                speaker: "Amanda",
+
+                text: "Todavía no es momento de embarcar."
+            });
+
+            return;
+        }
+
+        // Despedirse de Miguel.
+        if (
+            !decisions.chapter4_miguel_goodbye_completed
+        ) {
+
+            this.scene.dialog.open({
+
+                speaker: "Amanda",
+
+                text: "No me voy a ir sin despedirme de Miguel."
+            });
+
+            return;
+        }
+
+        // Superar el control de seguridad.
+        if (
+            !decisions.chapter4_return_security_completed
+        ) {
+
+            this.scene.dialog.open({
+
+                speaker: "Amanda",
+
+                text: "Primero tengo que pasar el control de seguridad."
+            });
+
+            return;
+        }
+
+        // Consultar la información del vuelo.
+        if (
+            !decisions.chapter4_return_flight_checked
+        ) {
+
+            this.scene.dialog.open({
+
+                speaker: "Amanda",
+
+                text: "Debería consultar el panel de vuelos para saber cuál es mi puerta."
+            });
+
+            return;
+        }
+
+        const flight =
+            chapter4AirportDeparture.flight;
+
+        // Comprobar la puerta de embarque.
+        if (
+            interaction.id !== flight.gateId
+        ) {
+
+            this.scene.dialog.open({
+
+                lines: [
+                    {
+                        speaker: "Personal de embarque",
+
+                        text: "Lo siento, este no es el vuelo que estás buscando."
+                    },
+                    {
+                        speaker: "Amanda",
+
+                        text: "Debería volver a consultar el panel de salidas."
+                    }
+                ]
+            });
+
+            return;
+        }
+
+        this.showBoarding();
+    }
+
+    // =====================================
+    // EMBARQUE
+    // =====================================
+
+    showBoarding() {
+
+        const decisions = this.getDecisions();
+
+        if (
+            decisions.chapter4_return_flight_boarded ||
+
+            !ObjectiveManager.isCurrent(
+                "returnToAsturias"
+            )
+        ) {
+
+            return;
+        }
+
+        this.scene.player.resetMovement();
+
+        this.scene.miguel.stop();
+
         this.scene.dialog.open({
 
-            speaker: "Amanda",
+            lines:
+                chapter4AirportDeparture.boardingLines
 
-            text:
-                `${interaction.name}. Todavía no es momento de embarcar.`
+        }, () => {
+
+            this.travelToAsturias();
         });
+    }
+
+    // =====================================
+    // REGRESAR A ASTURIAS
+    // =====================================
+
+    travelToAsturias() {
+
+        if (
+            !ObjectiveManager.isCurrent(
+                "returnToAsturias"
+            )
+        ) {
+
+            return false;
+        }
+
+        const arrival =
+            chapter4AirportDeparture.arrival;
+
+        // Guardar conjuntamente el estado
+        // del viaje y el escenario de destino.
+        const completed = ObjectiveManager.complete(
+
+            "returnToAsturias",
+
+            {
+                scene: arrival.scene,
+
+                player: {
+                    ...arrival.player
+                },
+
+                decisions: {
+
+                    chapter4_return_flight_boarded: true,
+
+                    chapter4_arrived_home: true,
+
+                    chapter4_carrying_luggage: false
+                }
+            }
+        );
+
+        if (!completed) {
+
+            alert(
+                "No se pudo guardar el regreso a Asturias."
+            );
+
+            return false;
+        }
+
+        // Transición mediante el sistema
+        // de navegación existente.
+        this.scene.game.events.emit(
+
+            "travel-to-scene",
+
+            arrival.scene,
+
+            {
+                ...arrival.player
+            }
+        );
+
+        return true;
     }
 
     // =====================================
@@ -1099,5 +1507,6 @@ class ReturnAirportController {
     destroy() {
 
         this.walletChallenge.destroy();
+        this.board.destroy();
     }
 }
