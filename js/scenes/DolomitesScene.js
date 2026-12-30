@@ -154,6 +154,12 @@ class DolomitesScene extends Phaser.Scene {
         this.dolomitesController.refreshPhotoInteractions();
 
         // =====================================
+        // MOVIMIENTO DE LOS NPC
+        // =====================================
+
+        this.createNPCMovement();
+
+        // =====================================
         // EVENTOS Y GUARDADO
         // =====================================
 
@@ -214,6 +220,8 @@ class DolomitesScene extends Phaser.Scene {
                 this.handlePageHide
             );
 
+            this.npcMovement?.stopAll();
+
             this.interactionManager.destroy();
 
             this.dialog.destroy();
@@ -224,6 +232,10 @@ class DolomitesScene extends Phaser.Scene {
         // =====================================
 
         this.dolomitesController.showIntroduction();
+
+        // Recuperar un desplazamiento pendiente
+        // hacia el refugio.
+        this.dolomitesController.restoreMeeting();
     }
 
     // =====================================
@@ -232,26 +244,110 @@ class DolomitesScene extends Phaser.Scene {
 
     createFriends() {
 
+        const decisions =
+            SaveManager.load()?.decisions ?? {};
+
+        // Si ya se han reunido, recuperar
+        // directamente sus posiciones finales.
+        const gathered =
+
+            decisions.chapter3_dolomites_friends_arrived
+                === true ||
+
+            ["postcard", "return"].includes(
+                decisions.chapter3_dolomites_stage
+            );
+
         dolomitesFriends.forEach(friend => {
+
+            const route =
+                dolomitesMeeting.routes[friend.id];
+
+            const destination =
+                route[route.length - 1];
+
+            const position = gathered
+
+                ? destination
+
+                : friend;
 
             const npc = new NPC(
                 this,
                 friend.name,
-                friend.x,
-                friend.y,
-                friend.facing
+                position.x,
+                position.y,
+                gathered ? "down" : friend.facing
             );
 
             this[friend.id] = npc;
 
+            // Evitar que Amanda bloquee a los
+            // personajes durante el desplazamiento.
             this.physics.add.collider(
+
                 this.player.sprite,
-                npc.sprite
+
+                npc.sprite,
+
+                undefined,
+
+                () => {
+
+                    if (
+                        !this.dolomitesController?.meetingStarted
+                    ) {
+
+                        return true;
+                    }
+
+                    return this.npcMovement.hasArrived(
+                        friend.id
+                    );
+                }
             );
 
+            // Mantener las colisiones con el mapa.
             this.physics.add.collider(
                 npc.sprite,
                 this.obstacles
+            );
+        });
+    }
+
+    // =====================================
+    // MOVIMIENTO DE LOS PERSONAJES
+    // =====================================
+
+    createNPCMovement() {
+
+        this.npcMovement =
+            new NPCMovementManager(this);
+
+        dolomitesFriends.forEach(friend => {
+
+            const npc = this[friend.id];
+
+            const position = {
+
+                x: npc.sprite.x,
+
+                y: npc.sprite.y
+            };
+
+            // Registrar el NPC en el gestor.
+            this.npcMovement.addPatrol(
+                friend.id,
+                npc,
+                [position]
+            );
+
+            // Sincronizar la interacción con
+            // su posición inicial o recuperada.
+            this.interactionManager.moveInteraction(
+                friend.id,
+                position.x,
+                position.y
             );
         });
     }
@@ -483,6 +579,8 @@ class DolomitesScene extends Phaser.Scene {
 
         this.player.resetMovement();
 
+        this.npcMovement?.stopAll();
+
         this.interactionManager.reset(false);
     }
 
@@ -503,7 +601,11 @@ class DolomitesScene extends Phaser.Scene {
     // ACTUALIZACIÓN
     // =====================================
 
-    update() {
+    update(time, delta) {
+
+        // Actualizar el desplazamiento hacia
+        // el refugio y comprobar la reunión.
+        this.dolomitesController.updateMeeting(delta);
 
         if (SceneUtils.isGameplayBlocked(this)) {
 

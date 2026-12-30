@@ -3,6 +3,10 @@ class DolomitesController {
     constructor(scene) {
 
         this.scene = scene;
+
+        this.meetingStarted = false;
+
+        this.meetingReady = false;
     }
 
     // =====================================
@@ -187,7 +191,40 @@ class DolomitesController {
             this.scene.player
         );
 
-        // Conversaciones propias de cada amigo.
+        // Durante la reunión.
+        if (this.getStage() === "meeting") {
+
+            if (this.meetingReady) {
+
+                this.showMeetingDialogue();
+
+                return;
+            }
+
+            this.scene.dialog.open({
+
+                speaker: interaction.name,
+
+                text: "¡Nos vemos en el refugio!"
+            });
+
+            return;
+        }
+
+        // Preparar la postal.
+        if (this.getStage() === "postcard") {
+
+            this.scene.dialog.open({
+
+                speaker: interaction.name,
+
+                text: "Vamos a preparar esa postal."
+            });
+
+            return;
+        }
+
+        // Conversaciones habituales.
         this.scene.dialog.open(interaction);
     }
 
@@ -340,7 +377,17 @@ class DolomitesController {
         }
 
         this.scene.dialog.open({
+
             lines
+
+        }, () => {
+
+            // Cuando termine el diálogo de la
+            // última fotografía, iniciar la reunión.
+            if (completed) {
+
+                this.startMeeting();
+            }
         });
 
         return true;
@@ -414,12 +461,276 @@ class DolomitesController {
     }
 
     // =====================================
+    // INICIAR REUNIÓN EN EL REFUGIO
+    // =====================================
+
+    startMeeting() {
+
+        if (
+            !this.isTripActive() ||
+            this.getStage() !== "meeting"
+        ) {
+
+            return false;
+        }
+
+        // Evitar reiniciar los recorridos.
+        if (
+            this.meetingStarted ||
+            this.meetingReady
+        ) {
+
+            return true;
+        }
+
+        const decisions = this.getDecisions();
+
+        // Los personajes ya están reunidos.
+        if (
+            decisions.chapter3_dolomites_friends_arrived
+        ) {
+
+            this.meetingReady = true;
+
+            return true;
+        }
+
+        // Enviar a cada personaje al refugio.
+        const results = dolomitesFriends.map(friend => {
+
+            return this.scene.npcMovement.sendTo(
+
+                friend.id,
+
+                dolomitesMeeting.routes[friend.id],
+
+                dolomitesMeeting.speed
+            );
+        });
+
+        if (!results.every(Boolean)) {
+
+            console.warn(
+                "No se pudieron iniciar todos los recorridos."
+            );
+
+            return false;
+        }
+
+        this.meetingStarted = true;
+
+        return true;
+    }
+
+    // =====================================
+    // COMPROBAR LLEGADA DE LOS AMIGOS
+    // =====================================
+
+    allFriendsArrived() {
+
+        return dolomitesFriends.every(friend =>
+
+            this.scene.npcMovement.hasArrived(
+                friend.id
+            )
+        );
+    }
+
+    // =====================================
+    // ACTUALIZAR REUNIÓN
+    // =====================================
+
+    updateMeeting(delta) {
+
+        // Actualizar los recorridos.
+        if (this.meetingStarted) {
+
+            this.scene.npcMovement.update(delta);
+
+            if (this.allFriendsArrived()) {
+
+                this.registerFriendsArrival();
+            }
+        }
+
+        // Comprobar si están todos reunidos.
+        if (
+            !this.meetingReady ||
+            SceneUtils.isGameplayBlocked(this.scene)
+        ) {
+
+            return;
+        }
+
+        if (this.getStage() !== "meeting") {
+
+            return;
+        }
+
+        // Comprobar la cercanía de Amanda.
+        const position =
+            this.scene.player.sprite.body.center;
+
+        const distance = Math.hypot(
+
+            position.x -
+            dolomitesMeeting.center.x,
+
+            position.y -
+            dolomitesMeeting.center.y
+        );
+
+        // Iniciar la conversación automáticamente.
+        if (
+            distance <= dolomitesMeeting.arrivalDistance
+        ) {
+
+            this.showMeetingDialogue();
+        }
+    }
+
+    // =====================================
+    // REGISTRAR LLEGADA DE LOS AMIGOS
+    // =====================================
+
+    registerFriendsArrival() {
+
+        this.meetingStarted = false;
+
+        this.meetingReady = true;
+
+        const saved = this.scene.saveProgress({
+
+            chapter3_dolomites_friends_arrived: true
+        });
+
+        if (!saved) {
+
+            console.warn(
+                "No se pudo guardar la llegada de los amigos."
+            );
+        }
+    }
+
+    // =====================================
+    // CONVERSACIÓN EN EL REFUGIO
+    // =====================================
+
+    showMeetingDialogue() {
+
+        if (
+            !this.isTripActive() ||
+            this.getStage() !== "meeting" ||
+            !this.meetingReady ||
+            this.scene.dialog.isOpen()
+        ) {
+
+            return false;
+        }
+
+        this.scene.player.resetMovement();
+
+        this.scene.interactionManager.reset(false);
+
+        // Detener también los controles táctiles.
+        this.scene.game.events.emit(
+            "interaction-open"
+        );
+
+        // Orientar a los amigos hacia Amanda.
+        dolomitesFriends.forEach(friend => {
+
+            this.scene[friend.id].facePlayer(
+                this.scene.player
+            );
+        });
+
+        this.scene.dialog.open(
+
+            dolomitesMeetingDialogue,
+
+            () => {
+
+                this.completeMeeting();
+            }
+        );
+
+        return true;
+    }
+
+    // =====================================
+    // COMPLETAR REUNIÓN
+    // =====================================
+
+    completeMeeting() {
+
+        if (
+            !this.isTripActive() ||
+            this.getStage() !== "meeting" ||
+            !this.meetingReady
+        ) {
+
+            return false;
+        }
+
+        const saved = this.scene.saveProgress({
+
+            chapter3_dolomites_friends_arrived: true,
+
+            chapter3_dolomites_meeting_seen: true,
+
+            chapter3_dolomites_stage: "postcard"
+        });
+
+        if (!saved) {
+
+            alert(
+                "No se pudo guardar la reunión en el refugio."
+            );
+
+            return false;
+        }
+
+        HUDManager.refresh();
+
+        return true;
+    }
+
+    // =====================================
+    // RECUPERAR REUNIÓN GUARDADA
+    // =====================================
+
+    restoreMeeting() {
+
+        if (!this.isTripActive()) {
+
+            return;
+        }
+
+        const decisions = this.getDecisions();
+
+        if (
+            decisions.chapter3_dolomites_friends_arrived
+        ) {
+
+            this.meetingReady = true;
+        }
+
+        if (this.getStage() === "meeting") {
+
+            this.startMeeting();
+        }
+    }
+
+    // =====================================
     // INTERACTUAR CON EL REFUGIO
     // =====================================
 
     interactWithRefuge(interaction) {
 
-        if (this.getStage() === "route") {
+        const stage = this.getStage();
+
+        if (stage === "route") {
 
             this.scene.dialog.open({
 
@@ -431,13 +742,47 @@ class DolomitesController {
             return;
         }
 
-        if (this.getStage() === "photos") {
+        if (stage === "photos") {
 
             this.scene.dialog.open({
 
                 speaker: "Amanda",
 
                 text: "Todavía me quedan sitios por visitar antes de reunirnos aquí."
+            });
+
+            return;
+        }
+
+        // Esperar a que lleguen todos.
+        if (stage === "meeting") {
+
+            if (!this.meetingReady) {
+
+                this.scene.dialog.open({
+
+                    speaker: "Amanda",
+
+                    text: "Voy a esperar a que lleguen los demás."
+                });
+
+                return;
+            }
+
+            this.showMeetingDialogue();
+
+            return;
+        }
+
+        // El puzzle se implementará
+        // durante el bloque 14.5.
+        if (stage === "postcard") {
+
+            this.scene.dialog.open({
+
+                speaker: "Amanda",
+
+                text: "Es hora de preparar la postal de los Dolomitas."
             });
 
             return;

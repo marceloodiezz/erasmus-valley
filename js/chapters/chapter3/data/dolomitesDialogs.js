@@ -138,3 +138,42 @@ const dolomitesPhotosCompleted = [
         text: "Voy a reunirme con los demás en el refugio."
     }
 ];
+
+// =====================================
+// REUNIÓN EN EL REFUGIO
+// =====================================
+
+const dolomitesMeetingDialogue = {
+    lines: [
+        {
+            speaker: "Deva",
+
+            text: "Bueno, creo que ya nos merecemos un descanso."
+        },
+        {
+            speaker: "Pablo",
+
+            text: "Por fin alguien dice algo sensato."
+        },
+        {
+            speaker: "Lara",
+
+            text: "Amanda, ¿has sacado muchas fotos?"
+        },
+        {
+            speaker: "Amanda",
+
+            text: "Tengo unas cuantas. Podríamos hacer una postal con ellas."
+        },
+        {
+            speaker: "Miguel",
+
+            text: "Pues venga, a ver cómo queda."
+        },
+        {
+            speaker: "Marcelo",
+
+            text: "Ahora solo queda conseguir que todas las piezas encajen."
+        }
+    ]
+};
