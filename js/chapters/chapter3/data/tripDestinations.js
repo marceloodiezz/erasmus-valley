@@ -15,9 +15,15 @@ const tripDestinations = [
     {
         id: "dolomites",
         name: "Dolomitas",
-        description: "Una aventura entre montañas.",
+        description: "Una aventura entre montañas, lagos y senderos.",
         sceneKey: "DolomitesScene",
-        available: false
+
+        startPosition: {
+            x: 480,
+            y: 490
+        },
+
+        available: true
     },
     {
         id: "albania",
