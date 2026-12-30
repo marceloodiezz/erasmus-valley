@@ -35,7 +35,7 @@ El desarrollo es incremental: cada funcionalidad se implementa, prueba y ajusta 
 
 La prioridad es terminar una historia completa de principio a fin.
 
-La primera versión incluirá un viaje completamente jugable a la Costa Amalfitana. El resto de destinos podrán incorporarse posteriormente sin modificar la estructura principal del capítulo 3.
+La primera versión incluye un viaje completamente jugable a la Costa Amalfitana. El resto de destinos podrán incorporarse posteriormente sin modificar la estructura principal del capítulo 3.
 
 No se pretende implementar un mundo abierto, un sistema de combate, una simulación económica global ni un sistema complejo de relaciones.
 
@@ -48,7 +48,7 @@ No se pretende implementar un mundo abierto, un sistema de combate, una simulaci
 | 1 | Rumbo a Salerno | Preparativos en Asturias y llegada a Italia | Learning Agreement, equipaje, facturación, seguridad y embarque |
 | 2 | Supervivencia: Primeros días | Adaptación a Salerno y a la universidad | Exploración, orientación, preguntas de Física y amistades |
 | 3 | Eurotrip | Viajes con los amigos y desarrollo de la relación con Miguel | Elección de destinos, presupuesto, decisiones y contrarreloj |
-| 4 | Operación Navidad | Últimos asuntos pendientes y regreso a Asturias | Pendiente de diseño definitivo e implementación |
+| 4 | Operación Navidad | Últimos asuntos pendientes y regreso a Asturias | Entregas universitarias, equipaje, acompañamiento, gestión de un imprevisto, embarque y final narrativo |
 
 La historia mantiene una estructura lineal entre capítulos, aunque las decisiones pueden modificar el desarrollo de las misiones.
 
@@ -60,7 +60,7 @@ Los diálogos son breves, naturales y humorísticos.
 
 Marcelo acompaña la aventura como narrador, introduciendo bromas sobre Física, la burocracia universitaria, los viajes y situaciones personales.
 
-El final tendrá un tono más emotivo, sin perder el humor presente durante todo el juego.
+El final tiene un tono más personal, sin perder el humor presente durante todo el juego. Tras implementar los cuatro capítulos, se revisaron las conversaciones para reducir repeticiones y situar las referencias personales en momentos concretos de la historia.
 
 ### 2.2. Personajes
 
@@ -104,6 +104,7 @@ El sistema de diálogos permite:
 - Reacciones diferentes según la respuesta elegida.
 - Diálogos condicionales basados en decisiones anteriores.
 - Ejecución de acciones al finalizar una conversación.
+- Imágenes opcionales de objetos dentro del diálogo, incluida la indicación visual de un objeto perdido.
 
 Mientras un diálogo está abierto, se bloquea el movimiento del jugador.
 
@@ -183,7 +184,7 @@ NPCMovementManager permite:
 - Enviar personajes a destinos concretos.
 - Comprobar si han alcanzado su destino.
 
-Esta funcionalidad se utiliza especialmente durante el viaje a la Costa Amalfitana.
+Esta funcionalidad se utiliza especialmente durante el viaje a la Costa Amalfitana y el acompañamiento hasta la parada en el capítulo 4. En el aeropuerto de vuelta, Miguel sigue a Amanda mediante una lógica específica que busca posiciones próximas y comprueba los obstáculos. La interacción se actualiza al desplazarse el NPC y el acompañamiento se detiene durante los diálogos y tras descubrir la pérdida de la cartera.
 
 ---
 
@@ -485,59 +486,169 @@ Actualmente, al existir únicamente un destino implementado, la historia contin�
 
 Amanda vuelve a reunirse con Miguel en Salerno.
 
-La conversación recupera las decisiones tomadas en el mirador y el plan futuro que eligieron.
+La conversación recupera el tono elegido en el mirador. El plan futuro se conserva para la despedida de Miguel en el capítulo 4.
 
 ### 6.10. Final del capítulo
 
 Se registra la finalización de Eurotrip y se muestra la salud mental restante.
 
-El capítulo 4 queda anunciado como siguiente capítulo, pero permanece deshabilitado hasta que se implemente.
+El capítulo 4 queda desbloqueado y puede iniciarse desde la pantalla de capítulo completado.
 
 ---
 
 ## 7. Capítulo 4 — Operación Navidad
 
-**Estado: pendiente de planificación definitiva.**
+**Estado: completado.**
 
-**Objetivo:** resolver los últimos asuntos pendientes de Amanda y regresar a Asturias por Navidad.
+**Escenarios principales:** piso de Amanda, calles de Salerno, universidad, aeropuerto de vuelta y habitación de Amanda en Asturias.
 
-Será el último capítulo de la historia principal.
+**Objetivo:** resolver los últimos asuntos pendientes de Amanda y regresar a casa por Navidad.
 
-### 7.1. Propuesta de contenido
+Es el último capítulo de la historia principal. Reutiliza los escenarios de Salerno y añade el aeropuerto y la habitación decorados de Navidad.
 
-- Últimos asuntos universitarios.
-- Preparativos para el regreso.
-- Maleta de vuelta.
-- Despedidas del grupo de amigos.
-- Último encuentro con Miguel.
-- Regreso a Asturias.
-- Felicitación personalizada de amigo invisible.
+### 7.1. Introducción y objetivos
 
-Estas misiones son orientativas y podrán simplificarse o modificarse antes de comenzar su implementación.
+Al finalizar Eurotrip se desbloquea Operación Navidad. Amanda debe completar los siguientes objetivos:
 
-### 7.2. Consecuencias anteriores
+| Objetivo | Identificador |
+| --- | --- |
+| Resolver las últimas entregas universitarias | finishUniversityTasks |
+| Despedirse de los amigos | sayGoodbyeToFriends |
+| Preparar la maleta de vuelta | packReturnSuitcase |
+| Reunirse con Miguel para ir al aeropuerto | meetMiguelForAirport |
+| Resolver el imprevisto de la cartera | resolveWalletIncident |
+| Despedirse de Miguel y regresar a Asturias | returnToAsturias |
+| Disfrutar de la Navidad y finalizar la historia | chapter4Completed |
 
-El último capítulo deberá recuperar algunas decisiones almacenadas durante el resto del juego.
+Determinados objetivos se subdividen en fases internas que modifican el texto del HUD según las decisiones guardadas.
 
-Posibles referencias:
+### 7.2. Últimas entregas universitarias
 
-- Objetos seleccionados en la maleta inicial.
-- Asignaturas Erasmus aceptadas.
-- Resultado de la primera clase de Física.
-- Viajes realizados.
-- Recuerdos adquiridos.
-- Resultado del regreso de la Costa Amalfitana.
-- Conversaciones y planes pendientes con Miguel.
+Amanda sale del apartamento y toma el autobús hacia la universidad. Habla con el profesor, que recuerda su desempeño durante la primera clase de Física.
 
-Se priorizarán consecuencias relevantes y fáciles de implementar.
+Al terminar la conversación se abre automáticamente un minijuego de selección de archivos.
 
-### 7.3. Final
+| Asignatura | Requisito |
+| --- | --- |
+| Mecánica Cuántica | Informe con resultados y conclusiones |
+| Electrónica | Esquema del circuito y medidas experimentales |
+| Métodos Numéricos | Código y resultados de ejecución |
 
-La aventura terminará con la vuelta de Amanda a Asturias y una felicitación personalizada de Marcelo.
+El jugador debe distinguir los archivos completos de los borradores. Los libros de Física de la maleta inicial proporcionan una pista adicional.
 
-El mensaje definitivo y la presentación visual se prepararán al desarrollar este capítulo.
+- Entrega correcta: +5 de salud mental y avance al siguiente objetivo.
+- Entrega incorrecta: −5 de salud mental y posibilidad de reintentar.
+- Si la salud mental llega a cero, Erasmus Over permite recuperar el checkpoint anterior a la prueba.
 
-La finalización de la historia podrá dejar abierta la posibilidad de futuras aventuras Erasmus.
+Se guardan el resultado, los intentos y las respuestas.
+
+### 7.3. Despedida de los amigos
+
+Tras finalizar las entregas, Amanda regresa a Salerno y se despide de Lara, Deva y Pablo.
+
+La conversación recupera una referencia a la comida asturiana si se eligió el picnic de Amalfi. Miguel se ofrece a acompañarla al aeropuerto y espera a que prepare el equipaje.
+
+La despedida desbloquea la misión de la maleta.
+
+### 7.4. Maleta de vuelta
+
+Se reutiliza SuitcaseManager con una configuración específica para el regreso a Asturias.
+
+- Límite de peso: 20 kg.
+- Objetos imprescindibles: cartera, pasaporte, ropa y portátil.
+- La cartera y el pasaporte se llevan a mano y no añaden peso a la maleta.
+- Objetos opcionales: regalos, productos italianos y ropa comprada en Italia.
+- Pueden reaparecer objetos seleccionados en el capítulo 1.
+- El recuerdo de Amalfi está disponible si se adquirió durante el viaje.
+
+Los intentos inválidos restan 5 puntos de salud mental; una misma combinación incorrecta no se penaliza dos veces durante la sesión de la prueba. El equipaje de regreso se almacena por separado para no modificar el inventario original.
+
+Al completar la prueba, Amanda utiliza la variante de sprites con maleta. Este estado también se recupera al cargar una partida.
+
+### 7.5. Acompañamiento hasta el aeropuerto
+
+Amanda se reúne con Miguel en las calles de Salerno.
+
+Miguel recorre un trayecto definido hasta la parada, pasando por el paso de peatones. Se detiene si Amanda se aleja demasiado.
+
+- Velocidad: 110 píxeles por segundo.
+- Distancia máxima de espera: 135 píxeles.
+- Distancia de encuentro al final del recorrido: 32 píxeles.
+
+Se conserva el progreso del acompañamiento, incluido el punto del recorrido y la posición de Miguel.
+
+Al reunirse en la parada se inicia la conversación de despedida de Salerno y la transición al aeropuerto de vuelta.
+
+En el aeropuerto, Miguel camina junto a Amanda hasta facturación mediante un acompañamiento dinámico que comprueba la accesibilidad de las posiciones y los obstáculos del mapa.
+
+### 7.6. Pérdida de la cartera
+
+En facturación, Amanda descubre que ha perdido su cartera con el DNI y las tarjetas durante el trayecto. La cartera era igual a otra comprada en Tromsø que le habían robado en Valencia.
+
+Por suerte, Amanda lleva el pasaporte aparte. Miguel la ayuda y ambos mantienen en secreto lo ocurrido ante los padres de Amanda.
+
+El diálogo muestra los recursos gráficos de la cartera perdida y del pasaporte.
+
+Se registra el incidente y se crea un checkpoint antes de iniciar su resolución. La cartera no se recupera durante el capítulo.
+
+### 7.7. Minijuego: resolver el imprevisto
+
+Amanda debe priorizar acciones para continuar con la facturación. Dispone de 12 minutos simulados, consumidos al realizar acciones; no es una contrarreloj en tiempo real.
+
+| Acción | Coste | Obligatoria |
+| --- | --- | --- |
+| Revisar la mochila y localizar el pasaporte | 2 min | Sí |
+| Consultar la información del vuelo | 2 min | Sí |
+| Consultar al personal de facturación | 3 min | Sí |
+| Contactar con el último lugar visitado | 4 min | No |
+| Reconstruir todo el recorrido | 7 min | No |
+
+Cada acción se contabiliza una sola vez. La prueba se supera al completar las tres acciones obligatorias. Si el tiempo restante no permite completarlas, Miguel ayuda a resolver la situación.
+
+| Resultado | Consecuencia |
+| --- | --- |
+| Resolución correcta | +5 de salud mental |
+| Resolución con ayuda de Miguel | −10 de salud mental |
+| Salud mental igual a cero | Erasmus Over y recuperación del checkpoint |
+
+Se guardan las acciones realizadas, el tiempo consumido y restante, el resultado y la variación de salud mental. Si Amanda sobrevive a la prueba, se completa la facturación y se desbloquea el regreso.
+
+### 7.8. Despedida de Miguel y embarque
+
+Antes de pasar seguridad, Amanda debe despedirse de Miguel. La conversación recupera el tono elegido en Amalfi y la cena, viaje o película pendiente.
+
+El jugador puede elegir una despedida afectuosa, de broma o amistosa. Esta elección se almacena para personalizar el mensaje posterior.
+
+La referencia narrativa al Contador se concentra en este momento; no existe un sistema numérico de puntuación romántica.
+
+Después, Amanda:
+
+1. Presenta el pasaporte en el control de seguridad.
+2. Consulta el panel visual de salidas, reutilizando la interfaz del capítulo 1.
+3. Identifica el vuelo ER2027 con destino Asturias.
+4. Localiza la puerta de embarque A2 y presenta su documentación.
+
+El orden de estas acciones está controlado mediante las decisiones persistentes. Una puerta incorrecta no permite embarcar y ofrece una indicación para volver a consultar el panel.
+
+Al finalizar el diálogo de embarque se registra el regreso y se carga HomecomingScene, con Amanda sin la variante de sprite con maleta.
+
+### 7.9. Llegada a Asturias y final del videojuego
+
+Amanda regresa a su habitación, decorada de Navidad.
+
+Debe utilizar el portátil para avisar a Miguel. La conversación recuerda el tono de la despedida y confirma brevemente que los padres no conocen lo ocurrido con la cartera.
+
+Después puede interactuar con los regalos junto al árbol de Navidad. Se inicia el diálogo final, que recupera algunas decisiones anteriores y concluye con una felicitación de Marcelo.
+
+Chapter4EndingController registra el inicio del final para poder recuperarlo si se recarga la página. Al terminar:
+
+- Se registra el capítulo 4 como completado.
+- Se marca la partida con game_completed.
+- Se muestra la pantalla «¡ERASMUS SUPERADO!» con la salud mental restante.
+- El jugador puede volver al menú.
+- El botón «Continuar partida» pasa a mostrar «Ver final».
+
+La historia principal concluye, dejando abierta la posibilidad de futuras aventuras Erasmus.
 
 ---
 
@@ -634,6 +745,30 @@ Permite recuperar una misión tras Erasmus Over sin reiniciar toda la aventura.
 | chapter3_amalfi_return_progress | Progreso de la contrarreloj |
 | chapter3_amalfi_return_result | Resultado del regreso |
 | chapter3_next_plan | Decisión de viajar o quedarse en Salerno |
+| chapter4_university_completed | Entregas universitarias completadas |
+| chapter4_university_attempts | Intentos de entrega |
+| chapter4_university_answers | Archivos entregados |
+| chapter4_friends_goodbye_completed | Despedida del grupo |
+| chapter4_miguel_airport_offer | Miguel se ofrece a acompañar a Amanda |
+| chapter4_return_suitcase | Objetos y peso de la maleta de vuelta |
+| chapter4_return_suitcase_completed | Equipaje preparado |
+| chapter4_passport_available | Disponibilidad del pasaporte |
+| chapter4_carrying_luggage | Estado de la variante de sprite con maleta |
+| chapter4_escort_started / chapter4_escort_completed | Inicio y final del acompañamiento |
+| chapter4_escort_waypoint / chapter4_escort_position | Progreso y posición durante el recorrido |
+| chapter4_airport_miguel_position | Posición de Miguel en el aeropuerto de vuelta |
+| chapter4_wallet_lost / chapter4_wallet_secret | Pérdida de la cartera y secreto |
+| chapter4_wallet_resolution_progress | Acciones realizadas para resolver el imprevisto |
+| chapter4_wallet_result | Resultado, tiempos y consecuencias de la resolución |
+| chapter4_wallet_incident_resolved / chapter4_checkin_completed | Incidente resuelto y facturación completada |
+| chapter4_miguel_goodbye_response | Respuesta elegida en la despedida |
+| chapter4_miguel_goodbye_completed | Despedida completada |
+| chapter4_return_security_completed | Control de seguridad completado |
+| chapter4_return_flight_checked | Panel visual de vuelos consultado |
+| chapter4_return_flight_boarded / chapter4_arrived_home | Embarque y llegada a Asturias |
+| chapter4_home_message_sent | Aviso a Miguel desde casa |
+| chapter4_ending_started | Inicio del diálogo final |
+| chapter4_completed / game_completed | Finalización del capítulo y del videojuego |
 
 ### 9.4. Consecuencias entre capítulos
 
@@ -642,13 +777,17 @@ Permite recuperar una misión tras Erasmus Over sin reiniciar toda la aventura.
 | Llevar comida asturiana | Desbloquea un picnic más económico |
 | Aceptar Termodinámica del Aperol Spritz | Conversación adicional con Miguel |
 | Aceptar Mecánica de llegar a clase después de salir | Cinco segundos adicionales en la contrarreloj |
-| Resultado de la clase de Física | Modifica la conversación en el mirador |
+| Resultado de la clase de Física | Modifica la conversación en el mirador y con el profesor en el capítulo 4 |
 | Presupuesto restante | Determina si puede pagar el transporte alternativo |
 | Comprar un recuerdo o hacer una foto | Modifica la conversación con Miguel |
-| Elegir un plan con Miguel | Se recupera en el encuentro posterior |
+| Elegir un plan con Miguel | Se recupera en la despedida del aeropuerto |
 | Perder el autobús y pedir dinero | Los amigos recuerdan la deuda al regresar |
+| Llevar libros de Física | Pista adicional en las últimas entregas universitarias |
+| Seleccionar objetos en la maleta inicial | Determinados objetos pueden incluirse en la maleta de vuelta |
+| Comprar un recuerdo de Amalfi | Objeto opcional en la maleta de vuelta |
+| Elegir cómo despedirse de Miguel | Personaliza el mensaje al llegar a Asturias |
 
-Los capítulos posteriores podrán consultar estas decisiones sin modificar los sistemas que las generaron.
+Los capítulos posteriores consultan estas decisiones sin modificar los sistemas que las generaron.
 
 ### 9.5. Consistencia de los guardados
 
@@ -685,6 +824,8 @@ El estado de cada misión debe permitir:
 | StreetScene | Calles de Salerno |
 | UniversityScene | Universidad |
 | AmalfiScene | Costa Amalfitana |
+| ReturnAirportScene | Aeropuerto de vuelta decorado de Navidad |
+| HomecomingScene | Habitación de Amanda en Asturias decorada de Navidad |
 
 Los escenarios pueden reutilizarse en distintos capítulos, modificando los personajes y las interacciones disponibles.
 
@@ -723,11 +864,14 @@ El proyecto no requiere backend, base de datos ni proceso de compilación.
 ```text
 erasmus-valley/
 ├── assets/
+│   ├── items/
 │   ├── maps/
 │   │   ├── chapter1/
 │   │   ├── chapter2/
-│   │   └── chapter3/
+│   │   ├── chapter3/
+│   │   └── chapter4/
 │   └── sprites/
+│       └── luggage/
 ├── js/
 │   ├── chapters/
 │   │   ├── chapter1/
@@ -737,10 +881,14 @@ erasmus-valley/
 │   │   ├── chapter2/
 │   │   │   ├── controllers/
 │   │   │   └── data/
-│   │   └── chapter3/
+│   │   ├── chapter3/
+│   │   │   ├── controllers/
+│   │   │   ├── data/
+│   │   │   ├── managers/
+│   │   │   └── minigames/
+│   │   └── chapter4/
 │   │       ├── controllers/
 │   │       ├── data/
-│   │       ├── managers/
 │   │       └── minigames/
 │   ├── entities/
 │   ├── scenes/
@@ -811,7 +959,23 @@ Contienen funcionalidades reutilizables e independientes de los capítulos.
 | AmalfiReturnManager | Contrarreloj y resultado del regreso |
 | Chapter3EndingController | Finalización del capítulo 3 |
 
-### 11.6. Principios de implementación
+### 11.6. Componentes de Operación Navidad
+
+| Componente | Responsabilidad |
+| --- | --- |
+| Chapter4ApartmentController | Maleta de vuelta y estado del equipaje |
+| Chapter4StreetController | Despedidas y acompañamiento hasta la parada |
+| Chapter4UniversityController | Últimas entregas y consecuencias académicas |
+| UniversityTasksManager | Interfaz de selección de archivos |
+| ReturnAirportController | Acompañamiento en el aeropuerto, cartera, facturación, despedida, seguridad y embarque |
+| WalletChallengeManager | Interfaz del minijuego de resolución de la cartera |
+| Chapter4EndingController | Aviso a Miguel, diálogo final y finalización de la partida |
+| ReturnAirportScene | Escenario del aeropuerto de vuelta |
+| HomecomingScene | Escenario final en Asturias |
+| SuitcaseManager | Interfaz de equipaje reutilizada del capítulo 1 |
+| AirportBoardManager | Panel visual de vuelos reutilizado del capítulo 1 |
+
+### 11.7. Principios de implementación
 
 1. Separar los datos narrativos de la lógica.
 2. Reutilizar sistemas existentes.
@@ -870,14 +1034,17 @@ Contienen funcionalidades reutilizables e independientes de los capítulos.
 
 ### Etapa 5. Capítulo 4
 
-- [ ] Planificación definitiva de las misiones.
-- [ ] Transición desde el capítulo 3.
-- [ ] Implementación de las misiones finales.
-- [ ] Consecuencias y recuerdos de capítulos anteriores.
-- [ ] Despedidas.
-- [ ] Regreso a Asturias.
-- [ ] Felicitación personalizada.
-- [ ] Final del videojuego.
+- [x] Bloque 13.1: transición e introducción.
+- [x] Bloque 13.2: últimas entregas universitarias.
+- [x] Bloque 13.3: despedida de los amigos.
+- [x] Bloque 13.4: maleta de vuelta y sprites con equipaje.
+- [x] Bloque 13.5: encuentro con Miguel y acompañamiento al aeropuerto.
+- [x] Bloque 13.6: aeropuerto de vuelta y descubrimiento de la pérdida de la cartera.
+- [x] Bloque 13.7: resolución del incidente.
+- [x] Bloque 13.8: despedida de Miguel, seguridad, panel de vuelos y embarque.
+- [x] Bloque 13.9: regreso a Asturias y final del videojuego.
+- [x] Revisión narrativa de los cuatro capítulos.
+- [x] Actualización de la documentación.
 
 ### Etapa 6. Pruebas y publicación
 
@@ -911,8 +1078,8 @@ Contienen funcionalidades reutilizables e independientes de los capítulos.
 - [x] Salud mental.
 - [x] Guardado y checkpoints.
 - [x] Transiciones entre los capítulos 1, 2 y 3.
-- [ ] Transición al capítulo 4.
-- [ ] Finalización completa del videojuego.
+- [x] Transición al capítulo 4.
+- [x] Finalización completa del videojuego durante su desarrollo.
 
 ### Consecuencias persistentes
 
@@ -923,7 +1090,7 @@ Contienen funcionalidades reutilizables e independientes de los capítulos.
 - [x] Conversaciones condicionadas por la puntuación de Física.
 - [x] Consecuencias económicas del viaje.
 - [x] Recuerdos de las decisiones sobre Miguel.
-- [ ] Recuperación de recuerdos durante el capítulo final.
+- [x] Recuperación de recuerdos durante el capítulo final.
 
 ### Costa Amalfitana
 
@@ -938,6 +1105,22 @@ Contienen funcionalidades reutilizables e independientes de los capítulos.
 - [x] Regreso a Salerno.
 - [x] Registro del viaje completado.
 - [x] Finalización del capítulo.
+
+### Operación Navidad
+
+- [x] Introducción y acceso a la universidad.
+- [x] Minijuego de entregas universitarias.
+- [x] Despedida del grupo de amigos.
+- [x] Maleta de vuelta y cambio de sprite.
+- [x] Acompañamiento de Miguel hasta la parada.
+- [x] Llegada al aeropuerto y acompañamiento hasta facturación.
+- [x] Descubrimiento de la pérdida e imágenes de los objetos.
+- [x] Minijuego de resolución del incidente.
+- [x] Despedida de Miguel.
+- [x] Control de seguridad y panel visual de vuelos.
+- [x] Embarque y transición a Asturias.
+- [x] Mensaje de llegada y diálogo final.
+- [x] Pantalla de finalización y acceso desde el menú.
 
 ### Pruebas finales pendientes
 
@@ -959,28 +1142,30 @@ Las comprobaciones marcadas como completadas corresponden a las funcionalidades 
 ### 14.1. Organización de ramas
 
 - main: versión estable del proyecto.
+- feature/chapter-1: desarrollo del capítulo 1.
 - feature/chapter-2: desarrollo del capítulo 2.
 - feature/chapter-3: desarrollo del capítulo 3.
-- feature/chapter-4: rama prevista para el último capítulo.
+- feature/chapter-4: desarrollo del capítulo 4, completado y pendiente de integración en main.
 
 Cada rama de desarrollo se integra en main una vez completadas y comprobadas sus funcionalidades.
 
 ### 14.2. Commits
 
-Los mensajes de commit se escriben en español siguiendo una estructura basada en Conventional Commits.
-
-Ejemplos:
-
-```text
-feat: implementar sistema de selección de viajes
-fix: automatizar el regreso a Salerno
-refactor: reorganizar controladores de misiones
-docs: actualizar documentación del proyecto
-```
+Los mensajes de commit se escriben en español y describen los cambios realizados. Los commits se agrupan por bloques funcionales y los capítulos terminados se integran en main.
 
 ### 14.3. Recursos gráficos
 
 Los recursos visuales deben mantener una estética pixel art coherente.
+
+El capítulo 4 incorpora:
+
+- assets/maps/chapter4/airport_christmas.png
+- assets/maps/chapter4/room_amanda_christmas.png
+- assets/items/cartera_64x64.png
+- assets/items/pasaporte_64x64.png
+- Cuatro sprites de Amanda con equipaje en assets/sprites/luggage/.
+
+Los recursos son PNG. Los fotogramas de las animaciones de Amanda y las imágenes de los objetos son de 64 × 64 píxeles.
 
 En caso de incorporar recursos externos, se comprobarán sus licencias y se documentará su atribución cuando corresponda.
 
@@ -996,10 +1181,13 @@ En caso de incorporar recursos externos, se comprobarán sus licencias y se docu
 | Capítulo 3 — Eurotrip | Completado |
 | Costa Amalfitana | Completada |
 | Destinos adicionales | Pendientes |
-| Capítulo 4 — Operación Navidad | Pendiente |
+| Capítulo 4 — Operación Navidad | Completado |
+| Final narrativo y pantalla de finalización | Implementados |
+| Revisión narrativa de los cuatro capítulos | Completada |
+| Integración de feature/chapter-4 en main | Pendiente |
 | Pruebas finales | Pendientes |
 | Publicación definitiva | Pendiente |
 
-La prioridad actual es terminar el capítulo 4 y garantizar que Erasmus Valley pueda jugarse desde el inicio hasta su final.
+La historia principal de Erasmus Valley está implementada de principio a fin en la rama feature/chapter-4. La prioridad actual es realizar una partida completa, comprobar la estabilidad de la versión final e integrarla en main para su publicación definitiva.
 
 Los viajes adicionales y otras ampliaciones se desarrollarán posteriormente, siempre que quede tiempo disponible.

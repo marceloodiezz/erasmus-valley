@@ -12,7 +12,6 @@
 
 El juego está disponible directamente desde el navegador, sin necesidad de instalación.
 
-> **🚧 Versión en desarrollo:** los tres primeros capítulos están implementados. Actualmente queda pendiente el último capítulo, Operación Navidad, y las pruebas finales del videojuego.
 
 ---
 
@@ -43,7 +42,7 @@ No necesitas experiencia jugando. Basta con tener algo de paciencia con la buroc
 | 🧳 | **1. Rumbo a Salerno** | El Learning Agreement, una maleta imposible y el primer aeropuerto de la aventura. |
 | 🍕 | **2. Supervivencia: Primeros días** | Una ciudad desconocida, clases de Física y nuevas amistades. |
 | 🚌 | **3. Eurotrip** | Viajes, presupuestos ajustados, amigos especiales y autobuses que no esperan a nadie. |
-| 🎄 | **4. Operación Navidad** | Últimos asuntos pendientes, despedidas y una vuelta a Asturias que no será tan fácil. |
+| 🎄 | **4. Operación Navidad** | Últimas entregas, despedidas, preparación del equipaje y regreso a Asturias por Navidad. |
 
 ## 🌍 Destinos de Eurotrip
 
@@ -67,7 +66,7 @@ Erasmus Valley es un juego con memoria.
 
 Las decisiones tomadas durante la aventura pueden afectar a conversaciones, recompensas, opciones disponibles y situaciones posteriores.
 
-Lo que metiste en la maleta, las asignaturas que aceptaste en el Learning Agreement, tus resultados académicos o la forma de organizar un viaje pueden volver a ser importantes más adelante.
+Lo que metiste en la maleta, las asignaturas que aceptaste en el Learning Agreement, tus resultados académicos, la forma de organizar un viaje o las respuestas elegidas en las conversaciones pueden volver a ser importantes más adelante.
 
 No todas las partidas tienen por qué ser iguales.
 
@@ -97,7 +96,8 @@ Se conservan:
 - Inventario.
 - Decisiones tomadas.
 - Capítulos y viajes completados.
-- Progreso de determinadas pruebas.
+- Progreso de determinadas pruebas y posición de los acompañantes cuando corresponde.
+- Estado del final del videojuego.
 
 Puedes regresar al menú y continuar la aventura más adelante desde el mismo navegador.
 
@@ -146,12 +146,9 @@ Para consultar la historia, las mecánicas, la arquitectura y el plan de impleme
 - [x] Capítulo 1: Rumbo a Salerno.
 - [x] Capítulo 2: Supervivencia — Primeros días.
 - [x] Capítulo 3: Eurotrip.
-- [x] Sistema extensible de viajes.
-- [x] Viaje a la Costa Amalfitana.
-- [x] Movimiento dinámico de NPC.
-- [ ] Capítulo 4: Operación Navidad.
-- [ ] Final personalizado del videojuego.
-- [ ] Pruebas finales y publicación.
+  - [x] Viaje a la Costa Amalfitana.
+- [x] Capítulo 4: Operación Navidad.
+
 
 Los destinos adicionales de Eurotrip se incorporarán progresivamente como ampliaciones del juego.
 
